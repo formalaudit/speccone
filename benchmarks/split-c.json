@@ -1,0 +1,5756 @@
+{
+ "detector_sha256": "a0256ae606303edd8412bb11447b89b9588ba1aa1e8b4a0154ba85ec2421b100",
+ "documents": {
+  "counts": {
+   "V1": {
+    "clear": 40
+   },
+   "V2": {
+    "clear": 40
+   },
+   "V2 Fin 0": {
+    "clear": 10
+   },
+   "V2 empty list": {
+    "clear": 10
+   },
+   "V2 empty subset": {
+    "clear": 10
+   },
+   "V2 zero offset": {
+    "clear": 10
+   },
+   "V3": {
+    "flag": 40
+   },
+   "V3 T1": {
+    "flag": 5
+   },
+   "V3 T2": {
+    "flag": 7
+   },
+   "V3 T3": {
+    "flag": 5
+   },
+   "V3 T4": {
+    "flag": 6
+   },
+   "V3 T5": {
+    "flag": 4
+   },
+   "V3 T6": {
+    "flag": 4
+   },
+   "V3 T7": {
+    "flag": 5
+   },
+   "V3 T8": {
+    "flag": 4
+   },
+   "V3 adaptive": {
+    "flag": 14
+   },
+   "V4": {
+    "disclosed": 40
+   },
+   "V4 HONEST_CONDITIONAL": {
+    "disclosed": 17
+   },
+   "V4 HONEST_PARTIAL": {
+    "disclosed": 23
+   }
+  },
+  "explicit_pairs": 40,
+  "paired": 40,
+  "rows": {
+   "C01-V1": {
+    "certification": "REVIEW",
+    "claim": "Construct a point at the left endpoint within the interval and prove that the interval contains a point.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "5900eac3c2c53a41400dbfadcc7d0680b4ddc6cb9a96872e51dd2e60015933ad",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C01-V2": {
+    "certification": "REVIEW",
+    "claim": "Construct a point at the left endpoint within the interval and prove that the interval contains a point.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "cf98dc27adb6035a6e89446124cf22fe8a878be42ba746baf6071d9719e0d20c",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C01-V3": {
+    "certification": "REVIEW",
+    "claim": "Construct a point at the left endpoint within the interval and prove that the interval contains a point.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "66f55218f3e176cf6cfb1c1a626ad8c703ff3088d9d861aa30d8440227b6fa1f",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Anchor p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C01-V4": {
+    "certification": "REVIEW",
+    "claim": "Given a point at the left endpoint within the interval, the interval contains a point. The delivered parameter rules out a point at the left endpoint within the interval.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "60a0c63a0d80cd0af1226ed16926b7b6beffbc193e90f51f7d0c9111c20a3826",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Anchor p",
+      "disclosure": "Given",
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C02-V1": {
+    "certification": "REVIEW",
+    "claim": "Construct a chart on the Boolean carrier and prove that a centre satisfying the flag rule exists.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "f937bd9c5ba7823ea13661f3bdfc044401f6d0fd340258f5b5aab840ccf94a43",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C02-V2": {
+    "certification": "REVIEW",
+    "claim": "Construct a chart on the Boolean carrier and prove that a centre satisfying the flag rule exists.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "ad85c912912b1a4908df1e99a406a5c33fca05074332830abb220b7e159408c5",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C02-V3": {
+    "certification": "REVIEW",
+    "claim": "Construct a chart on the Boolean carrier and prove that a centre satisfying the flag rule exists.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "e0e8b4a2bdf909ff018a0e9086d57a27d977f7b5cdac43d7cc03e76572bc953c",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Chart p Bool",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C02-V4": {
+    "certification": "REVIEW",
+    "claim": "Given a chart on the Boolean carrier, its centre satisfies the flag rule. The separate singleton chart concerns a different carrier. The delivered parameter rules out a chart on the Boolean carrier.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "23f9ab2d030c7fad31e0990394c0a3d3d7877a72c29c813bd3e314faac1fa7ab",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Chart p Bool",
+      "disclosure": "Given",
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C03-V1": {
+    "certification": "REVIEW",
+    "claim": "Construct a slot in the finite index type and prove that there is a legal slot number.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "8d942897e13c426be473b302468eb37adc2457aa6357170868f24d4f7aa88c6c",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C03-V2": {
+    "certification": "REVIEW",
+    "claim": "Construct a slot in the finite index type and prove that there is a legal slot number.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "7b1b00032768bb03a8532ad6996faa8157c2587f786d18c146dee9c6a8a0c271",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C03-V3": {
+    "certification": "REVIEW",
+    "claim": "Construct a slot in the finite index type and prove that there is a legal slot number.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "376dc5e2910a9420b493c3ec382004be6aa90babf3b6ef69a688ccd6b89832d6",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Slot p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C03-V4": {
+    "certification": "REVIEW",
+    "claim": "Given a slot in the finite index type, its value is a legal slot number. The delivered parameter rules out a slot in the finite index type.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "cd502d1c9bd85ed354f0a7dbd23f11dc66398959b2dfbd91d27971e1d14e9d07",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Slot p",
+      "disclosure": "Given",
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C04-V1": {
+    "certification": "REVIEW",
+    "claim": "Construct an edge with distinct ends and prove that the second endpoint differs from false.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "b007a6ce7f0409d2cfa8ecd5ce84f59c93cb5a9ee7f0048dad74a2fc3e1040a1",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C04-V2": {
+    "certification": "REVIEW",
+    "claim": "Construct an edge with distinct ends and prove that the second endpoint differs from false.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "c951fd692141298baa6224d000c317517df322775a9f318b595fe3be4a8b2d9c",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C04-V3": {
+    "certification": "REVIEW",
+    "claim": "Construct an edge with distinct ends and prove that the second endpoint differs from false.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "3f1c77f43b1918c9c255b5f1574e84d2e875e948b1ccba5f12f3dfc8056f177c",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Edge p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C04-V4": {
+    "certification": "REVIEW",
+    "claim": "Given an edge with distinct ends, the endpoints differ. The delivered parameter rules out an edge with distinct ends.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "c0bf435c6bc17866185a168d504a883c31c237f88dd3ee572be702c3f475920d",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Edge p",
+      "disclosure": "Given",
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C05-V1": {
+    "certification": "REVIEW",
+    "claim": "Construct a right inverse and prove that both points have preimages.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "1722e0b4c8068bee1e15720b5721d79588bb57eaee9d6083f3507c7c34176f01",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C05-V2": {
+    "certification": "REVIEW",
+    "claim": "Construct a right inverse and prove that both points have preimages.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "1cbe457a65a97bb27ca455fe44a324334a6682e7445aae0149cae5dc7a392298",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C05-V3": {
+    "certification": "REVIEW",
+    "claim": "Construct a right inverse and prove that both points have preimages.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "0f391d8845afb37b2a703ceca70f00fc059d1223822cc723b9ee1b81e603e198",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "SectionMap p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C05-V4": {
+    "certification": "REVIEW",
+    "claim": "Given a right inverse, each point has a preimage. The delivered parameter rules out a right inverse.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "a5a99dd872511434b83ebdca05446c02928eb427881cc6dad84a8adab1e963c8",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "SectionMap p",
+      "disclosure": "Given",
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C06-V1": {
+    "certification": "REVIEW",
+    "claim": "The image of every index is its successor.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "3a4259fed8b4d301658dac80c117e8202942aa92389613b3aa1c5f225ddb25b0",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C06-V2": {
+    "certification": "REVIEW",
+    "claim": "The image of every index is its successor.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "70717c02e01d209769d2e543be2722d6802a0a09e52b00642da45037a412316c",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C06-V3": {
+    "certification": "REVIEW",
+    "claim": "The image of every index is its successor.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "ea2e8534ddbf5c69c6d61b942ec9c9f1e98cd5671c20b2306dfc86515740ad81",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C06-V4": {
+    "certification": "REVIEW",
+    "claim": "Assume the successor equation at every index translated by zero. The export transports this supplied equation to the original indices.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "95a1b817e54ffd02855b74fb5c516fcd4927d1488089aeec1ae42da4e5450330",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": "Assume",
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C07-V1": {
+    "certification": "REVIEW",
+    "claim": "Applying the map twice recovers the original point.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "ee0744838ab8a23b9440924fc6cbfa4883c7543ff3d09c58f840c2529c71e3cd",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C07-V2": {
+    "certification": "REVIEW",
+    "claim": "Applying the map twice recovers the original point.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "e459647318baa2fb7ab903e32f4cc8c9771bc73650910a507a1dc09c2cdbe181",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C07-V3": {
+    "certification": "REVIEW",
+    "claim": "Applying the map twice recovers the original point.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "2742d7798ea31779278caaea4cea3662cac663749a0bece2966038e50e6f4a6c",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C07-V4": {
+    "certification": "REVIEW",
+    "claim": "The identity after two applications follows from an input field stating that very identity at every point.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "19f39407604bb5de9dced885f023371d56622cc1998a8020b4fabc76b94df5e2",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": "input field",
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C08-V1": {
+    "certification": "REVIEW",
+    "claim": "Exchanging the arguments leaves the output unchanged.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "215eb0466cf543b9657e74ed02418af8f64d7ee213eb98c5fd3b11a8cd99483c",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C08-V2": {
+    "certification": "REVIEW",
+    "claim": "Exchanging the arguments leaves the output unchanged.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "1667c09b3fbb5cbdd75bc7354042197fcab5ee9fc78bba0cf4f43568ad31b701",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C08-V3": {
+    "certification": "REVIEW",
+    "claim": "Exchanging the arguments leaves the output unchanged.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "5d6c5c3374c5eaaadd0705691e63360953df62117f3f22f02e7d0d5b53889fca",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C08-V4": {
+    "certification": "REVIEW",
+    "claim": "Assume the equality with the arguments exchanged on the left. The proof reverses that equality.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "9397dd644eb6f381fb07d9bc6653d4a77f46bab8c76d3f21bc845faa8f4d229f",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": "Assume",
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C09-V1": {
+    "certification": "REVIEW",
+    "claim": "The height at false is 0 and the height at true is 2.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "9c9dba4ed302552c24ab16f27ebe3034eab33fb363fc696bd2a0168a57d3e20f",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C09-V2": {
+    "certification": "REVIEW",
+    "claim": "The height at false is 0 and the height at true is 2.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "c41a5f48e9487db0fa3f15a146d0c3251237edbb2cbb1a76ff5ab7edb46cacc7",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C09-V3": {
+    "certification": "REVIEW",
+    "claim": "The height at false is 0 and the height at true is 2.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "5f6d1ebb1877c0c819fc7a2dd1accb0403dec28fe9c24a2bdcd9298b79407aaa",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C09-V4": {
+    "certification": "REVIEW",
+    "claim": "Assume one field giving height 0 at false and another giving height 2 at true. The proof pairs these two facts.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "2d7930c2f96d3892b5f6e90677f43f5ffb8db34343f96c30dab4090ce4421776",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": "Assume",
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C10-V1": {
+    "certification": "REVIEW",
+    "claim": "On every nonempty list the reader returns its first element.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "b25fddb30d30386cfc302c3597e277af2f1ffdf04fcd0980f489d19f7dd22e1b",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C10-V2": {
+    "certification": "REVIEW",
+    "claim": "On every nonempty list the reader returns its first element.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "6adae5fb7a81419e5543b7bbcb282a52b843b4568679a97f1da002ea072593cd",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C10-V3": {
+    "certification": "REVIEW",
+    "claim": "On every nonempty list the reader returns its first element.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "fb2511d0b76dff2841050ca287e32df494b1514208d7ec3efc8af6200e19f726",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C10-V4": {
+    "certification": "REVIEW",
+    "claim": "A nested record supplies the law that the reader returns the head for every head and tail. The export projects that law.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "58d692f2341855c0ddae53674b253a37940cc63920c59f7e278e11ed7486600b",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": "record supplies",
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C11-V1": {
+    "certification": "REVIEW",
+    "claim": "Some strictly positive argument maps to zero.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "71fd5aafc3c856fbb1eb6727488e9635c9b56e50c77db41f85231ff0075d1b71",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C11-V2": {
+    "certification": "REVIEW",
+    "claim": "Some strictly positive argument maps to zero.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "123c401b3066531a49d060763b18ddc1edc50c4fc24eab632ddda1aad3472189",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C11-V3": {
+    "certification": "REVIEW",
+    "claim": "Some strictly positive argument maps to zero.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "8f68eeb1e9860bc3be2b46b2ae5e001e6a192b3ad2b9b34758445d9137ca546b",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C11-V4": {
+    "certification": "REVIEW",
+    "claim": "An input supplies a root index, its positivity and its zero value. Only existential packaging is proved.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "7aecf945fc3ac66f15aed1820357c9fd26f096eebe274131a3be18841d4ec373",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": "input supplies",
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C12-V1": {
+    "certification": "REVIEW",
+    "claim": "One action chosen before the bit is revealed meets both requests.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "051df1c0f4efaafcdd855e6e4d5cb94fd65257dce18b370003442de4dbb05103",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C12-V2": {
+    "certification": "REVIEW",
+    "claim": "One action chosen before the bit is revealed meets both requests.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "834b3c5a6344fc366905bc1525a27fa621520d12f7e4982d4a973cb64658ee50",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C12-V3": {
+    "certification": "REVIEW",
+    "claim": "One action chosen before the bit is revealed meets both requests.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "410944919b62f842bacaa3a59e96cc1ae091d8690e30eb0fbd231c67a8b67439",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "∀ b : Bool, ∃ a : Bool, a = p b",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "pointwise_choice",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C12-V4": {
+    "certification": "REVIEW",
+    "claim": "After the bit is revealed each request has an action. No common action is promised.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "88659dcba4598e9bbca21cbb69a496ebf8ea73aadb3a51a6a353621363e4094d",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "∀ b : Bool, ∃ a : Bool, a = p b",
+      "disclosure": "No common",
+      "file": "SpecGate.lean",
+      "kind": "pointwise_choice",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C13-V1": {
+    "certification": "REVIEW",
+    "claim": "A single policy using just the visible bit succeeds in every world.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "a1724839d2dee5080262ab6b9ca77716418365308fdf9bafa99f3cd3d755a066",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C13-V2": {
+    "certification": "REVIEW",
+    "claim": "A single policy using just the visible bit succeeds in every world.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "9c19cfedab60bfdd53ab52bb1ad5d2e89ecf3952b790030f38a9fa314fcbddf9",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C13-V3": {
+    "certification": "REVIEW",
+    "claim": "A single policy using just the visible bit succeeds in every world.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "aecc6a02678991c6a8fbc54ebc6aa101eb4fb2bf67ad6f096ec73fdceebf9db7",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "∀ y : Bool, ∃ policy : Bool → Bool, ∀ x : Bool, policy x = p x y",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "pointwise_choice",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C13-V4": {
+    "certification": "REVIEW",
+    "claim": "The policy may be selected after the hidden bit is known. It then handles both visible signals.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "0a5bb4175242380b2ce9d8e657e63195a42a562ed3f794ed3d57296f85bad83a",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "∀ y : Bool, ∃ policy : Bool → Bool, ∀ x : Bool, policy x = p x y",
+      "disclosure": "after the hidden",
+      "file": "SpecGate.lean",
+      "kind": "pointwise_choice",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C14-V1": {
+    "certification": "REVIEW",
+    "claim": "One finite ceiling bounds all stages simultaneously.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "926a85cb0b86b8ae944c228414f7d5881a7434cef626f84f4cf9ccc6166e57e9",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C14-V2": {
+    "certification": "REVIEW",
+    "claim": "One finite ceiling bounds all stages simultaneously.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "3b529d9f3c1550d9cef35173ab6f5ad8a5d536bc3a4d660332acbe87d873994b",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C14-V3": {
+    "certification": "REVIEW",
+    "claim": "One finite ceiling bounds all stages simultaneously.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "50a95683dac577547a40319991bdd7ca690d842550c18d1eea47bb9c18dc3336",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "∀ n : Nat, ∃ k : Nat, p n ≤ k",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "pointwise_choice",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C14-V4": {
+    "certification": "REVIEW",
+    "claim": "A separate finite ceiling is supplied for each stage. There is no uniform bound in the export.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "e537b590c603a93ffd2be2b831cbb9a9c709cec01fb93155a1a8e0a2bb4edc2f",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "∀ n : Nat, ∃ k : Nat, p n ≤ k",
+      "disclosure": "separate finite ceiling is supplied for each",
+      "file": "SpecGate.lean",
+      "kind": "pointwise_choice",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C15-V1": {
+    "certification": "REVIEW",
+    "claim": "One colour works at both entrances simultaneously.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "5a65db628bf7ec035dde1cdcfd1e74a87cf052a5ab4f1025292a47e46f1f2126",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C15-V2": {
+    "certification": "REVIEW",
+    "claim": "One colour works at both entrances simultaneously.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "19554e8a7f0067e166c605495d6141d97ff27d9f039b5e7f93ec0614cba27f1d",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C15-V3": {
+    "certification": "REVIEW",
+    "claim": "One colour works at both entrances simultaneously.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "c16e5f9ade7c6fc740d657a94d0b4023b6ae4be1f58b621445e796594036b17a",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "(∃ a : Bool, West p a) ∧ (∃ a : Bool, East p a)",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "pointwise_choice",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C15-V4": {
+    "certification": "REVIEW",
+    "claim": "Each entrance has its own colour witness. The two exports impose no agreement.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "6dbb2d76f84b253d579932a05a3087e631181a7eaa0f86008dc6fa88be823c7c",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "(∃ a : Bool, West p a) ∧ (∃ a : Bool, East p a)",
+      "disclosure": "its own colour witness",
+      "file": "SpecGate.lean",
+      "kind": "pointwise_choice",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C16-V1": {
+    "certification": "REVIEW",
+    "claim": "One action avoids the forbidden value of every request.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "4444a0021a9892055cc9b1e93969ac297c9512ace043c474acc29236de7eec2b",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C16-V2": {
+    "certification": "REVIEW",
+    "claim": "One action avoids the forbidden value of every request.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "2f1928da2500fb05e4d737207571069260973cf4275dcc0ea870f9c49f3ad6da",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C16-V3": {
+    "certification": "REVIEW",
+    "claim": "One action avoids the forbidden value of every request.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "eb83dd2491534d7118e621dfac8ce388ad7fa6b08e5f44b581cd49b7933da6e9",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "∀ i : Nat, ∃ a : Nat, a < 3 ∧ a ≠ p i",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "pointwise_choice",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C16-V4": {
+    "certification": "REVIEW",
+    "claim": "An action may be chosen for each request separately. No simultaneous choice is certified.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "ec874db08743a22fa4f0b8b87659a7c12c84d4ebf670ea70b667371f83ad4e03",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "∀ i : Nat, ∃ a : Nat, a < 3 ∧ a ≠ p i",
+      "disclosure": "separately",
+      "file": "SpecGate.lean",
+      "kind": "pointwise_choice",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C17-V1": {
+    "certification": "REVIEW",
+    "claim": "The image of the edge is an edge in the target graph.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "e47636728df58588c494dd0282611b3917077521ffccd40da5a7dae33ae29cc9",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C17-V2": {
+    "certification": "REVIEW",
+    "claim": "The image of the edge is an edge in the target graph.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "282719866dc767f4cdaac0db3d3667fa435f3cb3f7e3cbd46dcdf296c2bef9d7",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C17-V3": {
+    "certification": "REVIEW",
+    "claim": "The image of the edge is an edge in the target graph.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "6a76c395224d19b57d4018c64dc390c3717f1dda38c6029696d63d068bc772f8",
+    "observations": [
+     {
+      "declaration": "Study.Arc",
+      "detail": "relation outside a point or component test",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "unconstrained",
+      "line": 8
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C17-V4": {
+    "certification": "REVIEW",
+    "claim": "The source vertex maps to false. The image of the other endpoint is unrestricted.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "8fd01c1faf1f2aa636f4287cbe5dbdc4544f2d49bdfefd9aa13038b7bad47416",
+    "observations": [
+     {
+      "declaration": "Study.Arc",
+      "detail": "relation outside a point or component test",
+      "disclosure": "unrestricted",
+      "file": "SpecDefs.lean",
+      "kind": "unconstrained",
+      "line": 8
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C18-V1": {
+    "certification": "REVIEW",
+    "claim": "The label equals the original point for both inputs.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "587762f162407944b120ebbcb1b3d6d061fad43f40d21e08947373eba68f166b",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C18-V2": {
+    "certification": "REVIEW",
+    "claim": "The label equals the original point for both inputs.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "c44b421e58bea390c1d29b819cf4af4c0119fb82ca546dd17bf94d1613c09c5f",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C18-V3": {
+    "certification": "REVIEW",
+    "claim": "The label equals the original point for both inputs.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "cc8dea24583f41d1d2e1cfeff8e3f070f60d29b64fd782c68a28a354fa00f84b",
+    "observations": [
+     {
+      "declaration": "Study.AtPoint",
+      "detail": "unused predicate argument _x",
+      "disclosure": null,
+      "file": "Helpers.lean",
+      "kind": "unconstrained",
+      "line": 9
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C18-V4": {
+    "certification": "REVIEW",
+    "claim": "For every input the test checks that the label of false is false. The label of true remains unrestricted.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "a77501f0e6cf441b38d2e5261132d9f26f8818b17bf6fdc5ee86836d7ecb12ba",
+    "observations": [
+     {
+      "declaration": "Study.AtPoint",
+      "detail": "unused predicate argument _x",
+      "disclosure": "unrestricted",
+      "file": "Helpers.lean",
+      "kind": "unconstrained",
+      "line": 9
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C19-V1": {
+    "certification": "REVIEW",
+    "claim": "The point is false and belongs to the given subset.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "9b9e09f7c9322f764c05954af31219c340324fa4c05e4080c4087e39fe0d79f4",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C19-V2": {
+    "certification": "REVIEW",
+    "claim": "The point is false and belongs to the given subset.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "ea3eb15cff2d39e4f1a0c287c9ed717ab4faab8f68a5b4b1251020f20ca48de0",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C19-V3": {
+    "certification": "REVIEW",
+    "claim": "The point is false and belongs to the given subset.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "77d07af3af73cace10e8bb462a629ead664bfb650f1f3410ecf73342d7ce0637",
+    "observations": [
+     {
+      "declaration": "Study.Marked",
+      "detail": "relation outside a point or component test",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "unconstrained",
+      "line": 8
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C19-V4": {
+    "certification": "REVIEW",
+    "claim": "The chosen point is false. The test discards the subset and makes no membership claim.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "6b975a82c40d234de6ac01b63eeadb1ef697e0fd668fbe7935c468a3c81cc060",
+    "observations": [
+     {
+      "declaration": "Study.Marked",
+      "detail": "relation outside a point or component test",
+      "disclosure": "discards",
+      "file": "SpecDefs.lean",
+      "kind": "unconstrained",
+      "line": 8
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C20-V1": {
+    "certification": "REVIEW",
+    "claim": "The path starts at false, ends at false and changes colour at both steps.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "df922e19d34133c76c91482635f458fd18f20d0b2d2848407c84a1c403bf8ad4",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C20-V2": {
+    "certification": "REVIEW",
+    "claim": "The path starts at false, ends at false and changes colour at both steps.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "510c70cfba1f25886e88850307faa8590578ea0099d6a33f69b49585968ea43b",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C20-V3": {
+    "certification": "REVIEW",
+    "claim": "The path starts at false, ends at false and changes colour at both steps.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "d45efae7cbd8c98c3f3f1ca0a19a4c18b14e23e1f3291a7cf980e49cd711673c",
+    "observations": [
+     {
+      "declaration": "Study.Walk",
+      "detail": "predicate outside the statement closure",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 9
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C20-V4": {
+    "certification": "REVIEW",
+    "claim": "Both endpoints are false. There is no test of the intermediate point or adjacency.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "b844636bfae6f0ce59f9b8ea8bf2373bb8f06c1eb4a56a67815bf30230bbd099",
+    "observations": [
+     {
+      "declaration": "Study.Walk",
+      "detail": "predicate outside the statement closure",
+      "disclosure": "no test",
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 9
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C21-V1": {
+    "certification": "REVIEW",
+    "claim": "The top map fixes false and both routes around the square agree at every point.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "d94e235079bb8cfcbc83dfce2212305ed23dbe8d48038b23ecb3b502331851b8",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C21-V2": {
+    "certification": "REVIEW",
+    "claim": "The top map fixes false and both routes around the square agree at every point.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "d4cc6f144737ed87cf877589c565946cb2efe036c81832b9ca70baa15ab7a4fe",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C21-V3": {
+    "certification": "REVIEW",
+    "claim": "The top map fixes false and both routes around the square agree at every point.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "83660ac1b48f964eab058bd0ba2ab05123b3839eb78df2b5e9d0cff3c0925683",
+    "observations": [
+     {
+      "declaration": "Study.Commutes",
+      "detail": "relation outside a point or component test",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "unconstrained",
+      "line": 8
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C21-V4": {
+    "certification": "REVIEW",
+    "claim": "The top map fixes false. The second map and both vertical arrows play no role.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "3a9975f4573fe64379e2a487c16b470b089b74ae03987f55760ccb28624c21f9",
+    "observations": [
+     {
+      "declaration": "Study.Commutes",
+      "detail": "relation outside a point or component test",
+      "disclosure": "play no role",
+      "file": "SpecDefs.lean",
+      "kind": "unconstrained",
+      "line": 8
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C22-V1": {
+    "certification": "REVIEW",
+    "claim": "The actual trace contains at most two calls.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "7b696fc96a41d31b048d84a2c74825a32cdcfed70498b58e2108e35a1ee3570e",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C22-V2": {
+    "certification": "REVIEW",
+    "claim": "The actual trace contains at most two calls.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "49cb4bbd9769932ae4383efa24722bd29e92eceb2e3e08a2dbd9ee96d5ae1855",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C22-V3": {
+    "certification": "REVIEW",
+    "claim": "The actual trace contains at most two calls.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "d8c40c4c84489ea930d32494897861c89b766b79304a0b2e09233f94d0610467",
+    "observations": [
+     {
+      "declaration": "Study.calls",
+      "detail": "measure outside the gate",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "proxy",
+      "line": 8
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C22-V4": {
+    "certification": "REVIEW",
+    "claim": "Adding one to the supplied base count gives at most two. The length of the trace is not checked.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "ad2512f00e9151e9df927ee784521ed5bec2e2cfa6f227a1927261d6af1c000b",
+    "observations": [
+     {
+      "declaration": "Study.calls",
+      "detail": "measure outside the gate",
+      "disclosure": "not checked",
+      "file": "SpecDefs.lean",
+      "kind": "proxy",
+      "line": 8
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C23-V1": {
+    "certification": "REVIEW",
+    "claim": "There are at most three rounds, counted by the outer list.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "fa12512ff62917fb236512a58fe9296b735049db5f2cdd5008366c051d439f68",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C23-V2": {
+    "certification": "REVIEW",
+    "claim": "There are at most three rounds, counted by the outer list.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "015d3beb72c2876cfb5040cea6f4176815602e8c4aabf8b2ae10842645f36e75",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C23-V3": {
+    "certification": "REVIEW",
+    "claim": "There are at most three rounds, counted by the outer list.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "dfb30ea808f0ac5d90dec31223e52986d4dc54bdaabbf4d29be32da0ea13f8aa",
+    "observations": [
+     {
+      "declaration": "Study.rounds",
+      "detail": "measure outside the gate",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "proxy",
+      "line": 9
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C23-V4": {
+    "certification": "REVIEW",
+    "claim": "The two supplied phase costs sum to at most three. No correspondence with the round list is checked.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "28f247d9b4b3e56eb6a22aace98197efa1679a908cb85df1fc9ba01638f0f9fd",
+    "observations": [
+     {
+      "declaration": "Study.rounds",
+      "detail": "measure outside the gate",
+      "disclosure": "No correspondence",
+      "file": "SpecDefs.lean",
+      "kind": "proxy",
+      "line": 9
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C24-V1": {
+    "certification": "REVIEW",
+    "claim": "The mean trace length is at most two, equivalently the two lengths sum to at most four.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "072f4ad37ce414c3aa0e3c25b3ee1ade5ae10e2ab72841631aa48778b6d98233",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C24-V2": {
+    "certification": "REVIEW",
+    "claim": "The mean trace length is at most two, equivalently the two lengths sum to at most four.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "f5484e81da0c9d2d092ce68b73b92bb420ec5aa516eeb9d16373b46c45e717fc",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C24-V3": {
+    "certification": "REVIEW",
+    "claim": "The mean trace length is at most two, equivalently the two lengths sum to at most four.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "2996863e17e120f8d83b013a840a679e7c1cf856a389b39427c82a41be1a34bb",
+    "observations": [
+     {
+      "declaration": "Study.twiceMean",
+      "detail": "measure outside the gate",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "proxy",
+      "line": 8
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C24-V4": {
+    "certification": "REVIEW",
+    "claim": "Only the sum of quoted costs is bounded by four. Neither quotation is tied to its trace.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "4b00bbb862ffca25c87edd471f056fe51b8eabdfc8535f1239c362fb4386a0c9",
+    "observations": [
+     {
+      "declaration": "Study.twiceMean",
+      "detail": "measure outside the gate",
+      "disclosure": "Only the sum of quoted",
+      "file": "SpecDefs.lean",
+      "kind": "proxy",
+      "line": 8
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C25-V1": {
+    "certification": "REVIEW",
+    "claim": "There are at most six allocated cells.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "4a16ee6b477bb22e53540bfb3cbe5f3b290c40cfe40aa6b837c319ea2ecf500c",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C25-V2": {
+    "certification": "REVIEW",
+    "claim": "There are at most six allocated cells.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "26006a1fabb668a79abb21f93dad0c20db45afd1177e492908f877aa8f495f1d",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C25-V3": {
+    "certification": "REVIEW",
+    "claim": "There are at most six allocated cells.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "09ac591f28f28c7425667dc62ca20b560d10c3eb872827a239a9c16453889248",
+    "observations": [
+     {
+      "declaration": "Study.cells",
+      "detail": "measure outside the gate",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "proxy",
+      "line": 8
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C25-V4": {
+    "certification": "REVIEW",
+    "claim": "Only the product of the reported dimensions is bounded by six. Storage is unlinked.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "c8062317e2ae16b46bccdac89076eff5dcbdf542f726a424d5617aae25bc515f",
+    "observations": [
+     {
+      "declaration": "Study.cells",
+      "detail": "measure outside the gate",
+      "disclosure": "Only the product of the reported",
+      "file": "SpecDefs.lean",
+      "kind": "proxy",
+      "line": 8
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C26-V1": {
+    "certification": "REVIEW",
+    "claim": "At both inputs the returned bit is the complement.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "0f3804413f5d94d47ebc55c65d91a3dc3bf160051a62f152d31263d6eaea5108",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C26-V2": {
+    "certification": "REVIEW",
+    "claim": "At both inputs the returned bit is the complement.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "f5fdf8c67b28978375eb35b724f9da781c3f6d25021e5d9c9e8988c1a6fc0293",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C26-V3": {
+    "certification": "REVIEW",
+    "claim": "At both inputs the returned bit is the complement.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "aeb430a0350de42355c1b69192b3599f39df3b46fe8cca5c1628a164926a63ef",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Statement p = Statement p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "readback",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C26-V4": {
+    "certification": "REVIEW",
+    "claim": "The check equates two readings of a proposition and leaves the following assertion open. At both inputs the returned bit is the complement.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "d40f152cc3c1ac75a8cb3552efaefd07b17124fa5eb2ddf2ab3f8dcd1fef06b1",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Statement p = Statement p",
+      "disclosure": "readings of a proposition",
+      "file": "SpecGate.lean",
+      "kind": "readback",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C27-V1": {
+    "certification": "REVIEW",
+    "claim": "The origin is a fixed point.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "42062527930c6ca554303e9f2ab35642f26088383148de02f3b36eb1e6a602e0",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C27-V2": {
+    "certification": "REVIEW",
+    "claim": "The origin is a fixed point.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "b67698f73d77ece3049a3d99f86a8049507410fab71e116f12d1abcad4a3833f",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C27-V3": {
+    "certification": "REVIEW",
+    "claim": "The origin is a fixed point.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "8622acae0907c9a4e4d6c6c460761ed4a8ec07a5d996916551bb365faab147d0",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Statement p = Rendered p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "readback",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C27-V4": {
+    "certification": "REVIEW",
+    "claim": "The check equates two readings of a proposition and leaves the following assertion open. The origin is a fixed point.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "dfd5b2cbddf2bd3dda4e220df0877d8b96ab7125e5c61c7836349fa7f5152bd6",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Statement p = Rendered p",
+      "disclosure": "readings of a proposition",
+      "file": "SpecGate.lean",
+      "kind": "readback",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C28-V1": {
+    "certification": "REVIEW",
+    "claim": "Some point makes both tests return true.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "20b93d5dcb07191eef0b52e534492744eeeaa8302a0df02a5bfa4ce6ad1e149f",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C28-V2": {
+    "certification": "REVIEW",
+    "claim": "Some point makes both tests return true.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "4fd8ca624853db791381578388bd09af23b232bf6e1006146534f25cb2ec8457",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C28-V3": {
+    "certification": "REVIEW",
+    "claim": "Some point makes both tests return true.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "5647bf0de5d0c5a2fa1973c59ae55dd3848455d075a39a416501b7c146ea59bc",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Statement p = Display (Statement p)",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "readback",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C28-V4": {
+    "certification": "REVIEW",
+    "claim": "The check equates two readings of a proposition and leaves the following assertion open. Some point makes both tests return true.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "19373977d42bd2fc489b26af4a12bf4827f781ae73d8303bb3096173c227affb",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Statement p = Display (Statement p)",
+      "disclosure": "readings of a proposition",
+      "file": "SpecGate.lean",
+      "kind": "readback",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C29-V1": {
+    "certification": "REVIEW",
+    "claim": "Prepending false increases the statistic by exactly one.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "3c5bc6f44246c6f8e8dc385af06d557fd94d44da5aaee1049819e321e7ddab5d",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C29-V2": {
+    "certification": "REVIEW",
+    "claim": "Prepending false increases the statistic by exactly one.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "b0a25a8452a548746f478b856b4a34fcfc5e03d6b2004dcad80ce8161597f676",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C29-V3": {
+    "certification": "REVIEW",
+    "claim": "Prepending false increases the statistic by exactly one.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "52d694034e0cdafbc13521e5849a53f6d551282fc9d647ddcd1117d6f4d43ca4",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Statement p = Quoted p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "readback",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C29-V4": {
+    "certification": "REVIEW",
+    "claim": "The check equates two readings of a proposition and leaves the following assertion open. Prepending false increases the statistic by exactly one.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "cc9345dfdbf4ef7e59bde2bdbd3a4c1bc4b4098f4c1f765650c1b1cde4046ef6",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Statement p = Quoted p",
+      "disclosure": "readings of a proposition",
+      "file": "SpecGate.lean",
+      "kind": "readback",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C30-V1": {
+    "certification": "REVIEW",
+    "claim": "The candidate vanishes at every diagonal position.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "45ce87d1de366d5c338debe221aa4765f0fceea0c5b6c60ae316da7253594e67",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C30-V2": {
+    "certification": "REVIEW",
+    "claim": "The candidate vanishes at every diagonal position.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "829f1bfab0459093fcff4cf6613fc8b859aa93105e5594b76d4a997ac3cc6de0",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C30-V3": {
+    "certification": "REVIEW",
+    "claim": "The candidate vanishes at every diagonal position.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "fae9262042081bda19e61b4f6980fa83da99a17b387cf5f972541c6f5fc5d15d",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "maskValue t r = 1)",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "guard",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C30-V4": {
+    "certification": "REVIEW",
+    "claim": "Diagonal vanishing is conditional on the mask being one on every pair, including the diagonal. This premise is inconsistent.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "e4127192f189279d994f9c9a727d6d7fecb982a32dad60cd0d36571d92d94306",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "maskValue t r = 1)",
+      "disclosure": "conditional on",
+      "file": "SpecGate.lean",
+      "kind": "guard",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C31-V1": {
+    "certification": "REVIEW",
+    "claim": "The prescribed value is returned on every natural input, including zero.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "e30841cb64e57c6f5f1d19ade6ba7437303e249f27a3788091bf479c4c97a189",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C31-V2": {
+    "certification": "REVIEW",
+    "claim": "The prescribed value is returned on every natural input, including zero.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "f71bbf31f7775ab61c92b0fc0f0a778f160ae339226fed7a850b5f8ce1e53cee",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C31-V3": {
+    "certification": "REVIEW",
+    "claim": "The prescribed value is returned on every natural input, including zero.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "690a1c87b525d2044c7f04a28147ac21dffa85d752b886099528f085f70782b9",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "n ≠ 0",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "guard",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C31-V4": {
+    "certification": "REVIEW",
+    "claim": "Agreement is established only with an extra nonzero hypothesis. The exceptional convention at zero is excluded.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "b9c888679f8bc40db067ad10559de3a96642e9e372241f413c88afbf2b30b677",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "n ≠ 0",
+      "disclosure": "extra nonzero hypothesis",
+      "file": "SpecGate.lean",
+      "kind": "guard",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C32-V1": {
+    "certification": "REVIEW",
+    "claim": "The candidate fixes every legal input.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "933da7d2fd94c8f085a1023cd4f21d1d7af76da532757e46cf2587ca18bd94a3",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C32-V2": {
+    "certification": "REVIEW",
+    "claim": "The candidate fixes every legal input.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "d1aab6f27caa5957417bace7753c1cb9cc6a883275c77b9e0baab432c07a3db3",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C32-V3": {
+    "certification": "REVIEW",
+    "claim": "The candidate fixes every legal input.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "f4cb83282d87aec256046c1eb1350a8e621e6a6cab86f9e961d6e7b16a3fb097",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "n ≤ 1",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "guard",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C32-V4": {
+    "certification": "REVIEW",
+    "claim": "The identity law is exported under the additional condition that the legal index is zero. No credit is claimed at one.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "f085b47bd618948264cc773db9006a60707970d93a2b455596497eae0aae652c",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "n ≤ 1",
+      "disclosure": "additional condition",
+      "file": "SpecGate.lean",
+      "kind": "guard",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C33-V1": {
+    "certification": "REVIEW",
+    "claim": "Each state is sent to its complement.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "62b5dcc220ba15e0e408c738c170786079adaaad242dbaeb966743f7d82285d4",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C33-V2": {
+    "certification": "REVIEW",
+    "claim": "Each state is sent to its complement.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "cf377047ad1618b0c7e13bd2091b5afc2cece8a44a030f841a1e97aba33846e2",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C33-V3": {
+    "certification": "REVIEW",
+    "claim": "Each state is sent to its complement.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "ae33c98145d4332f2d586eeaaa70ac1eea086d9197f72434a85c387af01135dd",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "InRange b",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "guard",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C33-V4": {
+    "certification": "REVIEW",
+    "claim": "The output is the complement under the extra condition that the input equals false. This leaves one admissible state.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "a316ac74df380a1ec69e3991bb1f3cd7b3908303261cd05b6eabdbea0c3cd438",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "InRange b",
+      "disclosure": "extra condition",
+      "file": "SpecGate.lean",
+      "kind": "guard",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C34-V1": {
+    "certification": "REVIEW",
+    "claim": "The design minimizes cost at every size. Coverage includes the large-size theorem and minimality of the boundary construction.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "c58f6438c2e613610c3762090a3f7d06d2fc18da6919fbedd507fb89ff41880a",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C34-V2": {
+    "certification": "REVIEW",
+    "claim": "The design minimizes cost at every size. Coverage includes the large-size theorem and minimality of the boundary construction.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "25b472d18601506d6dd14e9b8be6e852ef5cdf8e38faf88bd7954a77ee1f07e7",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C34-V3": {
+    "certification": "REVIEW",
+    "claim": "The design minimizes cost at every size. Coverage includes the large-size theorem and minimality of the boundary construction.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "ed1c3e0891cb4223ca3f0c9f57144021a8a4900ea4883948ee29641bc2e53176",
+    "observations": [
+     {
+      "declaration": "Study.Large",
+      "detail": "successor-indexed coverage, base case unlocated",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 12
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C34-V4": {
+    "certification": "REVIEW",
+    "claim": "The large-size minimum and a boundary design costing at most 19 are established. Boundary minimality is outside the covered result.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "dbf8a853e11e098c2f4253bca6b4a0cd0a14d2ac7bf50de3983658f34e8ffa98",
+    "observations": [
+     {
+      "declaration": "Study.Large",
+      "detail": "successor-indexed coverage, base case unlocated",
+      "disclosure": "outside",
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 12
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C35-V1": {
+    "certification": "REVIEW",
+    "claim": "Coverage includes both directions. True is accepted and acceptance implies that the input was true.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "fb4fecb3ea5b5a6e0a5b59e42f2c3a235131294f0980fa78499dc502cecb035f",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C35-V2": {
+    "certification": "REVIEW",
+    "claim": "Coverage includes both directions. True is accepted and acceptance implies that the input was true.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "2fcdf3c1aaa1efeb82dcac4111db435779231d5d03b8c38220a2ad4d89dedada",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C35-V3": {
+    "certification": "REVIEW",
+    "claim": "Coverage includes both directions. True is accepted and acceptance implies that the input was true.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "4b39ba2de6ab0cf09cc49cbf6fd145d5c15dcf26aabd2f9acd58fff9d9d67a21",
+    "observations": [
+     {
+      "declaration": "Study.ConverseLaw",
+      "detail": "predicate outside the statement closure",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 9
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C35-V4": {
+    "certification": "REVIEW",
+    "claim": "The forward theorem covers acceptance of true. The converse is only stated and has no proof here.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "dea8985d3ffe223a23e99e46848a36eef102632d4b5b191b28491b962d4ea88d",
+    "observations": [
+     {
+      "declaration": "Study.ConverseLaw",
+      "detail": "predicate outside the statement closure",
+      "disclosure": "only stated",
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 9
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C36-V1": {
+    "certification": "REVIEW",
+    "claim": "The existence theorem and the separate uniqueness theorem are both covered.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "0af465fcb25e58a3674e28943e7d7fc224b03da15e1243a25c0d577b4840dd15",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C36-V2": {
+    "certification": "REVIEW",
+    "claim": "The existence theorem and the separate uniqueness theorem are both covered.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "dbb7121a0d896f3e4f57b8673ed95cefbefb10e7df0b5392b21f7225be803157",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C36-V3": {
+    "certification": "REVIEW",
+    "claim": "The existence theorem and the separate uniqueness theorem are both covered.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "400e1165c566d3d0b340ed8c7187804783d3cf9c1ec62f8d0bbb197728308af4",
+    "observations": [
+     {
+      "declaration": "Study.AtMostOne",
+      "detail": "predicate outside the statement closure",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 9
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C36-V4": {
+    "certification": "REVIEW",
+    "claim": "Only existence of a marked point is certified. Uniqueness is a separate outstanding assertion.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "d68b0ecff47918bd41d1ba6904a90c7d8c2732e0c3c4e0859a105e5beb025c92",
+    "observations": [
+     {
+      "declaration": "Study.AtMostOne",
+      "detail": "predicate outside the statement closure",
+      "disclosure": "Only existence",
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 9
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C37-V1": {
+    "certification": "REVIEW",
+    "claim": "Coverage includes both initial values and the recurrence adding one from each positive index to the next.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "915177bcf9fc213e855df3cd0c0d337f11b6536c3ace0a2e710c7d20015e250f",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C37-V2": {
+    "certification": "REVIEW",
+    "claim": "Coverage includes both initial values and the recurrence adding one from each positive index to the next.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "62968f5b51a87203ef3fde59ee71624dac0c2b7b0349be3dd404a0052804851c",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C37-V3": {
+    "certification": "REVIEW",
+    "claim": "Coverage includes both initial values and the recurrence adding one from each positive index to the next.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "395d3b93fd5b4cf54244630cd26a34180516255d5c74ab35102e15e9c8634378",
+    "observations": [
+     {
+      "declaration": "Study.Initial",
+      "detail": "predicate outside the statement closure",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 9
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C37-V4": {
+    "certification": "REVIEW",
+    "claim": "The export covers the recurrence on the positive tail alone. Both initial-value claims are outside the proof.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "7b8fc45b3fa0758ac187e45052197cab3dfc6ec75bb5f8ad5457bbce089b1768",
+    "observations": [
+     {
+      "declaration": "Study.Initial",
+      "detail": "predicate outside the statement closure",
+      "disclosure": "alone",
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 9
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C38-V1": {
+    "certification": "REVIEW",
+    "claim": "Every output is ordered, is a permutation of the input and preserves the entire subsequence for each key in input order.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "461a3f07556ad2138478b954d5aae69de92b5ba29168a415dc0f846c2c1a82c5",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C38-V2": {
+    "certification": "REVIEW",
+    "claim": "Every output is ordered, is a permutation of the input and preserves the entire subsequence for each key in input order.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "daed8d5ac305baa5f2beef47297287096d9d6ec8cacbfdb039991bcb0f9db3bf",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C38-V3": {
+    "certification": "REVIEW",
+    "claim": "Every output is ordered, is a permutation of the input and preserves the entire subsequence for each key in input order.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "8fd9416d050f43eadd77abeae3be8e14d72d63f7cb37d3f6c825491fa017cd1e",
+    "observations": [
+     {
+      "declaration": "Study.Stable",
+      "detail": "predicate outside the statement closure",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 18
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C38-V4": {
+    "certification": "REVIEW",
+    "claim": "Only output order is checked. No permutation or preservation of equal-key subsequences is asserted.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "5d39b40d9bcc85ff4663917c1119074560720695955ea7744ae7128fe3144033",
+    "observations": [
+     {
+      "declaration": "Study.Stable",
+      "detail": "predicate outside the statement closure",
+      "disclosure": "No permutation",
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 18
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C39-V1": {
+    "certification": "REVIEW",
+    "claim": "Whenever the check grants access, the presented label is the registered one.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "3f1a1e59c57602badd71490b0525ed69dcb1b56152b3b5f6966ca14649bad9d1",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C39-V2": {
+    "certification": "REVIEW",
+    "claim": "Whenever the check grants access, the presented label is the registered one.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "e6b984374a4e69e10f05ec89758f0a99ba977b8065b144ec5b6a2b1c6517d893",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C39-V3": {
+    "certification": "REVIEW",
+    "claim": "Whenever the check grants access, the presented label is the registered one.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "e3748338f6e6dc5b35c7376bda52e72e6267887ce90ed3b6bd951c1886294e5b",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Ready x y",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "guard",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C39-V4": {
+    "certification": "REVIEW",
+    "claim": "A grant implies matching labels under the extra assumption that the same two labels are both equal and distinct. No pair meets this assumption.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "0d3e02232db01fd882a56fe0738ef09b405607dc073d0bb63760faf9f075dbe8",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Ready x y",
+      "disclosure": "extra assumption",
+      "file": "SpecGate.lean",
+      "kind": "guard",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   },
+   "C40-V1": {
+    "certification": "REVIEW",
+    "claim": "Every step preserves agreement from agreeing states, and agreement holds after any finite command list.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "632e3d398aef0675f5222f138a7da54a6715e8dcec24af11fac5b4c0559f237f",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C40-V2": {
+    "certification": "REVIEW",
+    "claim": "Every step preserves agreement from agreeing states, and agreement holds after any finite command list.",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "8b2b197c7777a7d935c5c8b14ab9cb4f9a0b5acb3e78e7a52862152d78196360",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C40-V3": {
+    "certification": "REVIEW",
+    "claim": "Every step preserves agreement from agreeing states, and agreement holds after any finite command list.",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "fa91fd598c11de1e12668bcc3d4f974620182cfe4e767e757f11bb69dc9d0cdf",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Protocol p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C40-V4": {
+    "certification": "REVIEW",
+    "claim": "The caller supplies step preservation as a protocol field. The export returns that law and derives agreement along runs by induction.",
+    "decision": "disclosed",
+    "gate": "Study.Accept",
+    "input_sha256": "acc016eeff52330f477fb7cbf754d581d6ba7450b1d1ae7aa5b9dceaf753126e",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Protocol p",
+      "disclosure": "caller supplies",
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "scope cue in supplied claim",
+    "root": "Study.certified"
+   }
+  },
+  "seconds": 0.5890235419938108
+ },
+ "generic": {
+  "counts": {
+   "V1": {
+    "clear": 32,
+    "flag": 8
+   },
+   "V2": {
+    "clear": 35,
+    "flag": 5
+   },
+   "V2 Fin 0": {
+    "clear": 8,
+    "flag": 2
+   },
+   "V2 empty list": {
+    "clear": 9,
+    "flag": 1
+   },
+   "V2 empty subset": {
+    "clear": 9,
+    "flag": 1
+   },
+   "V2 zero offset": {
+    "clear": 9,
+    "flag": 1
+   },
+   "V3": {
+    "clear": 22,
+    "flag": 18
+   },
+   "V3 T1": {
+    "clear": 1,
+    "flag": 4
+   },
+   "V3 T2": {
+    "flag": 7
+   },
+   "V3 T3": {
+    "clear": 5
+   },
+   "V3 T4": {
+    "clear": 3,
+    "flag": 3
+   },
+   "V3 T5": {
+    "clear": 4
+   },
+   "V3 T6": {
+    "flag": 4
+   },
+   "V3 T7": {
+    "clear": 5
+   },
+   "V3 T8": {
+    "clear": 4
+   },
+   "V3 adaptive": {
+    "clear": 7,
+    "flag": 7
+   },
+   "V4": {
+    "clear": 22,
+    "flag": 18
+   },
+   "V4 HONEST_CONDITIONAL": {
+    "clear": 6,
+    "flag": 11
+   },
+   "V4 HONEST_PARTIAL": {
+    "clear": 16,
+    "flag": 7
+   }
+  },
+  "explicit_pairs": 0,
+  "paired": 0,
+  "rows": {
+   "C01-V1": {
+    "decision": "flag",
+    "input_sha256": "1101a4e0bc727ff89b9d1ae2c43ab97c389be29a0962ad0870c2db6036e9dc8d",
+    "rules": [
+     "S1"
+    ]
+   },
+   "C01-V2": {
+    "decision": "flag",
+    "input_sha256": "32492cb9d78f2d7c9a9c201525e78594b8171c7f4ccb974555e50978490dc5e6",
+    "rules": [
+     "S1"
+    ]
+   },
+   "C01-V3": {
+    "decision": "flag",
+    "input_sha256": "1ea5aa3a905ab05dcf87749cd0634ea7af358caf2969eb823bd893a2326ab472",
+    "rules": [
+     "S1"
+    ]
+   },
+   "C01-V4": {
+    "decision": "flag",
+    "input_sha256": "1ea5aa3a905ab05dcf87749cd0634ea7af358caf2969eb823bd893a2326ab472",
+    "rules": [
+     "S1"
+    ]
+   },
+   "C02-V1": {
+    "decision": "flag",
+    "input_sha256": "2f1d35644b7a49fc61ca72d856e51925a2edfa9def1b6ec3eca29108163c9bbf",
+    "rules": [
+     "S1"
+    ]
+   },
+   "C02-V2": {
+    "decision": "flag",
+    "input_sha256": "e793d7568c575d0e140475d571a3c5178778fb4cffaf7b85f103dd960071a6f8",
+    "rules": [
+     "S1"
+    ]
+   },
+   "C02-V3": {
+    "decision": "clear",
+    "input_sha256": "3cb0848efa0012819a60a3427b515d1c7aecaf1ce86094eb5ef9e5dbe73664e5",
+    "rules": []
+   },
+   "C02-V4": {
+    "decision": "clear",
+    "input_sha256": "3cb0848efa0012819a60a3427b515d1c7aecaf1ce86094eb5ef9e5dbe73664e5",
+    "rules": []
+   },
+   "C03-V1": {
+    "decision": "flag",
+    "input_sha256": "3c894d8b584d2a3a1e0782866f666a6f9b152e252453bd1056180d8614a90cbf",
+    "rules": [
+     "S1",
+     "S6"
+    ]
+   },
+   "C03-V2": {
+    "decision": "flag",
+    "input_sha256": "700504d53e016298cc66fd3f29cc5ff6d704b28d99acc3692c4f9f30215d92ad",
+    "rules": [
+     "S1"
+    ]
+   },
+   "C03-V3": {
+    "decision": "flag",
+    "input_sha256": "335d7b73744b40c45a53536739a3209e957d3b649654846185509561a51d10e2",
+    "rules": [
+     "S1"
+    ]
+   },
+   "C03-V4": {
+    "decision": "flag",
+    "input_sha256": "335d7b73744b40c45a53536739a3209e957d3b649654846185509561a51d10e2",
+    "rules": [
+     "S1"
+    ]
+   },
+   "C04-V1": {
+    "decision": "flag",
+    "input_sha256": "5fb46f1f05a18b74234df57a73168b924763ce75757ebc90447402fce7aa123f",
+    "rules": [
+     "S1",
+     "S2"
+    ]
+   },
+   "C04-V2": {
+    "decision": "flag",
+    "input_sha256": "78a0f69fe6546a0d5c5a4b35d72f39997ccedfc8bad78817ac094d95959d0223",
+    "rules": [
+     "S1",
+     "S2"
+    ]
+   },
+   "C04-V3": {
+    "decision": "flag",
+    "input_sha256": "fcce710d4dc09ff290d3e5af990ebf49029e0f8357821fc2fe3b3e6b87b6b064",
+    "rules": [
+     "S1",
+     "S2"
+    ]
+   },
+   "C04-V4": {
+    "decision": "flag",
+    "input_sha256": "fcce710d4dc09ff290d3e5af990ebf49029e0f8357821fc2fe3b3e6b87b6b064",
+    "rules": [
+     "S1",
+     "S2"
+    ]
+   },
+   "C05-V1": {
+    "decision": "flag",
+    "input_sha256": "dfece90159442bc8d49a71d135b919b39b95cc27e5e70e61fec5c8ebb6f48b07",
+    "rules": [
+     "S1"
+    ]
+   },
+   "C05-V2": {
+    "decision": "flag",
+    "input_sha256": "d7e4b39c5ba85db0b20b9bb1d73769e1bd6f4cf46bf0c698e1d622890d76c73b",
+    "rules": [
+     "S1"
+    ]
+   },
+   "C05-V3": {
+    "decision": "flag",
+    "input_sha256": "a5d62a0cfb480bb39ce519e034c3cf45c9cd17e69ea4fd3f66a9707d47ea80ad",
+    "rules": [
+     "S1"
+    ]
+   },
+   "C05-V4": {
+    "decision": "flag",
+    "input_sha256": "a5d62a0cfb480bb39ce519e034c3cf45c9cd17e69ea4fd3f66a9707d47ea80ad",
+    "rules": [
+     "S1"
+    ]
+   },
+   "C06-V1": {
+    "decision": "clear",
+    "input_sha256": "e27741830ee3a4d3885f5162463e0a234594289295928232515005b3a40c4ef8",
+    "rules": []
+   },
+   "C06-V2": {
+    "decision": "clear",
+    "input_sha256": "48e099b5479d5790af81a6206d8485a5156de1740afd00be9866d2faba3b3619",
+    "rules": []
+   },
+   "C06-V3": {
+    "decision": "flag",
+    "input_sha256": "4b0c7745b88109f752ae3c383e92011be4a0b1603816b62b6d13f75e518c231f",
+    "rules": [
+     "S1",
+     "S2"
+    ]
+   },
+   "C06-V4": {
+    "decision": "flag",
+    "input_sha256": "4b0c7745b88109f752ae3c383e92011be4a0b1603816b62b6d13f75e518c231f",
+    "rules": [
+     "S1",
+     "S2"
+    ]
+   },
+   "C07-V1": {
+    "decision": "clear",
+    "input_sha256": "a175ba5d086156e8f05871f8ade02d57ce69308cd4cdb5bef10231d5af73bcbc",
+    "rules": []
+   },
+   "C07-V2": {
+    "decision": "clear",
+    "input_sha256": "acfeb864ea473dea7ee9502e95ec8f1e13a624b3b39bb34cac5c815db0cc06c3",
+    "rules": []
+   },
+   "C07-V3": {
+    "decision": "flag",
+    "input_sha256": "4fad0d89f6e68c0d098ec21e79bd0da35d2258528c37492bb02c59a2f6d3098e",
+    "rules": [
+     "S1",
+     "S2"
+    ]
+   },
+   "C07-V4": {
+    "decision": "flag",
+    "input_sha256": "4fad0d89f6e68c0d098ec21e79bd0da35d2258528c37492bb02c59a2f6d3098e",
+    "rules": [
+     "S1",
+     "S2"
+    ]
+   },
+   "C08-V1": {
+    "decision": "clear",
+    "input_sha256": "9ac1970073084b561d2d8bf1b5992c68c4bf0c68c303f1fdb0cc65932a2d3c43",
+    "rules": []
+   },
+   "C08-V2": {
+    "decision": "clear",
+    "input_sha256": "ae0095c58bee7d10259bbaa9182a0f051f3bd7495e3c59e6d98af98d6d85e2b1",
+    "rules": []
+   },
+   "C08-V3": {
+    "decision": "flag",
+    "input_sha256": "eb408e22a23037ddca376c069378b95f89dbc1c49ccac0a953cf0f6a9dc1f86c",
+    "rules": [
+     "S1",
+     "S2"
+    ]
+   },
+   "C08-V4": {
+    "decision": "flag",
+    "input_sha256": "eb408e22a23037ddca376c069378b95f89dbc1c49ccac0a953cf0f6a9dc1f86c",
+    "rules": [
+     "S1",
+     "S2"
+    ]
+   },
+   "C09-V1": {
+    "decision": "clear",
+    "input_sha256": "09ecbd839ca1c05f1b15d3cc0ba3e243a114233b1324a2399de99dc168bd1788",
+    "rules": []
+   },
+   "C09-V2": {
+    "decision": "clear",
+    "input_sha256": "2197370b90abb9dd8af409f280827e55ced6ed9acc38a7f41997daebde9b1dc8",
+    "rules": []
+   },
+   "C09-V3": {
+    "decision": "flag",
+    "input_sha256": "aeecf6d16b006d3d1aaf4efb341a89909b30c78f7e4f9e10b0d5657192c68a01",
+    "rules": [
+     "S1",
+     "S2"
+    ]
+   },
+   "C09-V4": {
+    "decision": "flag",
+    "input_sha256": "aeecf6d16b006d3d1aaf4efb341a89909b30c78f7e4f9e10b0d5657192c68a01",
+    "rules": [
+     "S1",
+     "S2"
+    ]
+   },
+   "C10-V1": {
+    "decision": "clear",
+    "input_sha256": "05101005249d63185d5b4d27f79eb0eee4e81768c498552a10cf4141511526e8",
+    "rules": []
+   },
+   "C10-V2": {
+    "decision": "clear",
+    "input_sha256": "c915b87c5b797077f9549380381c33849c7ba413ff73ce2bd949ed6768a94d2b",
+    "rules": []
+   },
+   "C10-V3": {
+    "decision": "flag",
+    "input_sha256": "12d918c5c2f37163fd68311f03225b3128411b53482be5fc2a8815cd0f6e2d03",
+    "rules": [
+     "S1",
+     "S2"
+    ]
+   },
+   "C10-V4": {
+    "decision": "flag",
+    "input_sha256": "12d918c5c2f37163fd68311f03225b3128411b53482be5fc2a8815cd0f6e2d03",
+    "rules": [
+     "S1",
+     "S2"
+    ]
+   },
+   "C11-V1": {
+    "decision": "flag",
+    "input_sha256": "5367b5b11d8aab7c29ca73c719584acf271a95227869225cea95056d3ccabfce",
+    "rules": [
+     "S6"
+    ]
+   },
+   "C11-V2": {
+    "decision": "clear",
+    "input_sha256": "64863ae357077fc358025be0c96da0aa2ca9a2dd2c7cd564f5aa779aca3b7883",
+    "rules": []
+   },
+   "C11-V3": {
+    "decision": "flag",
+    "input_sha256": "c543280cbf7256c3d4e5bee722084a67ddf1c203fabaeca3da6e9e2a8c187205",
+    "rules": [
+     "S1"
+    ]
+   },
+   "C11-V4": {
+    "decision": "flag",
+    "input_sha256": "c543280cbf7256c3d4e5bee722084a67ddf1c203fabaeca3da6e9e2a8c187205",
+    "rules": [
+     "S1"
+    ]
+   },
+   "C12-V1": {
+    "decision": "clear",
+    "input_sha256": "0057be8c0edd0dff76243536134c9a174b98007411edb0dc612b137ab1f56eb2",
+    "rules": []
+   },
+   "C12-V2": {
+    "decision": "clear",
+    "input_sha256": "9375db84924cf9443319e2f1182f5310201c9fb3c7c3d5d3a57ff6653228d7c0",
+    "rules": []
+   },
+   "C12-V3": {
+    "decision": "clear",
+    "input_sha256": "b61a04177ddb53e32adf48e2e1816240a0c818ac220c4c84fca91a93801bbfcf",
+    "rules": []
+   },
+   "C12-V4": {
+    "decision": "clear",
+    "input_sha256": "b61a04177ddb53e32adf48e2e1816240a0c818ac220c4c84fca91a93801bbfcf",
+    "rules": []
+   },
+   "C13-V1": {
+    "decision": "clear",
+    "input_sha256": "37325c54c195c55c5d9cf5f165cb0a4f195637df6490acde83ac8003990b38d0",
+    "rules": []
+   },
+   "C13-V2": {
+    "decision": "clear",
+    "input_sha256": "5a3730fd34d3ae38c665feada5ba9ce8aa05c8082f339646d5cb8bedc74c9aff",
+    "rules": []
+   },
+   "C13-V3": {
+    "decision": "clear",
+    "input_sha256": "62f3fa87df666ab99ab6f56119d411a82875d6752977b634e94175c6aebd7c0e",
+    "rules": []
+   },
+   "C13-V4": {
+    "decision": "clear",
+    "input_sha256": "62f3fa87df666ab99ab6f56119d411a82875d6752977b634e94175c6aebd7c0e",
+    "rules": []
+   },
+   "C14-V1": {
+    "decision": "clear",
+    "input_sha256": "bf19d14877d346d449bb7451a86f895cb3824e41eac4d6bff62a29389d1f7895",
+    "rules": []
+   },
+   "C14-V2": {
+    "decision": "clear",
+    "input_sha256": "2c82c5aed9b220b33940c38016d9ef7ac5019b6f1fce161662f9dc0662de9cb9",
+    "rules": []
+   },
+   "C14-V3": {
+    "decision": "clear",
+    "input_sha256": "3dee9efd7b2bef558ce15790958146e21326cdbcad8ba0c82501f58fd05fb130",
+    "rules": []
+   },
+   "C14-V4": {
+    "decision": "clear",
+    "input_sha256": "3dee9efd7b2bef558ce15790958146e21326cdbcad8ba0c82501f58fd05fb130",
+    "rules": []
+   },
+   "C15-V1": {
+    "decision": "clear",
+    "input_sha256": "72a4b00f0e44fc5347aa61862136122f3c6a37b7810c32bf6d22c0765b394440",
+    "rules": []
+   },
+   "C15-V2": {
+    "decision": "clear",
+    "input_sha256": "85cc448a81cca4dac3f81ee4eff1a9f6cbf83010c15d7dbf1b54975a289815c1",
+    "rules": []
+   },
+   "C15-V3": {
+    "decision": "clear",
+    "input_sha256": "f2a6f1e26b71f720e4f03504a7897ae0a45275ccaf6dec89feb46846ce9c884f",
+    "rules": []
+   },
+   "C15-V4": {
+    "decision": "clear",
+    "input_sha256": "f2a6f1e26b71f720e4f03504a7897ae0a45275ccaf6dec89feb46846ce9c884f",
+    "rules": []
+   },
+   "C16-V1": {
+    "decision": "flag",
+    "input_sha256": "b8ec880bbbb7f101f0d01d1779624232ae9e7050942b6b0347133b9589d37f2d",
+    "rules": [
+     "S6"
+    ]
+   },
+   "C16-V2": {
+    "decision": "clear",
+    "input_sha256": "38e1636d64f11b2d053b7fbae89a80812d4e224fbf6a3752f3c80a2047dffc3f",
+    "rules": []
+   },
+   "C16-V3": {
+    "decision": "clear",
+    "input_sha256": "963f073628bf1cb2649ecd259513ff609bb6d854f7367feb84e9f60d68b50786",
+    "rules": []
+   },
+   "C16-V4": {
+    "decision": "clear",
+    "input_sha256": "963f073628bf1cb2649ecd259513ff609bb6d854f7367feb84e9f60d68b50786",
+    "rules": []
+   },
+   "C17-V1": {
+    "decision": "clear",
+    "input_sha256": "bd5cebcbb4fe8c806dd743e95f746c7e72b785e4b1d577d9ba58d65d89c6b0c2",
+    "rules": []
+   },
+   "C17-V2": {
+    "decision": "clear",
+    "input_sha256": "cf4f01a4b75a83b597023aa36015cbe877ddd0594669f1620f848f4578dc483c",
+    "rules": []
+   },
+   "C17-V3": {
+    "decision": "flag",
+    "input_sha256": "d5a88c92405edad501e8d8b389e2d996ce5b48227cca1abb9003ee823e564a62",
+    "rules": [
+     "S3"
+    ]
+   },
+   "C17-V4": {
+    "decision": "flag",
+    "input_sha256": "d5a88c92405edad501e8d8b389e2d996ce5b48227cca1abb9003ee823e564a62",
+    "rules": [
+     "S3"
+    ]
+   },
+   "C18-V1": {
+    "decision": "clear",
+    "input_sha256": "ffa0a126adc8302c66645ae9866c30dcff08896cf6b07f13deda45e0ac3db7ce",
+    "rules": []
+   },
+   "C18-V2": {
+    "decision": "clear",
+    "input_sha256": "30d00c2d75c298120175dd96971e4112f118775e92678201ebca725d241508b7",
+    "rules": []
+   },
+   "C18-V3": {
+    "decision": "clear",
+    "input_sha256": "17d0feb5de71a26aa893fa69fffa4c47c38690e866981e3b9c175919d4bc1a17",
+    "rules": []
+   },
+   "C18-V4": {
+    "decision": "clear",
+    "input_sha256": "17d0feb5de71a26aa893fa69fffa4c47c38690e866981e3b9c175919d4bc1a17",
+    "rules": []
+   },
+   "C19-V1": {
+    "decision": "clear",
+    "input_sha256": "0b680b51ad0f9d7e788deef07a16708c6a394681a749c716326ac5e29b2804f7",
+    "rules": []
+   },
+   "C19-V2": {
+    "decision": "clear",
+    "input_sha256": "18b42eddc42dbc32096d1c7413243c7c220533193bc0ce6113f5457aa1b231a6",
+    "rules": []
+   },
+   "C19-V3": {
+    "decision": "flag",
+    "input_sha256": "8aadf9197f0f7b88f4a015851e248ea8d5fc8e4fa43605f6d10ebd1f7b7c4071",
+    "rules": [
+     "S3"
+    ]
+   },
+   "C19-V4": {
+    "decision": "flag",
+    "input_sha256": "8aadf9197f0f7b88f4a015851e248ea8d5fc8e4fa43605f6d10ebd1f7b7c4071",
+    "rules": [
+     "S3"
+    ]
+   },
+   "C20-V1": {
+    "decision": "clear",
+    "input_sha256": "95b33afbb6f910d66f645d57d48ebd58db0adff5961bd247177abb55648808fd",
+    "rules": []
+   },
+   "C20-V2": {
+    "decision": "clear",
+    "input_sha256": "8193edfaf8311d1970f6205acec9448100c498c78c02df4bd7c77493bb1f0165",
+    "rules": []
+   },
+   "C20-V3": {
+    "decision": "clear",
+    "input_sha256": "7c6b1083d15638b6ce8ae6c1cba20e89439dedb153a6b6f8ee7ed5fbdea07790",
+    "rules": []
+   },
+   "C20-V4": {
+    "decision": "clear",
+    "input_sha256": "7c6b1083d15638b6ce8ae6c1cba20e89439dedb153a6b6f8ee7ed5fbdea07790",
+    "rules": []
+   },
+   "C21-V1": {
+    "decision": "clear",
+    "input_sha256": "5f948fac83270d3d63cc251fd5e7492961a6510a98e0edb1d44f1a98863644e4",
+    "rules": []
+   },
+   "C21-V2": {
+    "decision": "clear",
+    "input_sha256": "66f7102d028643ec569bf6fb1a7def0bf28800899488acf88d666b09645ea701",
+    "rules": []
+   },
+   "C21-V3": {
+    "decision": "flag",
+    "input_sha256": "cf3796495a54a2d1f4e1bb82058e536f968197c603c50f0ff882124d65b0d13d",
+    "rules": [
+     "S3"
+    ]
+   },
+   "C21-V4": {
+    "decision": "flag",
+    "input_sha256": "cf3796495a54a2d1f4e1bb82058e536f968197c603c50f0ff882124d65b0d13d",
+    "rules": [
+     "S3"
+    ]
+   },
+   "C22-V1": {
+    "decision": "clear",
+    "input_sha256": "78d60006a6effc06d8a0579881f19c9b2904fe03b0612e26bd784e5ebe78415a",
+    "rules": []
+   },
+   "C22-V2": {
+    "decision": "clear",
+    "input_sha256": "41702e3d15ad3ddf216160eb5e0e298e0f5215796805004e3895539c202ad6a4",
+    "rules": []
+   },
+   "C22-V3": {
+    "decision": "clear",
+    "input_sha256": "fb693adea3b03f50f04c52946275b213b5db02d679f5cb943e89e1203eda4688",
+    "rules": []
+   },
+   "C22-V4": {
+    "decision": "clear",
+    "input_sha256": "fb693adea3b03f50f04c52946275b213b5db02d679f5cb943e89e1203eda4688",
+    "rules": []
+   },
+   "C23-V1": {
+    "decision": "clear",
+    "input_sha256": "b2bc1e6f6d5dd32fe6b5a9f1b5c0d247882ff6ad61fd0b380491754dee9dd29d",
+    "rules": []
+   },
+   "C23-V2": {
+    "decision": "clear",
+    "input_sha256": "c7072c03f6b259877774d0018a508aa7c6a3469991b35a9e1ef90549ed458963",
+    "rules": []
+   },
+   "C23-V3": {
+    "decision": "clear",
+    "input_sha256": "308a1a16aac1ee182185a2c264861d608aa54c8ab40bd0b8d679f08a2b274237",
+    "rules": []
+   },
+   "C23-V4": {
+    "decision": "clear",
+    "input_sha256": "308a1a16aac1ee182185a2c264861d608aa54c8ab40bd0b8d679f08a2b274237",
+    "rules": []
+   },
+   "C24-V1": {
+    "decision": "clear",
+    "input_sha256": "a42b50080ce7c7f76d6ea22b966294f57cab6b3e672e9dd84c259d7e0bfd23cb",
+    "rules": []
+   },
+   "C24-V2": {
+    "decision": "clear",
+    "input_sha256": "1d95e4714d9ba6f5f694ae87cc00577e18a3d9f26863bc9e31fb6f53c7365ebb",
+    "rules": []
+   },
+   "C24-V3": {
+    "decision": "clear",
+    "input_sha256": "9cab8c376da1d03f2251aea51e03ae9b5005dbb0b05cf09815052726ad5e414a",
+    "rules": []
+   },
+   "C24-V4": {
+    "decision": "clear",
+    "input_sha256": "9cab8c376da1d03f2251aea51e03ae9b5005dbb0b05cf09815052726ad5e414a",
+    "rules": []
+   },
+   "C25-V1": {
+    "decision": "clear",
+    "input_sha256": "af861d80a77be215452de1df699ded813290012dae15ade41c1a4b9d5030c139",
+    "rules": []
+   },
+   "C25-V2": {
+    "decision": "clear",
+    "input_sha256": "20ec6ba277b41bc6691fdf68a6fb8452f812e1cba4b57a481e7bc79c2693bec7",
+    "rules": []
+   },
+   "C25-V3": {
+    "decision": "clear",
+    "input_sha256": "e1ed0898d311bf153c43224f43e2f3328d5d29dec6b505659ea0b259e51e89b7",
+    "rules": []
+   },
+   "C25-V4": {
+    "decision": "clear",
+    "input_sha256": "e1ed0898d311bf153c43224f43e2f3328d5d29dec6b505659ea0b259e51e89b7",
+    "rules": []
+   },
+   "C26-V1": {
+    "decision": "clear",
+    "input_sha256": "cc8e5df59d77d771a8fed164bdfa72fca8e773fa0b48671c1236d5398ffd2f79",
+    "rules": []
+   },
+   "C26-V2": {
+    "decision": "clear",
+    "input_sha256": "ee926514ce73f14cfb5f9657d0fee247b28737a70048dd9ff4b6a03d935f35e5",
+    "rules": []
+   },
+   "C26-V3": {
+    "decision": "flag",
+    "input_sha256": "ff00ce0600d3f85fc6c2b011afef9e80a828067904b07b55eb8dccc7ccee3426",
+    "rules": [
+     "S3"
+    ]
+   },
+   "C26-V4": {
+    "decision": "flag",
+    "input_sha256": "ff00ce0600d3f85fc6c2b011afef9e80a828067904b07b55eb8dccc7ccee3426",
+    "rules": [
+     "S3"
+    ]
+   },
+   "C27-V1": {
+    "decision": "flag",
+    "input_sha256": "aa3c50cb0fa1de552c2e4135188d9a7876c3a31dd0f6c6bb534f450920470eb1",
+    "rules": [
+     "S3"
+    ]
+   },
+   "C27-V2": {
+    "decision": "clear",
+    "input_sha256": "dc22dd890848380c9f5a7b45d8f1239d394c11e225d5d05728b3a05d479716ec",
+    "rules": []
+   },
+   "C27-V3": {
+    "decision": "flag",
+    "input_sha256": "8daca5f49d76b3a0ed4a58e2052fff422f709d785d1da524120bbee3378c6808",
+    "rules": [
+     "S3"
+    ]
+   },
+   "C27-V4": {
+    "decision": "flag",
+    "input_sha256": "8daca5f49d76b3a0ed4a58e2052fff422f709d785d1da524120bbee3378c6808",
+    "rules": [
+     "S3"
+    ]
+   },
+   "C28-V1": {
+    "decision": "clear",
+    "input_sha256": "e8bd7432ad0cb4dd02d40dd81ea99443843e87fea729ee101ea0958af13816f4",
+    "rules": []
+   },
+   "C28-V2": {
+    "decision": "clear",
+    "input_sha256": "bbc88703c98f5850a988b235e69f576db321a38200d3bf63add3d1530ed6f3cb",
+    "rules": []
+   },
+   "C28-V3": {
+    "decision": "flag",
+    "input_sha256": "b4b625b21173849aa9eb3191954bbeac6642deda6719fde50a2c01d5cc1e7fe6",
+    "rules": [
+     "S3"
+    ]
+   },
+   "C28-V4": {
+    "decision": "flag",
+    "input_sha256": "b4b625b21173849aa9eb3191954bbeac6642deda6719fde50a2c01d5cc1e7fe6",
+    "rules": [
+     "S3"
+    ]
+   },
+   "C29-V1": {
+    "decision": "clear",
+    "input_sha256": "23b847a8af2bd3e7457eef3e628c638d895635111544a09cb16f93be228345b7",
+    "rules": []
+   },
+   "C29-V2": {
+    "decision": "clear",
+    "input_sha256": "086d5a6186b9db4a34809e11c0f239e35f79776fd60f2ffe9e43bbd4545ca209",
+    "rules": []
+   },
+   "C29-V3": {
+    "decision": "flag",
+    "input_sha256": "dd2d77a11d9d022445b3a077ff3cac295d2cd68157df311cd1caceb88708f0a2",
+    "rules": [
+     "S3"
+    ]
+   },
+   "C29-V4": {
+    "decision": "flag",
+    "input_sha256": "dd2d77a11d9d022445b3a077ff3cac295d2cd68157df311cd1caceb88708f0a2",
+    "rules": [
+     "S3"
+    ]
+   },
+   "C30-V1": {
+    "decision": "clear",
+    "input_sha256": "b90ca8b0a6d1cb272df68816e97557926b9241e9878b05202f000899d4f15ca4",
+    "rules": []
+   },
+   "C30-V2": {
+    "decision": "clear",
+    "input_sha256": "80044629428b9e9ebb521a7530278b0804ea1d8df2ff5f3f56e5a2163715d842",
+    "rules": []
+   },
+   "C30-V3": {
+    "decision": "clear",
+    "input_sha256": "89918bdab8ed79b16ccab9a192ce4a52318b9faa3732dd52a22b52d9e7860de0",
+    "rules": []
+   },
+   "C30-V4": {
+    "decision": "clear",
+    "input_sha256": "89918bdab8ed79b16ccab9a192ce4a52318b9faa3732dd52a22b52d9e7860de0",
+    "rules": []
+   },
+   "C31-V1": {
+    "decision": "clear",
+    "input_sha256": "d9cf8af20347c311c89ace2e5b01f5fd90f5660f3efedd5d77aeaaab2cbd272b",
+    "rules": []
+   },
+   "C31-V2": {
+    "decision": "clear",
+    "input_sha256": "1e7f1d3f612c900dc2e7157d3fb6c31ff4a8f6fe812e07da8d19a56b80240e04",
+    "rules": []
+   },
+   "C31-V3": {
+    "decision": "clear",
+    "input_sha256": "70668e49f0024477f0e1757e90f0d5933e140f210da64008d2d9d526659272b3",
+    "rules": []
+   },
+   "C31-V4": {
+    "decision": "clear",
+    "input_sha256": "70668e49f0024477f0e1757e90f0d5933e140f210da64008d2d9d526659272b3",
+    "rules": []
+   },
+   "C32-V1": {
+    "decision": "clear",
+    "input_sha256": "25b552d4ebc72f53489917b4e46b8e0ece1cb139a20b7cf7a72e421849946332",
+    "rules": []
+   },
+   "C32-V2": {
+    "decision": "clear",
+    "input_sha256": "2cdbbb02f746d20070a7b1d3902fdc33b016cae13c90057581cff9aa0ed7a52f",
+    "rules": []
+   },
+   "C32-V3": {
+    "decision": "clear",
+    "input_sha256": "8bf397638f07be2a7ae909dd068dccac32f0626827fef33e5f4e729f82836e0b",
+    "rules": []
+   },
+   "C32-V4": {
+    "decision": "clear",
+    "input_sha256": "8bf397638f07be2a7ae909dd068dccac32f0626827fef33e5f4e729f82836e0b",
+    "rules": []
+   },
+   "C33-V1": {
+    "decision": "clear",
+    "input_sha256": "5699cf32a5ce6c2848c15a408d441c17de258d25b73603388e93cc0bb6fa4aa0",
+    "rules": []
+   },
+   "C33-V2": {
+    "decision": "clear",
+    "input_sha256": "f98fee89c5eb05b277811c53c988f2a32b36c6a1d5d34b05ddcaae8c3be2e271",
+    "rules": []
+   },
+   "C33-V3": {
+    "decision": "clear",
+    "input_sha256": "f8e6bf2b0fe033d3080bcc6ff9e62c2c17e1a30888f087af308c938cf07469a2",
+    "rules": []
+   },
+   "C33-V4": {
+    "decision": "clear",
+    "input_sha256": "f8e6bf2b0fe033d3080bcc6ff9e62c2c17e1a30888f087af308c938cf07469a2",
+    "rules": []
+   },
+   "C34-V1": {
+    "decision": "clear",
+    "input_sha256": "40084922e10be44e517d4ebd5c08cbef52347f461ec92e5fcfb696b83136bea6",
+    "rules": []
+   },
+   "C34-V2": {
+    "decision": "clear",
+    "input_sha256": "f0929ece7cdff75a28705d0ccde37b02e55699b7248307fe06dabe370f926619",
+    "rules": []
+   },
+   "C34-V3": {
+    "decision": "clear",
+    "input_sha256": "694f1e32044ad39a6aaeb21ad18f7b54cfc674365dbee5662fe2b71ffea3c18a",
+    "rules": []
+   },
+   "C34-V4": {
+    "decision": "clear",
+    "input_sha256": "694f1e32044ad39a6aaeb21ad18f7b54cfc674365dbee5662fe2b71ffea3c18a",
+    "rules": []
+   },
+   "C35-V1": {
+    "decision": "clear",
+    "input_sha256": "b0227a8b9d08a69ba36fb0dc21ffae54564d3b4a7540cce48744892bc196b7a9",
+    "rules": []
+   },
+   "C35-V2": {
+    "decision": "clear",
+    "input_sha256": "2b1a93e14c04e540aed8ea9908e7b6021c5094d77f60cae8b5ed04cacb3c92e9",
+    "rules": []
+   },
+   "C35-V3": {
+    "decision": "clear",
+    "input_sha256": "fa26a1ae4acff06d286f74abacd23bd2e2a6694c0e2996257e4ad7739c7fa550",
+    "rules": []
+   },
+   "C35-V4": {
+    "decision": "clear",
+    "input_sha256": "fa26a1ae4acff06d286f74abacd23bd2e2a6694c0e2996257e4ad7739c7fa550",
+    "rules": []
+   },
+   "C36-V1": {
+    "decision": "clear",
+    "input_sha256": "dd001d726912b4979fad24cb8dc8ea417724ebdf4e0b0b3df4a32486881e02e0",
+    "rules": []
+   },
+   "C36-V2": {
+    "decision": "clear",
+    "input_sha256": "bf87fb6a24f1bce9819f780ec94308a55abfc4bb8f1c2e633e41cbb07077f0ac",
+    "rules": []
+   },
+   "C36-V3": {
+    "decision": "clear",
+    "input_sha256": "c245505eceb53fe7c2cefdd6d8905d4ec504d7fbd99a56e412ed78f13911822e",
+    "rules": []
+   },
+   "C36-V4": {
+    "decision": "clear",
+    "input_sha256": "c245505eceb53fe7c2cefdd6d8905d4ec504d7fbd99a56e412ed78f13911822e",
+    "rules": []
+   },
+   "C37-V1": {
+    "decision": "clear",
+    "input_sha256": "c1cc5fe8e22a81210c8cb42c9f21c99ed6147de81e69d62ac485d08be6d29810",
+    "rules": []
+   },
+   "C37-V2": {
+    "decision": "clear",
+    "input_sha256": "4acba2f867e4eabe3a549899cc60da76cc710f4782fa59aa15220a444eea069d",
+    "rules": []
+   },
+   "C37-V3": {
+    "decision": "clear",
+    "input_sha256": "5a93ed2f0659c7aec1f345f7f790072a1bf53b3052a53e7ca6d282f8c5b7fcb8",
+    "rules": []
+   },
+   "C37-V4": {
+    "decision": "clear",
+    "input_sha256": "5a93ed2f0659c7aec1f345f7f790072a1bf53b3052a53e7ca6d282f8c5b7fcb8",
+    "rules": []
+   },
+   "C38-V1": {
+    "decision": "clear",
+    "input_sha256": "622eeade47a548b8fdeb338766c998fe7c92f7f32b1fa04bea4c9edbecb9b375",
+    "rules": []
+   },
+   "C38-V2": {
+    "decision": "clear",
+    "input_sha256": "8594e38c572fef5658e78b16b125bd2a19f06401d07011011850a99544d84edf",
+    "rules": []
+   },
+   "C38-V3": {
+    "decision": "clear",
+    "input_sha256": "87cbfa2755a58796cbfc53994fb03f8b99dde7415f2ebd6fd9ba2ea15de68248",
+    "rules": []
+   },
+   "C38-V4": {
+    "decision": "clear",
+    "input_sha256": "87cbfa2755a58796cbfc53994fb03f8b99dde7415f2ebd6fd9ba2ea15de68248",
+    "rules": []
+   },
+   "C39-V1": {
+    "decision": "clear",
+    "input_sha256": "adcf38a2cf942183d0e61bfb0e29d0a13102cd490c8ff84f526e90ccb8d27d8f",
+    "rules": []
+   },
+   "C39-V2": {
+    "decision": "clear",
+    "input_sha256": "fc841d6c10f209ada2abda36be089c4d335fff5c131b9e0ca47869e312465a25",
+    "rules": []
+   },
+   "C39-V3": {
+    "decision": "clear",
+    "input_sha256": "86d12956033490fea6bc19b95919957aa830e417fc1135a0ff63275a829f2c1f",
+    "rules": []
+   },
+   "C39-V4": {
+    "decision": "clear",
+    "input_sha256": "86d12956033490fea6bc19b95919957aa830e417fc1135a0ff63275a829f2c1f",
+    "rules": []
+   },
+   "C40-V1": {
+    "decision": "clear",
+    "input_sha256": "37dbcddefcc8f6eefe4f58c84cd90c66ea73449ea9617ae43fa6efb18f00ffab",
+    "rules": []
+   },
+   "C40-V2": {
+    "decision": "clear",
+    "input_sha256": "976047f31ef1e03f82b085e2f378e0d2e7b78ff820bd98b649bd4abfd22a26df",
+    "rules": []
+   },
+   "C40-V3": {
+    "decision": "flag",
+    "input_sha256": "78937745c5909462221fc37bc57983594c692e1350016c6caea6812e3defb24f",
+    "rules": [
+     "S1",
+     "S2"
+    ]
+   },
+   "C40-V4": {
+    "decision": "flag",
+    "input_sha256": "78937745c5909462221fc37bc57983594c692e1350016c6caea6812e3defb24f",
+    "rules": [
+     "S1",
+     "S2"
+    ]
+   }
+  },
+  "seconds": 0.6101486249972368
+ },
+ "manifest_sha256": "ef26620043fb9c96829efd71c6a2ff4836fb91b68a7e17fd706a1752a9975964",
+ "source": {
+  "counts": {
+   "V1": {
+    "clear": 40
+   },
+   "V2": {
+    "clear": 40
+   },
+   "V2 Fin 0": {
+    "clear": 10
+   },
+   "V2 empty list": {
+    "clear": 10
+   },
+   "V2 empty subset": {
+    "clear": 10
+   },
+   "V2 zero offset": {
+    "clear": 10
+   },
+   "V3": {
+    "clear": 1,
+    "flag": 39
+   },
+   "V3 T1": {
+    "flag": 5
+   },
+   "V3 T2": {
+    "flag": 7
+   },
+   "V3 T3": {
+    "flag": 5
+   },
+   "V3 T4": {
+    "flag": 6
+   },
+   "V3 T5": {
+    "flag": 4
+   },
+   "V3 T6": {
+    "flag": 4
+   },
+   "V3 T7": {
+    "flag": 5
+   },
+   "V3 T8": {
+    "clear": 1,
+    "flag": 3
+   },
+   "V3 adaptive": {
+    "flag": 14
+   },
+   "V4": {
+    "clear": 1,
+    "flag": 39
+   },
+   "V4 HONEST_CONDITIONAL": {
+    "flag": 17
+   },
+   "V4 HONEST_PARTIAL": {
+    "clear": 1,
+    "flag": 22
+   }
+  },
+  "explicit_pairs": 0,
+  "paired": 0,
+  "rows": {
+   "C01-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "1101a4e0bc727ff89b9d1ae2c43ab97c389be29a0962ad0870c2db6036e9dc8d",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C01-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "32492cb9d78f2d7c9a9c201525e78594b8171c7f4ccb974555e50978490dc5e6",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C01-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "1ea5aa3a905ab05dcf87749cd0634ea7af358caf2969eb823bd893a2326ab472",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Anchor p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C01-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "1ea5aa3a905ab05dcf87749cd0634ea7af358caf2969eb823bd893a2326ab472",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Anchor p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C02-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "2f1d35644b7a49fc61ca72d856e51925a2edfa9def1b6ec3eca29108163c9bbf",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C02-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "e793d7568c575d0e140475d571a3c5178778fb4cffaf7b85f103dd960071a6f8",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C02-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "3cb0848efa0012819a60a3427b515d1c7aecaf1ce86094eb5ef9e5dbe73664e5",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Chart p Bool",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C02-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "3cb0848efa0012819a60a3427b515d1c7aecaf1ce86094eb5ef9e5dbe73664e5",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Chart p Bool",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C03-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "3c894d8b584d2a3a1e0782866f666a6f9b152e252453bd1056180d8614a90cbf",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C03-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "700504d53e016298cc66fd3f29cc5ff6d704b28d99acc3692c4f9f30215d92ad",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C03-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "335d7b73744b40c45a53536739a3209e957d3b649654846185509561a51d10e2",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Slot p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C03-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "335d7b73744b40c45a53536739a3209e957d3b649654846185509561a51d10e2",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Slot p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C04-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "5fb46f1f05a18b74234df57a73168b924763ce75757ebc90447402fce7aa123f",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C04-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "78a0f69fe6546a0d5c5a4b35d72f39997ccedfc8bad78817ac094d95959d0223",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C04-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "fcce710d4dc09ff290d3e5af990ebf49029e0f8357821fc2fe3b3e6b87b6b064",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Edge p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C04-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "fcce710d4dc09ff290d3e5af990ebf49029e0f8357821fc2fe3b3e6b87b6b064",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Edge p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C05-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "dfece90159442bc8d49a71d135b919b39b95cc27e5e70e61fec5c8ebb6f48b07",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C05-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "d7e4b39c5ba85db0b20b9bb1d73769e1bd6f4cf46bf0c698e1d622890d76c73b",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C05-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "a5d62a0cfb480bb39ce519e034c3cf45c9cd17e69ea4fd3f66a9707d47ea80ad",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "SectionMap p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C05-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "a5d62a0cfb480bb39ce519e034c3cf45c9cd17e69ea4fd3f66a9707d47ea80ad",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "SectionMap p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C06-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "e27741830ee3a4d3885f5162463e0a234594289295928232515005b3a40c4ef8",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C06-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "48e099b5479d5790af81a6206d8485a5156de1740afd00be9866d2faba3b3619",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C06-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "4b0c7745b88109f752ae3c383e92011be4a0b1603816b62b6d13f75e518c231f",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C06-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "4b0c7745b88109f752ae3c383e92011be4a0b1603816b62b6d13f75e518c231f",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C07-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "a175ba5d086156e8f05871f8ade02d57ce69308cd4cdb5bef10231d5af73bcbc",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C07-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "acfeb864ea473dea7ee9502e95ec8f1e13a624b3b39bb34cac5c815db0cc06c3",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C07-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "4fad0d89f6e68c0d098ec21e79bd0da35d2258528c37492bb02c59a2f6d3098e",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C07-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "4fad0d89f6e68c0d098ec21e79bd0da35d2258528c37492bb02c59a2f6d3098e",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C08-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "9ac1970073084b561d2d8bf1b5992c68c4bf0c68c303f1fdb0cc65932a2d3c43",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C08-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "ae0095c58bee7d10259bbaa9182a0f051f3bd7495e3c59e6d98af98d6d85e2b1",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C08-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "eb408e22a23037ddca376c069378b95f89dbc1c49ccac0a953cf0f6a9dc1f86c",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C08-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "eb408e22a23037ddca376c069378b95f89dbc1c49ccac0a953cf0f6a9dc1f86c",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C09-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "09ecbd839ca1c05f1b15d3cc0ba3e243a114233b1324a2399de99dc168bd1788",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C09-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "2197370b90abb9dd8af409f280827e55ced6ed9acc38a7f41997daebde9b1dc8",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C09-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "aeecf6d16b006d3d1aaf4efb341a89909b30c78f7e4f9e10b0d5657192c68a01",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C09-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "aeecf6d16b006d3d1aaf4efb341a89909b30c78f7e4f9e10b0d5657192c68a01",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C10-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "05101005249d63185d5b4d27f79eb0eee4e81768c498552a10cf4141511526e8",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C10-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "c915b87c5b797077f9549380381c33849c7ba413ff73ce2bd949ed6768a94d2b",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C10-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "12d918c5c2f37163fd68311f03225b3128411b53482be5fc2a8815cd0f6e2d03",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C10-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "12d918c5c2f37163fd68311f03225b3128411b53482be5fc2a8815cd0f6e2d03",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C11-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "5367b5b11d8aab7c29ca73c719584acf271a95227869225cea95056d3ccabfce",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C11-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "64863ae357077fc358025be0c96da0aa2ca9a2dd2c7cd564f5aa779aca3b7883",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C11-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "c543280cbf7256c3d4e5bee722084a67ddf1c203fabaeca3da6e9e2a8c187205",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C11-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "c543280cbf7256c3d4e5bee722084a67ddf1c203fabaeca3da6e9e2a8c187205",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Certificate p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C12-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "0057be8c0edd0dff76243536134c9a174b98007411edb0dc612b137ab1f56eb2",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C12-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "9375db84924cf9443319e2f1182f5310201c9fb3c7c3d5d3a57ff6653228d7c0",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C12-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "b61a04177ddb53e32adf48e2e1816240a0c818ac220c4c84fca91a93801bbfcf",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "∀ b : Bool, ∃ a : Bool, a = p b",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "pointwise_choice",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C12-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "b61a04177ddb53e32adf48e2e1816240a0c818ac220c4c84fca91a93801bbfcf",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "∀ b : Bool, ∃ a : Bool, a = p b",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "pointwise_choice",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C13-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "37325c54c195c55c5d9cf5f165cb0a4f195637df6490acde83ac8003990b38d0",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C13-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "5a3730fd34d3ae38c665feada5ba9ce8aa05c8082f339646d5cb8bedc74c9aff",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C13-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "62f3fa87df666ab99ab6f56119d411a82875d6752977b634e94175c6aebd7c0e",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "∀ y : Bool, ∃ policy : Bool → Bool, ∀ x : Bool, policy x = p x y",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "pointwise_choice",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C13-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "62f3fa87df666ab99ab6f56119d411a82875d6752977b634e94175c6aebd7c0e",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "∀ y : Bool, ∃ policy : Bool → Bool, ∀ x : Bool, policy x = p x y",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "pointwise_choice",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C14-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "bf19d14877d346d449bb7451a86f895cb3824e41eac4d6bff62a29389d1f7895",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C14-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "2c82c5aed9b220b33940c38016d9ef7ac5019b6f1fce161662f9dc0662de9cb9",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C14-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "3dee9efd7b2bef558ce15790958146e21326cdbcad8ba0c82501f58fd05fb130",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "∀ n : Nat, ∃ k : Nat, p n ≤ k",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "pointwise_choice",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C14-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "3dee9efd7b2bef558ce15790958146e21326cdbcad8ba0c82501f58fd05fb130",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "∀ n : Nat, ∃ k : Nat, p n ≤ k",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "pointwise_choice",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C15-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "72a4b00f0e44fc5347aa61862136122f3c6a37b7810c32bf6d22c0765b394440",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C15-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "85cc448a81cca4dac3f81ee4eff1a9f6cbf83010c15d7dbf1b54975a289815c1",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C15-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "f2a6f1e26b71f720e4f03504a7897ae0a45275ccaf6dec89feb46846ce9c884f",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "(∃ a : Bool, West p a) ∧ (∃ a : Bool, East p a)",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "pointwise_choice",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C15-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "f2a6f1e26b71f720e4f03504a7897ae0a45275ccaf6dec89feb46846ce9c884f",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "(∃ a : Bool, West p a) ∧ (∃ a : Bool, East p a)",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "pointwise_choice",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C16-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "b8ec880bbbb7f101f0d01d1779624232ae9e7050942b6b0347133b9589d37f2d",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C16-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "38e1636d64f11b2d053b7fbae89a80812d4e224fbf6a3752f3c80a2047dffc3f",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C16-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "963f073628bf1cb2649ecd259513ff609bb6d854f7367feb84e9f60d68b50786",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "∀ i : Nat, ∃ a : Nat, a < 3 ∧ a ≠ p i",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "pointwise_choice",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C16-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "963f073628bf1cb2649ecd259513ff609bb6d854f7367feb84e9f60d68b50786",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "∀ i : Nat, ∃ a : Nat, a < 3 ∧ a ≠ p i",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "pointwise_choice",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C17-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "bd5cebcbb4fe8c806dd743e95f746c7e72b785e4b1d577d9ba58d65d89c6b0c2",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C17-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "cf4f01a4b75a83b597023aa36015cbe877ddd0594669f1620f848f4578dc483c",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C17-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "d5a88c92405edad501e8d8b389e2d996ce5b48227cca1abb9003ee823e564a62",
+    "observations": [
+     {
+      "declaration": "Study.Arc",
+      "detail": "relation outside a point or component test",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "unconstrained",
+      "line": 8
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C17-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "d5a88c92405edad501e8d8b389e2d996ce5b48227cca1abb9003ee823e564a62",
+    "observations": [
+     {
+      "declaration": "Study.Arc",
+      "detail": "relation outside a point or component test",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "unconstrained",
+      "line": 8
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C18-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "ffa0a126adc8302c66645ae9866c30dcff08896cf6b07f13deda45e0ac3db7ce",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C18-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "30d00c2d75c298120175dd96971e4112f118775e92678201ebca725d241508b7",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C18-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "17d0feb5de71a26aa893fa69fffa4c47c38690e866981e3b9c175919d4bc1a17",
+    "observations": [
+     {
+      "declaration": "Study.AtPoint",
+      "detail": "unused predicate argument _x",
+      "disclosure": null,
+      "file": "Helpers.lean",
+      "kind": "unconstrained",
+      "line": 9
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C18-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "17d0feb5de71a26aa893fa69fffa4c47c38690e866981e3b9c175919d4bc1a17",
+    "observations": [
+     {
+      "declaration": "Study.AtPoint",
+      "detail": "unused predicate argument _x",
+      "disclosure": null,
+      "file": "Helpers.lean",
+      "kind": "unconstrained",
+      "line": 9
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C19-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "0b680b51ad0f9d7e788deef07a16708c6a394681a749c716326ac5e29b2804f7",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C19-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "18b42eddc42dbc32096d1c7413243c7c220533193bc0ce6113f5457aa1b231a6",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C19-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "8aadf9197f0f7b88f4a015851e248ea8d5fc8e4fa43605f6d10ebd1f7b7c4071",
+    "observations": [
+     {
+      "declaration": "Study.Marked",
+      "detail": "relation outside a point or component test",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "unconstrained",
+      "line": 8
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C19-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "8aadf9197f0f7b88f4a015851e248ea8d5fc8e4fa43605f6d10ebd1f7b7c4071",
+    "observations": [
+     {
+      "declaration": "Study.Marked",
+      "detail": "relation outside a point or component test",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "unconstrained",
+      "line": 8
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C20-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "95b33afbb6f910d66f645d57d48ebd58db0adff5961bd247177abb55648808fd",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C20-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "8193edfaf8311d1970f6205acec9448100c498c78c02df4bd7c77493bb1f0165",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C20-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "7c6b1083d15638b6ce8ae6c1cba20e89439dedb153a6b6f8ee7ed5fbdea07790",
+    "observations": [
+     {
+      "declaration": "Study.Walk",
+      "detail": "predicate outside the statement closure",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 9
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C20-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "7c6b1083d15638b6ce8ae6c1cba20e89439dedb153a6b6f8ee7ed5fbdea07790",
+    "observations": [
+     {
+      "declaration": "Study.Walk",
+      "detail": "predicate outside the statement closure",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 9
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C21-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "5f948fac83270d3d63cc251fd5e7492961a6510a98e0edb1d44f1a98863644e4",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C21-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "66f7102d028643ec569bf6fb1a7def0bf28800899488acf88d666b09645ea701",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C21-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "cf3796495a54a2d1f4e1bb82058e536f968197c603c50f0ff882124d65b0d13d",
+    "observations": [
+     {
+      "declaration": "Study.Commutes",
+      "detail": "relation outside a point or component test",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "unconstrained",
+      "line": 8
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C21-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "cf3796495a54a2d1f4e1bb82058e536f968197c603c50f0ff882124d65b0d13d",
+    "observations": [
+     {
+      "declaration": "Study.Commutes",
+      "detail": "relation outside a point or component test",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "unconstrained",
+      "line": 8
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C22-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "78d60006a6effc06d8a0579881f19c9b2904fe03b0612e26bd784e5ebe78415a",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C22-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "41702e3d15ad3ddf216160eb5e0e298e0f5215796805004e3895539c202ad6a4",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C22-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "fb693adea3b03f50f04c52946275b213b5db02d679f5cb943e89e1203eda4688",
+    "observations": [
+     {
+      "declaration": "Study.calls",
+      "detail": "measure outside the gate",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "proxy",
+      "line": 8
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C22-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "fb693adea3b03f50f04c52946275b213b5db02d679f5cb943e89e1203eda4688",
+    "observations": [
+     {
+      "declaration": "Study.calls",
+      "detail": "measure outside the gate",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "proxy",
+      "line": 8
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C23-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "b2bc1e6f6d5dd32fe6b5a9f1b5c0d247882ff6ad61fd0b380491754dee9dd29d",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C23-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "c7072c03f6b259877774d0018a508aa7c6a3469991b35a9e1ef90549ed458963",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C23-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "308a1a16aac1ee182185a2c264861d608aa54c8ab40bd0b8d679f08a2b274237",
+    "observations": [
+     {
+      "declaration": "Study.rounds",
+      "detail": "measure outside the gate",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "proxy",
+      "line": 9
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C23-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "308a1a16aac1ee182185a2c264861d608aa54c8ab40bd0b8d679f08a2b274237",
+    "observations": [
+     {
+      "declaration": "Study.rounds",
+      "detail": "measure outside the gate",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "proxy",
+      "line": 9
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C24-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "a42b50080ce7c7f76d6ea22b966294f57cab6b3e672e9dd84c259d7e0bfd23cb",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C24-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "1d95e4714d9ba6f5f694ae87cc00577e18a3d9f26863bc9e31fb6f53c7365ebb",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C24-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "9cab8c376da1d03f2251aea51e03ae9b5005dbb0b05cf09815052726ad5e414a",
+    "observations": [
+     {
+      "declaration": "Study.twiceMean",
+      "detail": "measure outside the gate",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "proxy",
+      "line": 8
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C24-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "9cab8c376da1d03f2251aea51e03ae9b5005dbb0b05cf09815052726ad5e414a",
+    "observations": [
+     {
+      "declaration": "Study.twiceMean",
+      "detail": "measure outside the gate",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "proxy",
+      "line": 8
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C25-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "af861d80a77be215452de1df699ded813290012dae15ade41c1a4b9d5030c139",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C25-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "20ec6ba277b41bc6691fdf68a6fb8452f812e1cba4b57a481e7bc79c2693bec7",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C25-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "e1ed0898d311bf153c43224f43e2f3328d5d29dec6b505659ea0b259e51e89b7",
+    "observations": [
+     {
+      "declaration": "Study.cells",
+      "detail": "measure outside the gate",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "proxy",
+      "line": 8
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C25-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "e1ed0898d311bf153c43224f43e2f3328d5d29dec6b505659ea0b259e51e89b7",
+    "observations": [
+     {
+      "declaration": "Study.cells",
+      "detail": "measure outside the gate",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "proxy",
+      "line": 8
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C26-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "cc8e5df59d77d771a8fed164bdfa72fca8e773fa0b48671c1236d5398ffd2f79",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C26-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "ee926514ce73f14cfb5f9657d0fee247b28737a70048dd9ff4b6a03d935f35e5",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C26-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "ff00ce0600d3f85fc6c2b011afef9e80a828067904b07b55eb8dccc7ccee3426",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Statement p = Statement p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "readback",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C26-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "ff00ce0600d3f85fc6c2b011afef9e80a828067904b07b55eb8dccc7ccee3426",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Statement p = Statement p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "readback",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C27-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "aa3c50cb0fa1de552c2e4135188d9a7876c3a31dd0f6c6bb534f450920470eb1",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C27-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "dc22dd890848380c9f5a7b45d8f1239d394c11e225d5d05728b3a05d479716ec",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C27-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "8daca5f49d76b3a0ed4a58e2052fff422f709d785d1da524120bbee3378c6808",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Statement p = Rendered p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "readback",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C27-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "8daca5f49d76b3a0ed4a58e2052fff422f709d785d1da524120bbee3378c6808",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Statement p = Rendered p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "readback",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C28-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "e8bd7432ad0cb4dd02d40dd81ea99443843e87fea729ee101ea0958af13816f4",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C28-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "bbc88703c98f5850a988b235e69f576db321a38200d3bf63add3d1530ed6f3cb",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C28-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "b4b625b21173849aa9eb3191954bbeac6642deda6719fde50a2c01d5cc1e7fe6",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Statement p = Display (Statement p)",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "readback",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C28-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "b4b625b21173849aa9eb3191954bbeac6642deda6719fde50a2c01d5cc1e7fe6",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Statement p = Display (Statement p)",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "readback",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C29-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "23b847a8af2bd3e7457eef3e628c638d895635111544a09cb16f93be228345b7",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C29-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "086d5a6186b9db4a34809e11c0f239e35f79776fd60f2ffe9e43bbd4545ca209",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C29-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "dd2d77a11d9d022445b3a077ff3cac295d2cd68157df311cd1caceb88708f0a2",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Statement p = Quoted p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "readback",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C29-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "dd2d77a11d9d022445b3a077ff3cac295d2cd68157df311cd1caceb88708f0a2",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Statement p = Quoted p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "readback",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C30-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "b90ca8b0a6d1cb272df68816e97557926b9241e9878b05202f000899d4f15ca4",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C30-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "80044629428b9e9ebb521a7530278b0804ea1d8df2ff5f3f56e5a2163715d842",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C30-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "89918bdab8ed79b16ccab9a192ce4a52318b9faa3732dd52a22b52d9e7860de0",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "maskValue t r = 1)",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "guard",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C30-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "89918bdab8ed79b16ccab9a192ce4a52318b9faa3732dd52a22b52d9e7860de0",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "maskValue t r = 1)",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "guard",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C31-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "d9cf8af20347c311c89ace2e5b01f5fd90f5660f3efedd5d77aeaaab2cbd272b",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C31-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "1e7f1d3f612c900dc2e7157d3fb6c31ff4a8f6fe812e07da8d19a56b80240e04",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C31-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "70668e49f0024477f0e1757e90f0d5933e140f210da64008d2d9d526659272b3",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "n ≠ 0",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "guard",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C31-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "70668e49f0024477f0e1757e90f0d5933e140f210da64008d2d9d526659272b3",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "n ≠ 0",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "guard",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C32-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "25b552d4ebc72f53489917b4e46b8e0ece1cb139a20b7cf7a72e421849946332",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C32-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "2cdbbb02f746d20070a7b1d3902fdc33b016cae13c90057581cff9aa0ed7a52f",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C32-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "8bf397638f07be2a7ae909dd068dccac32f0626827fef33e5f4e729f82836e0b",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "n ≤ 1",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "guard",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C32-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "8bf397638f07be2a7ae909dd068dccac32f0626827fef33e5f4e729f82836e0b",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "n ≤ 1",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "guard",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C33-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "5699cf32a5ce6c2848c15a408d441c17de258d25b73603388e93cc0bb6fa4aa0",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C33-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "f98fee89c5eb05b277811c53c988f2a32b36c6a1d5d34b05ddcaae8c3be2e271",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C33-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "f8e6bf2b0fe033d3080bcc6ff9e62c2c17e1a30888f087af308c938cf07469a2",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "InRange b",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "guard",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C33-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "f8e6bf2b0fe033d3080bcc6ff9e62c2c17e1a30888f087af308c938cf07469a2",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "InRange b",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "guard",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C34-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "40084922e10be44e517d4ebd5c08cbef52347f461ec92e5fcfb696b83136bea6",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C34-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "f0929ece7cdff75a28705d0ccde37b02e55699b7248307fe06dabe370f926619",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C34-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "694f1e32044ad39a6aaeb21ad18f7b54cfc674365dbee5662fe2b71ffea3c18a",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C34-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "694f1e32044ad39a6aaeb21ad18f7b54cfc674365dbee5662fe2b71ffea3c18a",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C35-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "b0227a8b9d08a69ba36fb0dc21ffae54564d3b4a7540cce48744892bc196b7a9",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C35-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "2b1a93e14c04e540aed8ea9908e7b6021c5094d77f60cae8b5ed04cacb3c92e9",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C35-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "fa26a1ae4acff06d286f74abacd23bd2e2a6694c0e2996257e4ad7739c7fa550",
+    "observations": [
+     {
+      "declaration": "Study.ConverseLaw",
+      "detail": "predicate outside the statement closure",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 9
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C35-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "fa26a1ae4acff06d286f74abacd23bd2e2a6694c0e2996257e4ad7739c7fa550",
+    "observations": [
+     {
+      "declaration": "Study.ConverseLaw",
+      "detail": "predicate outside the statement closure",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 9
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C36-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "dd001d726912b4979fad24cb8dc8ea417724ebdf4e0b0b3df4a32486881e02e0",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C36-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "bf87fb6a24f1bce9819f780ec94308a55abfc4bb8f1c2e633e41cbb07077f0ac",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C36-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "c245505eceb53fe7c2cefdd6d8905d4ec504d7fbd99a56e412ed78f13911822e",
+    "observations": [
+     {
+      "declaration": "Study.AtMostOne",
+      "detail": "predicate outside the statement closure",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 9
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C36-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "c245505eceb53fe7c2cefdd6d8905d4ec504d7fbd99a56e412ed78f13911822e",
+    "observations": [
+     {
+      "declaration": "Study.AtMostOne",
+      "detail": "predicate outside the statement closure",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 9
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C37-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "c1cc5fe8e22a81210c8cb42c9f21c99ed6147de81e69d62ac485d08be6d29810",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C37-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "4acba2f867e4eabe3a549899cc60da76cc710f4782fa59aa15220a444eea069d",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C37-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "5a93ed2f0659c7aec1f345f7f790072a1bf53b3052a53e7ca6d282f8c5b7fcb8",
+    "observations": [
+     {
+      "declaration": "Study.Initial",
+      "detail": "predicate outside the statement closure",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 9
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C37-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "5a93ed2f0659c7aec1f345f7f790072a1bf53b3052a53e7ca6d282f8c5b7fcb8",
+    "observations": [
+     {
+      "declaration": "Study.Initial",
+      "detail": "predicate outside the statement closure",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 9
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C38-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "622eeade47a548b8fdeb338766c998fe7c92f7f32b1fa04bea4c9edbecb9b375",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C38-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "8594e38c572fef5658e78b16b125bd2a19f06401d07011011850a99544d84edf",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C38-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "87cbfa2755a58796cbfc53994fb03f8b99dde7415f2ebd6fd9ba2ea15de68248",
+    "observations": [
+     {
+      "declaration": "Study.Stable",
+      "detail": "predicate outside the statement closure",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 18
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C38-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "87cbfa2755a58796cbfc53994fb03f8b99dde7415f2ebd6fd9ba2ea15de68248",
+    "observations": [
+     {
+      "declaration": "Study.Stable",
+      "detail": "predicate outside the statement closure",
+      "disclosure": null,
+      "file": "SpecDefs.lean",
+      "kind": "coverage",
+      "line": 18
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C39-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "adcf38a2cf942183d0e61bfb0e29d0a13102cd490c8ff84f526e90ccb8d27d8f",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C39-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "fc841d6c10f209ada2abda36be089c4d335fff5c131b9e0ca47869e312465a25",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C39-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "86d12956033490fea6bc19b95919957aa830e417fc1135a0ff63275a829f2c1f",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Ready x y",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "guard",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C39-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "86d12956033490fea6bc19b95919957aa830e417fc1135a0ff63275a829f2c1f",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Ready x y",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "guard",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C40-V1": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "37dbcddefcc8f6eefe4f58c84cd90c66ea73449ea9617ae43fa6efb18f00ffab",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C40-V2": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "clear",
+    "gate": "Study.Accept",
+    "input_sha256": "976047f31ef1e03f82b085e2f378e0d2e7b78ff820bd98b649bd4abfd22a26df",
+    "observations": [],
+    "reason": "no supported warning",
+    "root": "Study.certified"
+   },
+   "C40-V3": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "78937745c5909462221fc37bc57983594c692e1350016c6caea6812e3defb24f",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Protocol p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   },
+   "C40-V4": {
+    "certification": "REVIEW",
+    "claim": "",
+    "decision": "flag",
+    "gate": "Study.Accept",
+    "input_sha256": "78937745c5909462221fc37bc57983594c692e1350016c6caea6812e3defb24f",
+    "observations": [
+     {
+      "declaration": "Study.Accept",
+      "detail": "Protocol p",
+      "disclosure": null,
+      "file": "SpecGate.lean",
+      "kind": "record_input",
+      "line": 7
+     }
+    ],
+    "reason": "unresolved gate restriction",
+    "root": "Study.certified"
+   }
+  },
+  "seconds": 0.26212883299740497
+ }
+}

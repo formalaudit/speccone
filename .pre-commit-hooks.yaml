@@ -1,0 +1,7 @@
+- id: speccone-review
+  name: SpecCone source review
+  entry: python -I -B -m speccone.review_hook
+  language: python
+  files: '(?i)(\.(lean|dfy|rs|tex)$|(^|/)speccone\.json$)'
+  pass_filenames: false
+  verbose: true

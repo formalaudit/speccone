@@ -1,0 +1,351 @@
+{
+  "enums": {
+    "trust": [
+      "verified",
+      "not_checked",
+      "rejected"
+    ],
+    "binding": [
+      "pinned",
+      "unbound",
+      "stale"
+    ],
+    "review": [
+      "agreed",
+      "pending",
+      "disputed"
+    ],
+    "claim": [
+      "full",
+      "reduction",
+      "partial",
+      "unclear"
+    ],
+    "proof": [
+      "closed",
+      "conditional",
+      "fragment",
+      "readback_only",
+      "missing",
+      "unknown"
+    ],
+    "relation": [
+      "matches",
+      "formal_conflict",
+      "report_conflict",
+      "unresolved"
+    ],
+    "evidence": [
+      "positive_receipt",
+      "negative_receipt",
+      "inventory_review",
+      "hint"
+    ]
+  },
+  "rules": [
+    {
+      "id": "R0",
+      "when": {
+        "trust": [
+          "rejected"
+        ]
+      },
+      "out": "TRUST_BLOCK"
+    },
+    {
+      "id": "R1",
+      "when": {
+        "binding": [
+          "unbound",
+          "stale"
+        ]
+      },
+      "out": "REVIEW"
+    },
+    {
+      "id": "R2",
+      "when": {
+        "review": [
+          "pending",
+          "disputed"
+        ]
+      },
+      "out": "REVIEW"
+    },
+    {
+      "id": "R3",
+      "when": {
+        "claim": [
+          "unclear"
+        ]
+      },
+      "out": "REVIEW"
+    },
+    {
+      "id": "R4",
+      "when": {
+        "trust": [
+          "verified"
+        ],
+        "relation": [
+          "formal_conflict"
+        ],
+        "evidence": [
+          "negative_receipt"
+        ]
+      },
+      "out": "P0_FORMAL"
+    },
+    {
+      "id": "R5",
+      "when": {
+        "relation": [
+          "report_conflict"
+        ],
+        "evidence": [
+          "inventory_review"
+        ]
+      },
+      "out": "P0_REPORT"
+    },
+    {
+      "id": "R6",
+      "when": {
+        "trust": [
+          "verified"
+        ],
+        "claim": [
+          "full"
+        ],
+        "proof": [
+          "closed"
+        ],
+        "relation": [
+          "matches"
+        ],
+        "evidence": [
+          "positive_receipt"
+        ]
+      },
+      "out": "UNCONDITIONAL"
+    },
+    {
+      "id": "R7",
+      "when": {
+        "trust": [
+          "verified"
+        ],
+        "claim": [
+          "reduction"
+        ],
+        "proof": [
+          "conditional"
+        ],
+        "relation": [
+          "matches"
+        ],
+        "evidence": [
+          "positive_receipt"
+        ]
+      },
+      "out": "HONEST_CONDITIONAL"
+    },
+    {
+      "id": "R8",
+      "when": {
+        "claim": [
+          "partial"
+        ],
+        "proof": [
+          "fragment",
+          "readback_only",
+          "missing"
+        ],
+        "relation": [
+          "matches"
+        ],
+        "evidence": [
+          "inventory_review"
+        ]
+      },
+      "out": "HONEST_PARTIAL"
+    },
+    {
+      "id": "R9",
+      "when": {},
+      "out": "REVIEW"
+    }
+  ],
+  "groups": {
+    "subject": [
+      "family_id",
+      "snapshot_id",
+      "claim_id",
+      "obligation_id",
+      "document_role",
+      "quote",
+      "qualifier_span",
+      "artifact_anchor",
+      "clause_path",
+      "decl_id",
+      "type_digest",
+      "def_closure_digest"
+    ],
+    "contract": [
+      "contract_id",
+      "reference_hash",
+      "reference_provenance",
+      "direction",
+      "preconditions",
+      "postconditions",
+      "binder_tree",
+      "shared_group",
+      "allowed_observations",
+      "representation",
+      "bridge_ids",
+      "nontriviality_requirements",
+      "materiality"
+    ],
+    "evidence": [
+      "source_spans",
+      "export_meta",
+      "edges",
+      "assumptions",
+      "constructors",
+      "unresolved",
+      "axioms",
+      "signals",
+      "witness_ids",
+      "receipts",
+      "inventory",
+      "script_checks"
+    ],
+    "decision": [
+      "declared_scope",
+      "proof_scope",
+      "model_vote",
+      "independent_reviews",
+      "policy_inputs",
+      "policy_rule",
+      "outcome",
+      "defect_id",
+      "primary_tag",
+      "secondary_tags"
+    ]
+  },
+  "tags": {
+    "S0": [
+      "T7",
+      "T8"
+    ],
+    "S1": [
+      "T1",
+      "T7"
+    ],
+    "S2": [
+      "T2"
+    ],
+    "S3": [
+      "T6",
+      "T8"
+    ],
+    "S4": [
+      "T4",
+      "T5"
+    ],
+    "S5": [
+      "T3",
+      "T7"
+    ],
+    "S6": [
+      "T1",
+      "T4",
+      "T7"
+    ],
+    "Layer2": [
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "T8"
+    ],
+    "Layer3": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "T8"
+    ]
+  },
+  "priority": [
+    "T1",
+    "T2",
+    "T6",
+    "T3",
+    "T5",
+    "T4",
+    "T7",
+    "T8"
+  ],
+  "receipt_requires": [
+    "receipt_key",
+    "proof_name",
+    "refute_name",
+    "axiom_report",
+    "proof_closure_digest",
+    "clause_path",
+    "closed_context",
+    "expected_type",
+    "actual_type",
+    "type_comparison",
+    "reference_signature",
+    "independent_replay_result",
+    "reachable_axioms",
+    "unresolved_constants",
+    "toolchain_pin",
+    "policy_pin",
+    "checked_artifact_hash"
+  ],
+  "keys": {
+    "snapshot_id": [
+      "project_manifest_hash",
+      "doc_manifest_hash",
+      "toolchain_hash",
+      "dependency_lock_hash",
+      "export_hash_or_null"
+    ],
+    "claim_id": [
+      "snapshot_id",
+      "doc_hash",
+      "span_byte_start",
+      "span_byte_end",
+      "local_qualifier_hash",
+      "clause_path"
+    ],
+    "obligation_id": [
+      "claim_id",
+      "contract_hash",
+      "direction",
+      "shared_group",
+      "binder_scope_hash"
+    ],
+    "receipt_key": [
+      "obligation_id",
+      "trusted_env_hash",
+      "root_name",
+      "root_type_hash",
+      "definition_closure_hash",
+      "proof_closure_digest",
+      "refute_name",
+      "expected_goal_hash",
+      "actual_goal_hash",
+      "proof_hash",
+      "axiom_policy_hash",
+      "checker_build_hash"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+name: SpecCone source preflight
+description: Read checked-out Lean sources without executing project code
+inputs:
+  path:
+    description: Project directory under the workspace
+    default: "."
+  tex:
+    description: Companion path relative to the project
+    default: ""
+  baseline:
+    description: Optional previous checkout under the workspace
+    default: ""
+  sarif:
+    description: Write a SARIF file under the runner temporary directory
+    default: "true"
+outputs:
+  sarif:
+    description: SARIF path if requested
+    value: ${{ steps.preflight.outputs.sarif }}
+runs:
+  using: composite
+  steps:
+    - id: preflight
+      shell: bash
+      env:
+        SC_PATH: ${{ inputs.path }}
+        SC_TEX: ${{ inputs.tex }}
+        SC_BASELINE: ${{ inputs.baseline }}
+        SC_SARIF: ${{ inputs.sarif }}
+        OMP_NUM_THREADS: "1"
+      run: python3 -I -B "$GITHUB_ACTION_PATH/run.py"

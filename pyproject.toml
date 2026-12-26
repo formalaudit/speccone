@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "speccone"
+version = "1.0.0"
+description = "Lean 4 proof audit and specification drift checks for RLVR, Dafny and Verus"
+readme = "PYPI.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name="Qian Peng"}, {name="Peiwei Wu"}]
+keywords = [
+    "lean4", "lean4export", "proof audit", "specification drift", "autoformalization",
+    "rlvr", "reward hacking", "trl", "grpo", "verl", "dafny", "verus", "sarif",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/formalaudit/speccone#readme"
+Repository = "https://github.com/formalaudit/speccone"
+Issues = "https://github.com/formalaudit/speccone/issues"
+Documentation = "https://github.com/formalaudit/speccone/blob/main/docs/README.md"
+
+[project.optional-dependencies]
+manifest = ["PyYAML>=6", "jsonschema>=4"]
+test = ["pytest>=7", "jsonschema>=4", "PyYAML>=6"]
+space = ["gradio==6.34.0", "fastapi==0.168.5", "uvicorn==0.58.0"]
+
+[project.scripts]
+speccone = "speccone.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["speccone*"]
+namespaces = true
+exclude = ["*.__pycache__*"]
+
+[tool.setuptools.package-data]
+speccone = [
+    "policy.json",
+    "native/ir_walk.cpp",
+    "snapshots/*/*.lean",
+    "snapshots/*/*.json",
+    "snapshots/*/*.md",
+    "neurosymbolic/examples/*.lean",
+    "neurosymbolic/examples/*.json",
+]
+"speccone.web" = ["*.css", "*.js"]
+"speccone.backends.software_bridge" = ["*.py"]
+"speccone.rlvr_gate" = ["*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["bundles: opt-in source snapshots", "kernel: static export reader"]
+
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

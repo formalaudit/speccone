@@ -1,0 +1,27 @@
+# SpecCone 1.0.0
+
+> Lean 4 proof audit for authors, reviewers and autoformalization pipelines. SpecCone traces the assumptions used by a theorem and compares proof revisions. Python 3.10+ and MIT. The base package has no third-party dependencies.
+
+## Getting started
+
+- [SpecCone](https://github.com/formalaudit/speccone): run `python3 -m speccone demo` from source. All four synthetic examples stay in REVIEW.
+- [Lean 4 specification drift](https://github.com/formalaudit/speccone/blob/main/docs/README.md): compare a claim with its Lean declaration, inspect a changed dependency and load optional lean4export 3.1.0 terms.
+- [Rule reference](https://github.com/formalaudit/speccone/blob/main/docs/rules.md): source guesses, projection paths and mapping gaps. SARIF 2.1.0 rule links are opt-in.
+- [Assumption Ledger](https://github.com/formalaudit/speccone/blob/main/docs/evidence.md): proof closures, frozen goals, checker receipts and unresolved imports.
+- [Trust boundaries](https://github.com/formalaudit/speccone/blob/main/docs/threat-model.md): a source scan cannot certify a theorem.
+
+## Integrations
+
+- [RLVR reward hacking](https://github.com/formalaudit/speccone/blob/main/docs/rlvr.md): freeze signatures with FrozenContract. Wrap TRL GRPO batch rewards or veRL compute_score. A lexical match leaves semantic drift possible.
+- [Shadow scoring](https://github.com/formalaudit/speccone/blob/main/examples/rlvr_shadow.py): count proposed rejections while preserving existing scores.
+- [Dafny and Verus](https://github.com/formalaudit/speccone/blob/main/docs/software-bridge.md): use `speccone scan . --backend auto --format sarif` for a mixed source tree.
+- [Read-only GitHub Actions](https://github.com/formalaudit/speccone/blob/main/examples/render_ci.py): generate a caller pinned to a reviewed local commit.
+- [Local web preview](https://github.com/formalaudit/speccone/blob/main/hf_space/README.md): run `speccone web` or serve the standalone app.
+
+## Measurements and scope
+
+- [Paired exports and CLI latency](https://github.com/formalaudit/speccone/blob/main/HARDENING_V09_BENCHMARK_REPORT.md): historical observations on 23 snapshots. All 49 requested flow traces remained unresolved.
+- [Reward gate](https://github.com/formalaudit/speccone/blob/main/RLVR_BENCHMARK_REPORT.md): diagnostic coverage and hard rejection are separate outcomes.
+- [Contract fixtures](https://github.com/formalaudit/speccone/blob/main/SOFTWARE_BRIDGE_BENCHMARK.md): twelve authored pairs across three languages.
+- [Pinned comparisons](https://github.com/formalaudit/speccone/blob/main/docs/comparisons.md): tool commits, missing runs and model abstentions.
+- [PaperSpecDrift-Bench](https://github.com/formalaudit/paperspecdrift-bench): Split A protocol, unlabeled Split B scout list and Split C controlled regression suite. Split C informed rule development.

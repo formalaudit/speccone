@@ -1,0 +1,41 @@
+[
+  {
+    "key": "W3_30a",
+    "coverage": "| §§2–5 | Cubic reflection model, word separation, line count, last-line Zariski density, scalar extension, joint-sheet selection and the bound k ≤ d−2+s for the specified initial data | Deriving a cubic contact and transporting smooth billiard identities to every model branch, establishing independent algebraic initials, and proving the general nonquadric obstruction |",
+    "quote": "the bound k ≤ d−2+s for the specified initial data",
+    "symbol": "rank_obstruction",
+    "node": {
+      "id": "rank_obstruction",
+      "code": "def rank_obstruction : Prop :=\n  ∀ {K : Type} [Field K] {m k s : ℕ} [Algebra ℝ K] {r b c : ℝ} (_hr : inside r) (_hb : b ≠ 0)\n    (_hc : c ≠ 0) {σ : Type} [Fintype σ]\n    (H : σ → Fin k → (Plane K)[X]) (a : σ → Fin k → K)\n    (A : σ → Matrix (Fin k) (Coord m) K) (B : σ → Matrix (Fin k) (Fin 2) K)\n    (j₀ m₀ : K)\n    (_regular : ∀ t i, atPair j₀ m₀ (specialize (derivative (H t i)) (a t i)) ≠ 0)\n    (_chain : ∀ t i l,\n      lastDiff (specialize (H t i) (a t i)) j₀ m₀ l +\n        atPair j₀ m₀ (specialize (derivative (H t i)) (a t i)) * B t i l = 0)\n    (_independent : ∀ t, (joinRows (A t) (B t)).rank = k)\n    (_brackets : ∀ t, (poisson (A t) (B t)).rank ≤ 2*s)\n    (_transport : ∀ w : List Bool, w ≠ [] →\n      let L := secant c (orbit r b w)\n      ∃ t, ∀ i, atPair (algebraMap ℝ K L.1) (algebraMap ℝ K L.2)\n        (specialize (H t i) (a t i)) = 0),\n    k ≤ m + s",
+      "path": "CompactCaustics_25338754/CompactCaustics/SpecGate.lean",
+      "line": 186,
+      "file_sha256": "8ed9082b6351d8cdca6dcd91104f98f16e812f000afaf85edb7d34e7a5c9b511"
+    }
+  },
+  {
+    "key": "W4_28",
+    "coverage": "- `Calibrated` supplies at each point two Hessian-orthogonal vectors e and f of nonzero Hessian square. It specifies the contraction T(x,e,e) = p(x)B(e,e) + 2p(e)B(x,e) for the given smooth p. Constructing such a smooth field from the geometry is outside the formalization. The full three-slot Pick equation is derived by complex roots, a polynomial identity and polarization.",
+    "quote": "Constructing such a smooth field from the geometry is outside the formalization.",
+    "symbol": "local_rigidity",
+    "node": {
+      "id": "local_rigidity",
+      "code": "theorem local_rigidity (cone : J.Cone) (sym : J.SymmetricCubic) (cal : J.Calibrated) :\n    ∃ a : ℝ, J.NoFactors a ∧ ∀ x ∈ J.U,\n      J.homogeneous a 1 x (J.height x (J.f x)) = 0 ∧\n      0 < deriv (J.quadric a x) (J.f x) := by",
+      "path": "HighDimBirkhoff_25229441/Birkhoff/Quadric.lean",
+      "line": 52,
+      "file_sha256": "64d312129e7c45dc94a15af938e9c3d3d2b6ac8556e5310407a9760ef35f282b"
+    }
+  },
+  {
+    "key": "L34",
+    "coverage": "  - Exact breakdown: **10/12 closed gates are 100% unconditional** (`tracking`, `lower`, `sharpOrders`, `sharpConstant`, `cyclicIntervalsUpper`, `cyclicIntervalsLower`, `cyclicIntervalsExpLimit`, `fixedLengthSteinitzOrder`, `boxUpperAndDavenport`, `subadditivitySufficiencyAndReduction`); **2/12 closed gates are exact algebraic reductions conditional ONLY on the cited classical theorem `SpecDefs.AlonVuProp343`** (Alon–Vũ, *JCTA* 1997, Prop. 3.4.3): `boxLowerFromAlonVu` and `corollaryArityFromAlonVu`.",
+    "quote": "reductions conditional ONLY on the cited classical theorem",
+    "symbol": "boxLowerFromAlonVu",
+    "node": {
+      "id": "boxLowerFromAlonVu",
+      "code": "def boxLowerFromAlonVu : Prop :=\n  SpecDefs.AlonVuProp343 →\n    ∃ c : ℝ, 0 < c ∧ ∀ d : ℕ, 1 ≤ d →\n      (c * Real.sqrt (d : ℝ)) ^ d ≤ (SpecDefs.boxTau d : ℝ)",
+      "path": "SharpSteinitz/SpecGate.lean",
+      "line": 160,
+      "file_sha256": "0dfac55e52ca189377813704b84c71d5f18ca821b04c4b23013349e14267546d"
+    }
+  }
+]

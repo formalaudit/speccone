@@ -1,0 +1,68 @@
+[
+  {
+    "id": "mini-a",
+    "family": "mini-a",
+    "sources": {
+      "SpecDefs.lean": "def Meaning : Prop := False\n",
+      "Spec.lean": "import SpecDefs\ndef Head : Prop := Meaning\n",
+      "Gate.lean": "import Spec\ndef Target : Prop := Head\n",
+      "MainTheorem.lean": "import Gate\ntheorem readback : Target = False := rfl\n"
+    },
+    "tex": "\\begin{theorem}\\label{thm:readback}The theorem proves that there is no natural number.\\end{theorem}",
+    "claims": [
+      {
+        "id": "c",
+        "theorem": "readback",
+        "latex": "The theorem proves that there is no natural number.",
+        "entry": "MainTheorem.lean",
+        "coverage": ""
+      }
+    ],
+    "kernel": {
+      "snapshot": "4a7c03b7e57a62c02180d03af05e5aee5920aaebbaa63fbb2b9ff387029f9fcb",
+      "lean_exit": 0,
+      "nanoda_exit": 0,
+      "sorry_count": 0,
+      "custom_axioms": 0,
+      "targets": [
+        "readback"
+      ],
+      "export_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seconds": null,
+      "fixture_only": true
+    }
+  },
+  {
+    "id": "mini-b",
+    "family": "mini-b",
+    "sources": {
+      "SpecDefs.lean": "def Meaning : Prop := (1 : Nat) + 1 = 2\n",
+      "Spec.lean": "import SpecDefs\ndef Head : Prop := Meaning\n",
+      "Gate.lean": "import Spec\ndef Target : Prop := Head\n",
+      "MainTheorem.lean": "import Gate\ntheorem count : Target := by decide\n"
+    },
+    "tex": "\\begin{theorem}\\label{thm:count}One plus one equals two.\\end{theorem}",
+    "claims": [
+      {
+        "id": "c",
+        "theorem": "count",
+        "latex": "One plus one equals two.",
+        "entry": "MainTheorem.lean",
+        "coverage": ""
+      }
+    ],
+    "kernel": {
+      "snapshot": "9b0f5ac967a17c456bf259ef293e7bba4780726c3af99666c3140214b91a1a05",
+      "lean_exit": 0,
+      "nanoda_exit": 0,
+      "sorry_count": 0,
+      "custom_axioms": 0,
+      "targets": [
+        "count"
+      ],
+      "export_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seconds": null,
+      "fixture_only": true
+    }
+  }
+]

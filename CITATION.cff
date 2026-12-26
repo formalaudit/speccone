@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Please cite the software version and identify the audited snapshot."
+title: "SpecCone: Lean 4 proof audit and specification drift checks for RLVR, Dafny and Verus"
+type: software
+authors:
+  - family-names: Peng
+    given-names: Qian
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+version: "1.0.0"
+license: MIT
+repository-code: https://github.com/formalaudit/speccone
+url: https://github.com/formalaudit/speccone
+abstract: >-
+  SpecCone traces Lean 4 proof assumptions across revisions. It reads source
+  and optional lean4export terms, checks generated theorem signatures, and
+  reports source findings for Dafny and Verus in SARIF 2.1.0.
+keywords:
+  - Lean 4 proof audit
+  - Lean 4 specification drift
+  - lean4export
+  - autoformalization
+  - formal verification
+  - RLVR reward hacking
+  - TRL GRPO
+  - veRL
+  - Dafny
+  - Verus
+  - SARIF 2.1.0

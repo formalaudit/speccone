@@ -1,0 +1,12 @@
+.work/
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.sarif
+.DS_Store
+.ruff_cache/
+DONE_MARKER

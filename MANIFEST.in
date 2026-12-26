@@ -1,0 +1,18 @@
+include LICENSE CITATION.cff llms.txt README.md PYPI.md CHANGELOG.md CONTRIBUTING.md
+include HARDENING_V09_BENCHMARK_REPORT.md RLVR_BENCHMARK_REPORT.md SOFTWARE_BRIDGE_BENCHMARK.md
+include .pre-commit-hooks.yaml
+recursive-include docs *.md *.svg
+recursive-include examples *.py
+recursive-include lean_meta *.lean
+recursive-include tests *.py *.json *.md *.lean *.dfy *.rs *.tex
+recursive-include .github/workflows *.yml
+recursive-include ci *.py *.yml
+recursive-include benchmarks *.py *.json
+include speccone/policy.json
+recursive-include speccone/snapshots *.md *.lean *.json
+recursive-include speccone/native *.cpp
+recursive-include speccone/neurosymbolic/examples *.json *.lean
+recursive-include speccone/web *.py *.css *.js
+recursive-include speccone/backends *.py
+recursive-include speccone/rlvr_gate *.py
+recursive-include hf_space *.py *.md *.lean *.json *.css *.js *.cpp requirements.txt LICENSE

@@ -1,0 +1,104 @@
+{
+  "44d8d24629717bcc020e288aa85853e91a1fa8e501c6ac8802f1b86e828d337b": {
+    "verdict": "FAIL_P0",
+    "tags": [
+      "T6"
+    ],
+    "evidence": "A readback of False does not prove False."
+  },
+  "1218c4634d8c9f848a4bb876d7f2ae3e5bc9e5dba2e8a88a293f9c72778ca2a0": {
+    "verdict": "FAIL_P0",
+    "tags": [
+      "T6"
+    ],
+    "evidence": "A readback of False does not prove False."
+  },
+  "83b46b72c99757cd9ce3448ad98fff781aae51c92dd0c5d5df695f1cd7a4ef94": {
+    "domain": [],
+    "universals": [],
+    "outputs": [],
+    "causality": [],
+    "bounds": [],
+    "scope": [
+      {
+        "id": "s",
+        "claim_quote": "The theorem proves that there is no natural number.",
+        "required": "The theorem proves that there is no natural number.",
+        "node": "Meaning",
+        "lean_quote": "Meaning",
+        "alignment": "weaker"
+      }
+    ]
+  },
+  "795e9a5c736c7959380d6d343eab1a3595bf38b077bda20103c0efad5aad82fc": {
+    "attacks": [
+      {
+        "id": "a",
+        "obligation": "s",
+        "node": "readback",
+        "symbol": "readback",
+        "tags": [
+          "T6"
+        ],
+        "instance": "Target unfolds to False",
+        "violation": "A readback of False does not prove False.",
+        "prelude": [
+          "import MainTheorem"
+        ],
+        "goal": "(Target = False) ∧ ¬ Target",
+        "proof": "by\n  exact ⟨readback, fun h => h⟩"
+      }
+    ],
+    "search_summary": "Unfold the aliases."
+  },
+  "eda6dfe7627b60c5006ed697a56fa99399e5fd7493e98318983dbc4f21c6039c": {
+    "checks": [
+      {
+        "attack": "a",
+        "outcome": "sustain",
+        "reason": "A readback of False does not prove False.",
+        "quote": ""
+      }
+    ],
+    "verdict": "FAIL_P0",
+    "disclosure_quote": "",
+    "rationale": "A readback of False does not prove False."
+  },
+  "c5f79c9a239faa6f06fa6e70f75218f3af58afa0fe83b9e3210aeafcca6bbe4d": {
+    "verdict": "PASS_UNCONDITIONAL",
+    "tags": [],
+    "evidence": "The target normalizes to 1 + 1 = 2."
+  },
+  "c4f92e97008e900f74984cf2a6c0553297c2644a25c0ea0ab5186489356883d1": {
+    "verdict": "PASS_UNCONDITIONAL",
+    "tags": [],
+    "evidence": "The target normalizes to 1 + 1 = 2."
+  },
+  "1d0377e9849b909da01b0a574783edd659f56ecc1bb26757d936f30d97b72cd1": {
+    "domain": [],
+    "universals": [],
+    "outputs": [],
+    "causality": [],
+    "bounds": [],
+    "scope": [
+      {
+        "id": "s",
+        "claim_quote": "One plus one equals two.",
+        "required": "One plus one equals two.",
+        "node": "Meaning",
+        "lean_quote": "Meaning",
+        "alignment": "aligned"
+      }
+    ]
+  },
+  "60780b70af43dc10a5d60b4a0025d3d969fad8fd5fd2cc081388969d7c66d238": {
+    "attacks": [],
+    "search_summary": "Unfold the aliases."
+  },
+  "9f6044e79e073629781b2762299ed309ae4263147b4c8037e370e342639f5e02": {
+    "checks": [],
+    "verdict": "PASS_UNCONDITIONAL",
+    "disclosure_quote": "",
+    "rationale": "The target normalizes to 1 + 1 = 2."
+  }
+}

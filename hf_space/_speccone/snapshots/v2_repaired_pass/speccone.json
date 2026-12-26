@@ -1,0 +1,11 @@
+[
+  {
+    "file": "Claim.md",
+    "clause": "successor bound",
+    "roots": [
+      "nextBound"
+    ],
+    "scope": "full",
+    "quote": "For every natural n, n ≤ n + 1."
+  }
+]

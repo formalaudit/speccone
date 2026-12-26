@@ -1,0 +1,5039 @@
+{
+ "mode": "native",
+ "python": "3.13.5",
+ "snapshots": [
+  {
+   "expressions": 3514174,
+   "load_s": 2.429821208002977,
+   "native": {
+    "bound_paths": 102868,
+    "boxed": 160,
+    "choice_refs": 20,
+    "declarations": 31580,
+    "direct_projections": 2878,
+    "expressions": 3514174,
+    "max_depth": 150,
+    "named_projections": 489519,
+    "parse_s": 0.759984,
+    "raw_bytes": 199102108,
+    "raw_sha256": "847c95b9563d8f20f84f1ad1ec12ba98c5f11de30d8cdcec72cf2e68c68bd9fd",
+    "records": 3734367,
+    "recursor_refs": 1510,
+    "result_producers": 20313,
+    "reverse_ctor_edges": 35497,
+    "scoped_bvars": 365381,
+    "scoped_visits": 7806372,
+    "unbound": 0,
+    "walk_s": 0.483354,
+    "wall_s": 1.7465878329967381
+   },
+   "raw_sha256": "847c95b9563d8f20f84f1ad1ec12ba98c5f11de30d8cdcec72cf2e68c68bd9fd",
+   "review": 31,
+   "roots": {
+    "MinkowskiPosCurv3Periodic.MainTheorem.lemma101CuspidalNormalFormAndODE": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MinkowskiPosCurv3Periodic.MainTheorem.lemma102GaloisTowerAndStationaryExclusion": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 35,
+      "unresolved higher-order": 47
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "MinkowskiPosCurv3Periodic/SpecDefs.lean",
+       145
+      ],
+      [
+       "S1",
+       "MinkowskiPosCurv3Periodic/SpecDefs.lean",
+       277
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       998
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       1001
+      ]
+     ]
+    },
+    "MinkowskiPosCurv3Periodic.MainTheorem.lemma21OsculatingConicAndODE": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MinkowskiPosCurv3Periodic.MainTheorem.lemma71MonodromyAndProp72Distinct": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MinkowskiPosCurv3Periodic.MainTheorem.lemma91TraceAndProp92SixCubics": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 54,
+      "unresolved higher-order": 222
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "MinkowskiPosCurv3Periodic/SpecDefs.lean",
+       91
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       157
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       160
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       161
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       162
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       164
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       166
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       178
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       183
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       184
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       187
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       188
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       189
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       193
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       211
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       211
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       215
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       216
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       217
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       218
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       219
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       226
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       227
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       241
+      ]
+     ]
+    },
+    "MinkowskiPosCurv3Periodic.MainTheorem.prop41ReflectionAndQuadJacobian": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MinkowskiPosCurv3Periodic.MainTheorem.prop81RamificationRules": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MinkowskiPosCurv3Periodic.MainTheorem.section6ExcludeNAANAAAndNNANNA": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 114,
+      "unresolved higher-order": 1818
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "MinkowskiPosCurv3Periodic/SpecDefs.lean",
+       185
+      ],
+      [
+       "S1",
+       "MinkowskiPosCurv3Periodic/SpecDefs.lean",
+       201
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       344
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       346
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       360
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       361
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       370
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       522
+      ]
+     ]
+    },
+    "MinkowskiPosCurv3Periodic.MainTheorem.section6PuiseuxIndicialAndExcludeNNNNNN": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 37,
+      "unresolved higher-order": 606
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "MinkowskiPosCurv3Periodic/SpecDefs.lean",
+       230
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       836
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       837
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       845
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       849
+      ]
+     ]
+    },
+    "MinkowskiPosCurv3Periodic.MainTheorem.section6WordReductionAndLambdaLimits": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 69,
+      "unresolved higher-order": 635
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "MinkowskiPosCurv3Periodic/SpecDefs.lean",
+       53
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       64
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       72
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       77
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       82
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       83
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       84
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       101
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       102
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       106
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       107
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       110
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       111
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       116
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       120
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       123
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       127
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       131
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       134
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       139
+      ]
+     ]
+    },
+    "MinkowskiPosCurv3Periodic.MainTheorem.theorem11NoOpenFamily": {
+     "flow": "unknown",
+     "paths": "58832d85e13d24e97be8a7bf8685a8f44a8bd55732bc2767c9850e0a631768aa",
+     "projections": 1292,
+     "reasons": {
+      "boundary": 1813,
+      "unresolved higher-order": 633
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "MinkowskiPosCurv3Periodic/SpecDefs.lean",
+       53
+      ],
+      [
+       "S1",
+       "MinkowskiPosCurv3Periodic/SpecDefs.lean",
+       291
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       64
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       72
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       77
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       82
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       83
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       84
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       101
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       102
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       106
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       107
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       110
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       111
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       116
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       120
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       123
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       127
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       131
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       134
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       139
+      ],
+      [
+       "S4",
+       "MinkowskiPosCurv3Periodic/MainTheorem.lean",
+       656
+      ]
+     ]
+    }
+   },
+   "source_sha256": "fbab2a1be800421649205577a3766134d25d7742c18b978d225d80e9ab7f30fa",
+   "storage_sha256": "d02eaf6124de91d57cf4b5f13659195b4dee18d0f5feb55a58ad217540cb427a",
+   "total_s": 4.036104458005866
+  },
+  {
+   "expressions": 7142862,
+   "load_s": 4.008598583997809,
+   "native": {
+    "bound_paths": 237784,
+    "boxed": 314,
+    "choice_refs": 29,
+    "declarations": 53341,
+    "direct_projections": 3503,
+    "expressions": 7142862,
+    "max_depth": 150,
+    "named_projections": 1162146,
+    "parse_s": 1.5755,
+    "raw_bytes": 402747513,
+    "raw_sha256": "a8cdab262d79aa86dfe531801f59530388f81fee68f4af977251c356c2c17b49",
+    "records": 7527357,
+    "recursor_refs": 2429,
+    "result_producers": 34053,
+    "reverse_ctor_edges": 54468,
+    "scoped_bvars": 693329,
+    "scoped_visits": 17164802,
+    "unbound": 0,
+    "walk_s": 1.06275,
+    "wall_s": 2.6594219999969937
+   },
+   "raw_sha256": "a8cdab262d79aa86dfe531801f59530388f81fee68f4af977251c356c2c17b49",
+   "review": 0,
+   "roots": {
+    "NegCurvBilliardOpenPeriodic.MainTheorem.thmAperiodicPositiveArea": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "NegCurvBilliardOpenPeriodic.MainTheorem.thmEvenPeriods": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "NegCurvBilliardOpenPeriodic.MainTheorem.thmPeriodTwoNonorientable": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    }
+   },
+   "source_sha256": "967a7055524a0f8d52cdecf76091d319999bad598e71557952d3220c7f2688d4",
+   "storage_sha256": "5fdb0cb0b00ee62d64c01ed410a5bb1f330c95394f61f986c774284d49f531bc",
+   "total_s": 5.399036709000939
+  },
+  {
+   "expressions": 4847893,
+   "load_s": 2.7695414170011645,
+   "native": {
+    "bound_paths": 166234,
+    "boxed": 238,
+    "choice_refs": 26,
+    "declarations": 45243,
+    "direct_projections": 3414,
+    "expressions": 4847893,
+    "max_depth": 150,
+    "named_projections": 794318,
+    "parse_s": 1.05147,
+    "raw_bytes": 278653588,
+    "raw_sha256": "0e2ab7fc3ffaf287f4ea515cc8284e1a0be2e97f2bca7cc49ae1c4532ed7de97",
+    "records": 5167481,
+    "recursor_refs": 2160,
+    "result_producers": 29083,
+    "reverse_ctor_edges": 48000,
+    "scoped_bvars": 551593,
+    "scoped_visits": 11809778,
+    "unbound": 0,
+    "walk_s": 0.735029,
+    "wall_s": 1.8078966670000227
+   },
+   "raw_sha256": "0e2ab7fc3ffaf287f4ea515cc8284e1a0be2e97f2bca7cc49ae1c4532ed7de97",
+   "review": 2,
+   "roots": {
+    "Dichotomy.period_one_and_disk_sharpness": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    }
+   },
+   "source_sha256": "692d2687d965e6790ec199b63bcaa63a843aeabfd5954df550410a074d37b0db",
+   "storage_sha256": "73d228ff1c853a1fd11dfc580dacd931d312ef4479e261e19389f55fb62bda47",
+   "total_s": 3.3734825419960544
+  },
+  {
+   "expressions": 4558820,
+   "load_s": 2.481580125007895,
+   "native": {
+    "bound_paths": 166799,
+    "boxed": 235,
+    "choice_refs": 27,
+    "declarations": 43134,
+    "direct_projections": 3305,
+    "expressions": 4558820,
+    "max_depth": 150,
+    "named_projections": 774180,
+    "parse_s": 0.931994,
+    "raw_bytes": 262709080,
+    "raw_sha256": "993047a60276c68ffd6caef58be47a0435b74cff68c6945176f28490e7af7249",
+    "records": 4863491,
+    "recursor_refs": 2021,
+    "result_producers": 27412,
+    "reverse_ctor_edges": 45459,
+    "scoped_bvars": 527932,
+    "scoped_visits": 11185390,
+    "unbound": 0,
+    "walk_s": 0.61773,
+    "wall_s": 1.5689312080066884
+   },
+   "raw_sha256": "993047a60276c68ffd6caef58be47a0435b74cff68c6945176f28490e7af7249",
+   "review": 6,
+   "roots": {
+    "Snell.Dynamics_spec": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "Snell.Quantitative_spec": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "Snell.dynamics_of_charts": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    }
+   },
+   "source_sha256": "9e9ff036214016f80daa282a0149082957033e2352f3a7326327f3ecc52db15c",
+   "storage_sha256": "bc25850409fbe4d78207a80348cdbf25188a50bc5c7d0187820d52f61847cf25",
+   "total_s": 3.3474816250090953
+  },
+  {
+   "expressions": 7493264,
+   "load_s": 3.8990759159933077,
+   "native": {
+    "bound_paths": 221797,
+    "boxed": 323,
+    "choice_refs": 27,
+    "declarations": 51987,
+    "direct_projections": 3624,
+    "expressions": 7493264,
+    "max_depth": 150,
+    "named_projections": 1083722,
+    "parse_s": 1.51176,
+    "raw_bytes": 418262680,
+    "raw_sha256": "3089da4022b061d27e2819ec9da385ff57ec4a5ea14a3927c6600b4ee0dfef78",
+    "records": 7868793,
+    "recursor_refs": 2383,
+    "result_producers": 33152,
+    "reverse_ctor_edges": 55463,
+    "scoped_bvars": 669860,
+    "scoped_visits": 17129884,
+    "unbound": 0,
+    "walk_s": 1.01575,
+    "wall_s": 2.558570666005835
+   },
+   "raw_sha256": "3089da4022b061d27e2819ec9da385ff57ec4a5ea14a3927c6600b4ee0dfef78",
+   "review": 16,
+   "roots": {
+    "ParallelDiffusionRoundLB.MainTheorem.adaptiveSamplerExpLowerBound": {
+     "flow": "unknown",
+     "paths": "bb65604c3f530c36a3591708d0c3dffb5793d42d8ae1615a3240488e52075970",
+     "projections": 175,
+     "reasons": {
+      "boundary": 382,
+      "unresolved higher-order": 245
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S0",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecDefs.lean",
+       103
+      ],
+      [
+       "S1",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecDefs.lean",
+       504
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/GaussianRigidityAndMeasures.lean",
+       1629
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/GaussianRigidityAndMeasures.lean",
+       1646
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/GaussianRigidityAndMeasures.lean",
+       1658
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/GaussianRigidityAndMeasures.lean",
+       1667
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/GaussianRigidityAndMeasures.lean",
+       1676
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/GaussianRigidityAndMeasures.lean",
+       1710
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SmoothOracleAndTranscripts.lean",
+       1786
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SmoothOracleAndTranscripts.lean",
+       1846
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SmoothOracleAndTranscripts.lean",
+       1940
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SmoothOracleAndTranscripts.lean",
+       2047
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SmoothOracleAndTranscripts.lean",
+       2051
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SmoothOracleAndTranscripts.lean",
+       2103
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SmoothOracleAndTranscripts.lean",
+       2112
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SmoothOracleAndTranscripts.lean",
+       2124
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SmoothOracleAndTranscripts.lean",
+       2134
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SmoothOracleAndTranscripts.lean",
+       2172
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SmoothOracleAndTranscripts.lean",
+       2182
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SmoothOracleAndTranscripts.lean",
+       2213
+      ],
+      [
+       "S4",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecDefs.lean",
+       239
+      ],
+      [
+       "S4",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecDefs.lean",
+       504
+      ]
+     ]
+    },
+    "ParallelDiffusionRoundLB.MainTheorem.prop91ReverseHeatSamplerExistence": {
+     "flow": "unknown",
+     "paths": "6734a3e8967cb21abea928929540d485c30f5f4bb6f91048d61284485afa165e",
+     "projections": 84,
+     "reasons": {
+      "boundary": 1116,
+      "unresolved higher-order": 939
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S0",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecDefs.lean",
+       103
+      ],
+      [
+       "S1",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecDefs.lean",
+       365
+      ],
+      [
+       "S1",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecDefs.lean",
+       608
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/GaussianRigidityAndMeasures.lean",
+       1230
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/ParallelSamplerUpper.lean",
+       1359
+      ],
+      [
+       "S4",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecDefs.lean",
+       239
+      ],
+      [
+       "S4",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecDefs.lean",
+       365
+      ]
+     ]
+    },
+    "ParallelDiffusionRoundLB.MainTheorem.theorem1FixedAccuracyEndToEnd": {
+     "flow": "unknown",
+     "paths": "c5fe0b1d5ec6b37276275f33c69ec355c24627f077b7545c5b8b18f8b77578b4",
+     "projections": 233,
+     "reasons": {
+      "boundary": 889,
+      "evaluation budget": 1,
+      "field path": 8,
+      "unresolved higher-order": 3400
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S0",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecDefs.lean",
+       103
+      ],
+      [
+       "S1",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecDefs.lean",
+       365
+      ],
+      [
+       "S1",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecDefs.lean",
+       608
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/GaussianRigidityAndMeasures.lean",
+       1230
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/GaussianRigidityAndMeasures.lean",
+       1629
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/GaussianRigidityAndMeasures.lean",
+       1646
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/GaussianRigidityAndMeasures.lean",
+       1658
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/GaussianRigidityAndMeasures.lean",
+       1667
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/GaussianRigidityAndMeasures.lean",
+       1676
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/GaussianRigidityAndMeasures.lean",
+       1710
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/MainTheoremsEndToEnd.lean",
+       368
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/MainTheoremsEndToEnd.lean",
+       488
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/MainTheoremsEndToEnd.lean",
+       639
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/MainTheoremsEndToEnd.lean",
+       1618
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/MainTheoremsEndToEnd.lean",
+       1676
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/MainTheoremsEndToEnd.lean",
+       2157
+      ],
+      [
+       "S4",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecDefs.lean",
+       239
+      ],
+      [
+       "S4",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecDefs.lean",
+       365
+      ],
+      [
+       "S5",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecGate.lean",
+       1044
+      ]
+     ]
+    },
+    "ParallelDiffusionRoundLB.MainTheorem.theorem2VariableAccuracyEndToEnd": {
+     "flow": "unknown",
+     "paths": "2138f4b450db56d5faa811be44cc3ac234d03013a6c76087a48b63c2d91c550a",
+     "projections": 317,
+     "reasons": {
+      "boundary": 1559,
+      "field path": 13,
+      "unresolved higher-order": 1682
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S0",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecDefs.lean",
+       103
+      ],
+      [
+       "S1",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecDefs.lean",
+       365
+      ],
+      [
+       "S1",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecDefs.lean",
+       608
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/GaussianRigidityAndMeasures.lean",
+       1230
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/GaussianRigidityAndMeasures.lean",
+       1629
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/GaussianRigidityAndMeasures.lean",
+       1646
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/GaussianRigidityAndMeasures.lean",
+       1658
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/GaussianRigidityAndMeasures.lean",
+       1667
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/GaussianRigidityAndMeasures.lean",
+       1676
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/GaussianRigidityAndMeasures.lean",
+       1710
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/MainTheoremsEndToEnd.lean",
+       368
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/MainTheoremsEndToEnd.lean",
+       639
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/MainTheoremsEndToEnd.lean",
+       1618
+      ],
+      [
+       "S2",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/MainTheoremsEndToEnd.lean",
+       1676
+      ],
+      [
+       "S4",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecDefs.lean",
+       239
+      ],
+      [
+       "S4",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecDefs.lean",
+       365
+      ],
+      [
+       "S5",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecGate.lean",
+       1101
+      ],
+      [
+       "S5",
+       "ParallelDiffusionP0Fix/ParallelDiffusionRoundLB/SpecGate.lean",
+       1106
+      ]
+     ]
+    }
+   },
+   "source_sha256": "1cc2e3631ca774f9be3026edb318e0a4da931d315c7018dac5610abd614ccc3b",
+   "storage_sha256": "3496b295722d885ef0ea7ba5c5ba66e9cf9cdb86c73cf87ef3aa4f32cc896b73",
+   "total_s": 6.766685833004885
+  },
+  {
+   "expressions": 4501608,
+   "load_s": 2.7489539590023924,
+   "native": {
+    "bound_paths": 138208,
+    "boxed": 199,
+    "choice_refs": 21,
+    "declarations": 37406,
+    "direct_projections": 3152,
+    "expressions": 4501608,
+    "max_depth": 150,
+    "named_projections": 645017,
+    "parse_s": 1.2005,
+    "raw_bytes": 253852017,
+    "raw_sha256": "daf60420cf517a1b9d94040f073f3687239766c73d64ac1689cab98262ea1f07",
+    "records": 4766207,
+    "recursor_refs": 1740,
+    "result_producers": 24422,
+    "reverse_ctor_edges": 42424,
+    "scoped_bvars": 449225,
+    "scoped_visits": 10166513,
+    "unbound": 0,
+    "walk_s": 0.65322,
+    "wall_s": 1.8750020830048015
+   },
+   "raw_sha256": "daf60420cf517a1b9d94040f073f3687239766c73d64ac1689cab98262ea1f07",
+   "review": 22,
+   "roots": {
+    "MinkowskiPosCurv3Periodic.MainTheorem.abstractOpenFamilyBridgeRefutation": {
+     "flow": "unknown",
+     "paths": "d7060bc76c1890c9d9aa82219031f9562a87c6c4740123c99fd0b4858cdd09f9",
+     "projections": 1406,
+     "reasons": {
+      "boundary": 1939,
+      "unresolved higher-order": 757
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/SpecDefs.lean",
+       75
+      ],
+      [
+       "S1",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/SpecDefs.lean",
+       469
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       73
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       81
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       86
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       91
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       92
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       93
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       110
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       111
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       115
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       116
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       119
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       120
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       125
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       129
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       132
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       136
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       140
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       143
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       148
+      ]
+     ]
+    },
+    "MinkowskiPosCurv3Periodic.MainTheorem.lemma102GaloisTowerAndStationaryExclusion": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 54,
+      "unresolved higher-order": 68
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/SpecDefs.lean",
+       256
+      ],
+      [
+       "S1",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/SpecDefs.lean",
+       450
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       1867
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       1915
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       1957
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       2001
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       2015
+      ]
+     ]
+    },
+    "MinkowskiPosCurv3Periodic.MainTheorem.lemma91TraceAndProp92SixCubics": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 140,
+      "unresolved higher-order": 463
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       394
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       395
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       396
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       397
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       398
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       400
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       401
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       402
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       403
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       404
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       405
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       406
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       412
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       413
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       414
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       415
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       416
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       418
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       419
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       420
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       421
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       422
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       423
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       424
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       430
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       431
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       434
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       435
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       436
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       437
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       440
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       441
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       444
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       445
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       446
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       447
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       456
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       459
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       460
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       461
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       463
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       465
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       477
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       482
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       483
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       486
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       487
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       488
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       510
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       510
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       510
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       515
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       516
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       517
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       518
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       519
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       541
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       567
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       569
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       574
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       576
+      ]
+     ]
+    },
+    "MinkowskiPosCurv3Periodic.MainTheorem.prop81RamificationRules": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MinkowskiPosCurv3Periodic.MainTheorem.section6ExcludeNAANAAAndNNANNA": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 117,
+      "unresolved higher-order": 1800
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/SpecDefs.lean",
+       305
+      ],
+      [
+       "S1",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/SpecDefs.lean",
+       334
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       374
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       376
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       390
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       391
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       400
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       651
+      ]
+     ]
+    },
+    "MinkowskiPosCurv3Periodic.MainTheorem.section6PuiseuxIndicialAndExcludeNNNNNN": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 37,
+      "unresolved higher-order": 632
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/SpecDefs.lean",
+       365
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       973
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       974
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       982
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       986
+      ]
+     ]
+    },
+    "MinkowskiPosCurv3Periodic.MainTheorem.section6WordReductionAndLambdaLimits": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 79,
+      "unresolved higher-order": 635
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/SpecDefs.lean",
+       75
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       73
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       81
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       86
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       91
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       92
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       93
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       110
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       111
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       115
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       116
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       119
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       120
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       125
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       129
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       132
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       136
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       140
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       143
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       148
+      ]
+     ]
+    }
+   },
+   "source_sha256": "f5a6cccf6d0807bb37142191da5ce51be0bb21134761273c039c87550a145de0",
+   "storage_sha256": "663dba3289dd7c1cd6120b0eb52d6a391cb60649564f974b69b9b64d1327bacd",
+   "total_s": 6.212713749991963
+  },
+  {
+   "expressions": 6098916,
+   "load_s": 3.586020417002146,
+   "native": {
+    "bound_paths": 215495,
+    "boxed": 330,
+    "choice_refs": 28,
+    "declarations": 53609,
+    "direct_projections": 3591,
+    "expressions": 6098916,
+    "max_depth": 150,
+    "named_projections": 1060273,
+    "parse_s": 1.3088,
+    "raw_bytes": 350041505,
+    "raw_sha256": "59742811af16bb47857ee70373d274cf503e7e9bdc5867c6a1715e57ea34a10c",
+    "records": 6481306,
+    "recursor_refs": 2350,
+    "result_producers": 34333,
+    "reverse_ctor_edges": 53985,
+    "scoped_bvars": 687521,
+    "scoped_visits": 15207723,
+    "unbound": 0,
+    "walk_s": 0.962635,
+    "wall_s": 2.3021458749863086
+   },
+   "raw_sha256": "59742811af16bb47857ee70373d274cf503e7e9bdc5867c6a1715e57ea34a10c",
+   "review": 24,
+   "roots": {
+    "StokesWeyl.gate_cell_phase": {
+     "flow": "unknown",
+     "paths": "969cebc00608db0c9ca55c56d03e3b675c9321718dad34310b0306f908689883",
+     "projections": 404,
+     "reasons": {
+      "boundary": 673,
+      "unresolved higher-order": 333
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "StokesBucklingWeyl_25283919/StokesWeyl/Compression.lean",
+       32
+      ]
+     ]
+    },
+    "StokesWeyl.gate_exact_counts": {
+     "flow": "unknown",
+     "paths": "f7229158d53f2094ba9a1762136b8a2ae7b04c215b58efa62b63cc4eab69bedd",
+     "projections": 877,
+     "reasons": {
+      "boundary": 238,
+      "unresolved higher-order": 114
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "StokesBucklingWeyl_25283919/StokesWeyl/Counting.lean",
+       10
+      ],
+      [
+       "S1",
+       "StokesBucklingWeyl_25283919/StokesWeyl/Restrictions.lean",
+       13
+      ]
+     ]
+    },
+    "StokesWeyl.gate_packet_estimate": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "StokesWeyl.gate_physical_weyl": {
+     "flow": "unknown",
+     "paths": "a5556f3b12c37bfc5814d5eb587c3579d1fe5ee091befe5f340b93741febcd09",
+     "projections": 112,
+     "reasons": {
+      "boundary": 975,
+      "unresolved higher-order": 674
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "StokesBucklingWeyl_25283919/StokesWeyl/Billiard.lean",
+       12
+      ],
+      [
+       "S1",
+       "StokesBucklingWeyl_25283919/StokesWeyl/Compression.lean",
+       32
+      ],
+      [
+       "S1",
+       "StokesBucklingWeyl_25283919/StokesWeyl/Counting.lean",
+       10
+      ],
+      [
+       "S1",
+       "StokesBucklingWeyl_25283919/StokesWeyl/Restrictions.lean",
+       13
+      ]
+     ]
+    },
+    "StokesWeyl.gate_trace_moments": {
+     "flow": "unknown",
+     "paths": "99c39eb6c6f23fb1b9726cdb1ba1703ecb2426ff72fd3ada39d45d968692e796",
+     "projections": 1,
+     "reasons": {
+      "boundary": 5,
+      "unresolved higher-order": 2
+     },
+     "status": "present",
+     "warnings": []
+    }
+   },
+   "source_sha256": "5d520250c1911d83ecce7f0af434bf0ac8e0f5acdd031da1e987d70e017a0e17",
+   "storage_sha256": "367efe667c7a544c007d233c8f649621bba0db7246580bc93a74ad7156bf3515",
+   "total_s": 5.148543499992229
+  },
+  {
+   "expressions": 5765890,
+   "load_s": 3.109711333992891,
+   "native": {
+    "bound_paths": 186108,
+    "boxed": 266,
+    "choice_refs": 26,
+    "declarations": 46795,
+    "direct_projections": 3599,
+    "expressions": 5765890,
+    "max_depth": 150,
+    "named_projections": 893504,
+    "parse_s": 1.14692,
+    "raw_bytes": 327106521,
+    "raw_sha256": "f1d0a699d1260c29eec48190f90c545aca52b5654696c3f792c7004a57b892f5",
+    "records": 6101148,
+    "recursor_refs": 2180,
+    "result_producers": 29919,
+    "reverse_ctor_edges": 52324,
+    "scoped_bvars": 579051,
+    "scoped_visits": 13545428,
+    "unbound": 0,
+    "walk_s": 0.850911,
+    "wall_s": 2.0248204169911332
+   },
+   "raw_sha256": "f1d0a699d1260c29eec48190f90c545aca52b5654696c3f792c7004a57b892f5",
+   "review": 28,
+   "roots": {
+    "HyperbolicSphericalBilliards.MainTheorem.gate09_wordReductionAndJointInduction": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 9,
+      "unresolved higher-order": 66
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       277
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       285
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       289
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       299
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       307
+      ]
+     ]
+    },
+    "HyperbolicSphericalBilliards.MainTheorem.gate10_formalPathClosureTheoremC": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 106,
+      "unresolved higher-order": 191
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       277
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       285
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       289
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       299
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       307
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       654
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       672
+      ]
+     ]
+    },
+    "HyperbolicSphericalBilliards.MainTheorem.gate12_hyperbolicLineReturnsAndMeasureHausdorff": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 123,
+      "unresolved higher-order": 182
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/SpecDefs.lean",
+       407
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/PeriodicMeasureAndBalls.lean",
+       428
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/PeriodicMeasureAndBalls.lean",
+       430
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/PeriodicMeasureAndBalls.lean",
+       431
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/PeriodicMeasureAndBalls.lean",
+       436
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/PeriodicMeasureAndBalls.lean",
+       468
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/PeriodicMeasureAndBalls.lean",
+       475
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/PeriodicMeasureAndBalls.lean",
+       476
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/PeriodicMeasureAndBalls.lean",
+       476
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/PeriodicMeasureAndBalls.lean",
+       486
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/PeriodicMeasureAndBalls.lean",
+       525
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/PeriodicMeasureAndBalls.lean",
+       963
+      ]
+     ]
+    },
+    "HyperbolicSphericalBilliards.MainTheorem.gate17_dicksonRealSpecializationAndUniformOrder": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 34,
+      "unresolved higher-order": 225
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/SpecDefs.lean",
+       386
+      ],
+      [
+       "S1",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/SpecDefs.lean",
+       399
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/UniformOrderAndNearReturns.lean",
+       1371
+      ],
+      [
+       "S6",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/RegressionGates.lean",
+       715
+      ]
+     ]
+    }
+   },
+   "source_sha256": "e2006086ee242475bc7ecfd08883e95cbee6f6863fb4ffac58425cfa61c2c03d",
+   "storage_sha256": "f09a498a4256f554888e601bb87ac4d2f5f9a446af007e4e825f28a543b3396c",
+   "total_s": 4.115773666999303
+  },
+  {
+   "expressions": 3010525,
+   "load_s": 2.217260375007754,
+   "native": {
+    "bound_paths": 102996,
+    "boxed": 168,
+    "choice_refs": 20,
+    "declarations": 30831,
+    "direct_projections": 2522,
+    "expressions": 3010525,
+    "max_depth": 150,
+    "named_projections": 462551,
+    "parse_s": 0.675246,
+    "raw_bytes": 173230664,
+    "raw_sha256": "bf04693beb1b5166efb3bae8da52c054b55d76cb0a1777d2c137e0077bd0e329",
+    "records": 3225429,
+    "recursor_refs": 1460,
+    "result_producers": 19718,
+    "reverse_ctor_edges": 32609,
+    "scoped_bvars": 364146,
+    "scoped_visits": 7152498,
+    "unbound": 0,
+    "walk_s": 0.89718,
+    "wall_s": 1.5950444999907631
+   },
+   "raw_sha256": "bf04693beb1b5166efb3bae8da52c054b55d76cb0a1777d2c137e0077bd0e329",
+   "review": 35,
+   "roots": {
+    "CompactCaustics.last_line_density": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "CompactCaustics.line_count": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "CompactCaustics.model_reflection": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "CompactCaustics.word_separation": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    }
+   },
+   "source_sha256": "73858c3ef54bc9cd0012e6857cd1bc5b3f1be9715fd5caad25cd4f71bd02dae8",
+   "storage_sha256": "87bc8b541303089561148d5c71243f037a94cf5ee2f44b1aa377342d7aec2439",
+   "total_s": 2.6726323750044685
+  },
+  {
+   "expressions": 4064338,
+   "load_s": 2.2885122090083314,
+   "native": {
+    "bound_paths": 135229,
+    "boxed": 205,
+    "choice_refs": 26,
+    "declarations": 40510,
+    "direct_projections": 3047,
+    "expressions": 4064338,
+    "max_depth": 150,
+    "named_projections": 665138,
+    "parse_s": 0.839521,
+    "raw_bytes": 234462391,
+    "raw_sha256": "1eea3e065145cc46046c28ca5ab84ef915061c3e89a6f9f42fe36334f9af252a",
+    "records": 4346137,
+    "recursor_refs": 1824,
+    "result_producers": 25664,
+    "reverse_ctor_edges": 41168,
+    "scoped_bvars": 485074,
+    "scoped_visits": 9964994,
+    "unbound": 0,
+    "walk_s": 0.526812,
+    "wall_s": 1.388796667000861
+   },
+   "raw_sha256": "1eea3e065145cc46046c28ca5ab84ef915061c3e89a6f9f42fe36334f9af252a",
+   "review": 38,
+   "roots": {
+    "Birkhoff.GraphJets.integrate_graph": {
+     "flow": "unknown",
+     "paths": "9cd55aa906dc5c079204fb99dfd1cab9df466a83812d2936cf0921d1186b5c43",
+     "projections": 234,
+     "reasons": {
+      "boundary": 381,
+      "unresolved higher-order": 322
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S2",
+       "HighDimBirkhoff_25229441/Birkhoff/Graph.lean",
+       65
+      ],
+      [
+       "S2",
+       "HighDimBirkhoff_25229441/Birkhoff/Graph.lean",
+       66
+      ],
+      [
+       "S2",
+       "HighDimBirkhoff_25229441/Birkhoff/Graph.lean",
+       101
+      ],
+      [
+       "S2",
+       "HighDimBirkhoff_25229441/Birkhoff/Graph.lean",
+       103
+      ],
+      [
+       "S2",
+       "HighDimBirkhoff_25229441/Birkhoff/Graph.lean",
+       118
+      ],
+      [
+       "S2",
+       "HighDimBirkhoff_25229441/Birkhoff/Graph.lean",
+       120
+      ],
+      [
+       "S2",
+       "HighDimBirkhoff_25229441/Birkhoff/Graph.lean",
+       160
+      ],
+      [
+       "S2",
+       "HighDimBirkhoff_25229441/Birkhoff/Graph.lean",
+       161
+      ],
+      [
+       "S2",
+       "HighDimBirkhoff_25229441/Birkhoff/Graph.lean",
+       162
+      ],
+      [
+       "S2",
+       "HighDimBirkhoff_25229441/Birkhoff/Graph.lean",
+       172
+      ],
+      [
+       "S2",
+       "HighDimBirkhoff_25229441/Birkhoff/Graph.lean",
+       178
+      ],
+      [
+       "S2",
+       "HighDimBirkhoff_25229441/Birkhoff/Graph.lean",
+       183
+      ]
+     ]
+    },
+    "Birkhoff.coisotropic_rank": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "Birkhoff.kernel_pair": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "Birkhoff.two_folds": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    }
+   },
+   "source_sha256": "ff9514ebae82f05f449fc524d37e453541a4b20b7076ac898d84df7dcedbeebb",
+   "storage_sha256": "cc1233a91868487c81c794a514affb7fe101826d767a43d5287d53f74940e81e",
+   "total_s": 3.034111375003704
+  },
+  {
+   "expressions": 4370494,
+   "load_s": 2.63882479199674,
+   "native": {
+    "bound_paths": 136658,
+    "boxed": 193,
+    "choice_refs": 21,
+    "declarations": 36878,
+    "direct_projections": 3109,
+    "expressions": 4370494,
+    "max_depth": 150,
+    "named_projections": 633409,
+    "parse_s": 0.903558,
+    "raw_bytes": 246887155,
+    "raw_sha256": "02c41aa12d947191dd1f7b89d93f20bbaf0b6a79a3be060ff42568c1a890ab50",
+    "records": 4631344,
+    "recursor_refs": 1710,
+    "result_producers": 24068,
+    "reverse_ctor_edges": 41570,
+    "scoped_bvars": 444660,
+    "scoped_visits": 9922713,
+    "unbound": 0,
+    "walk_s": 0.832769,
+    "wall_s": 1.759888000000501
+   },
+   "raw_sha256": "02c41aa12d947191dd1f7b89d93f20bbaf0b6a79a3be060ff42568c1a890ab50",
+   "review": 42,
+   "roots": {
+    "MinkowskiPosCurv3Periodic.MainTheorem.abstractOpenFamilyBridgeRefutation": {
+     "flow": "unknown",
+     "paths": "d8c988162a6c5f1ec6dde97b790415acbfe29dd6d4e649ed2a27f078d314c7e2",
+     "projections": 1318,
+     "reasons": {
+      "boundary": 1884,
+      "unresolved higher-order": 669
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "MinkowskiPosCurv3Periodic/SpecDefs.lean",
+       71
+      ],
+      [
+       "S1",
+       "MinkowskiPosCurv3Periodic/SpecDefs.lean",
+       399
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       71
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       79
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       84
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       89
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       90
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       91
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       108
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       109
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       113
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       114
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       117
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       118
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       123
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       127
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       130
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       134
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       138
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       141
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section6Algebraicity.lean",
+       146
+      ]
+     ]
+    },
+    "MinkowskiPosCurv3Periodic.MainTheorem.lemma31ValuationAndLemma33Taylor": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MinkowskiPosCurv3Periodic.MainTheorem.lemma91TraceAndProp92SixCubics": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 132,
+      "unresolved higher-order": 382
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       298
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       299
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       302
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       303
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       304
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       305
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       308
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       309
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       312
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       313
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       314
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       315
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       324
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       327
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       328
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       329
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       331
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       333
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       345
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       350
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       351
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       354
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       355
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       356
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       378
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       378
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       378
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       383
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       384
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       385
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       386
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       387
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       409
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       435
+      ],
+      [
+       "S2",
+       "MinkowskiPosCurv3Periodic/Section910CountsCubicFinish.lean",
+       439
+      ]
+     ]
+    },
+    "MinkowskiPosCurv3Periodic.MainTheorem.prop81RamificationRules": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MinkowskiPosCurv3Periodic.MainTheorem.section5FoldAlgebraAndEq58": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    }
+   },
+   "source_sha256": "9d1fb43ca6365d4f74545ffa190a761dadf823a375fc17715c7fac22c675ada4",
+   "storage_sha256": "8a5665c34fa7bcae79b1de1a19586318976102332f72aaa5b7f7567d06bcd3b9",
+   "total_s": 4.415252374994452
+  },
+  {
+   "expressions": 4290126,
+   "load_s": 2.2161081669910345,
+   "native": {
+    "bound_paths": 95327,
+    "boxed": 109,
+    "choice_refs": 17,
+    "declarations": 26088,
+    "direct_projections": 2386,
+    "expressions": 4290126,
+    "max_depth": 144,
+    "named_projections": 483447,
+    "parse_s": 0.868101,
+    "raw_bytes": 234640908,
+    "raw_sha256": "4851450c137a2199ea6cfa1c24221984d71d5a7233b5fb0ec68abafc60e49815",
+    "records": 4478556,
+    "recursor_refs": 1563,
+    "result_producers": 17323,
+    "reverse_ctor_edges": 33961,
+    "scoped_bvars": 319803,
+    "scoped_visits": 8941854,
+    "unbound": 0,
+    "walk_s": 0.662643,
+    "wall_s": 1.5514530830114381
+   },
+   "raw_sha256": "4851450c137a2199ea6cfa1c24221984d71d5a7233b5fb0ec68abafc60e49815",
+   "review": 49,
+   "roots": {
+    "AJTF7.alon_jaeger_tarsi_F7": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "AJTF7.alon_jaeger_tarsi_affine_F7": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "AJTF7.alon_jaeger_tarsi_affine_prime_ge_7": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "AJTF7.potScaled_increment": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "AJTF7.prodForms_ne_zero_of_inside_and_quotient": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "AJTF7.theorem_1_truncated_nonvanishing": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "AJTF7.theorem_2_F5_density": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "AJTF7.weighted_root_lemma": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    }
+   },
+   "source_sha256": "a9260f2659931cca14e6c1241f759200976fece610349bb797885f9aba170f5f",
+   "storage_sha256": "bc9dc161615eed4d37555c267d20b25297c974ba445d533d442849124c71fca5",
+   "total_s": 3.4938849169993773
+  },
+  {
+   "expressions": 7173616,
+   "load_s": 4.147607958992012,
+   "native": {
+    "bound_paths": 237875,
+    "boxed": 314,
+    "choice_refs": 29,
+    "declarations": 53364,
+    "direct_projections": 3503,
+    "expressions": 7173616,
+    "max_depth": 150,
+    "named_projections": 1163807,
+    "parse_s": 1.57624,
+    "raw_bytes": 404331359,
+    "raw_sha256": "c3df3ff6fcd54277e99a37ae8b992674217243ecde2963e04cfe3c5bd8ba3ef6",
+    "records": 7558497,
+    "recursor_refs": 2429,
+    "result_producers": 34065,
+    "reverse_ctor_edges": 54561,
+    "scoped_bvars": 693612,
+    "scoped_visits": 17223599,
+    "unbound": 0,
+    "walk_s": 1.13489,
+    "wall_s": 2.7420306249987334
+   },
+   "raw_sha256": "c3df3ff6fcd54277e99a37ae8b992674217243ecde2963e04cfe3c5bd8ba3ef6",
+   "review": 50,
+   "roots": {
+    "NegCurvBilliardOpenPeriodic.MainTheorem.thmHamiltonianFlowAndWallArea": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "NegCurvBilliardOpenPeriodic.MainTheorem.thmPeriodTwoNonorientable": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    }
+   },
+   "source_sha256": "f26d3b29c470019a403046653fa6f6d516a3aac818873230613e2b837a5bc6bc",
+   "storage_sha256": "72562118320e184a9c0466d816fae4df9cc72d363f77e2de1946c0754677a968",
+   "total_s": 5.387071749995812
+  },
+  {
+   "expressions": 6287107,
+   "load_s": 3.7048919169901637,
+   "native": {
+    "bound_paths": 212630,
+    "boxed": 309,
+    "choice_refs": 35,
+    "declarations": 51358,
+    "direct_projections": 3768,
+    "expressions": 6287107,
+    "max_depth": 150,
+    "named_projections": 994885,
+    "parse_s": 1.35433,
+    "raw_bytes": 357077864,
+    "raw_sha256": "5565a9aeb18d88ee0acf835fc44300895e5afc741d741a4ccb5ff69032dcc16a",
+    "records": 6655031,
+    "recursor_refs": 2332,
+    "result_producers": 33255,
+    "reverse_ctor_edges": 56014,
+    "scoped_bvars": 644259,
+    "scoped_visits": 14862114,
+    "unbound": 0,
+    "walk_s": 1.01881,
+    "wall_s": 2.3994504169968423
+   },
+   "raw_sha256": "5565a9aeb18d88ee0acf835fc44300895e5afc741d741a4ccb5ff69032dcc16a",
+   "review": 51,
+   "roots": {
+    "OuterBilliardsIvrii.MainTheorem.section3OrdinaryFold": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "OuterBilliardsIvrii.MainTheorem.section7AffineClassification": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "OuterBilliardsIvrii.MainTheorem.section9ReducedPathTheorem91": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 11,
+      "unresolved higher-order": 18
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       931
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       954
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       977
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       978
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       996
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       997
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1004
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1011
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1061
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1066
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1072
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1102
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1103
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1112
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1122
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1124
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1133
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1135
+      ]
+     ]
+    },
+    "OuterBilliardsIvrii.MainTheorem.theoremASmoothOuterBilliards": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 83,
+      "partial": 6,
+      "unresolved higher-order": 1001
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Defs.lean",
+       68
+      ],
+      [
+       "S1",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Defs.lean",
+       518
+      ],
+      [
+       "S1",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/SpecDefs.lean",
+       492
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section1011SmoothUniform.lean",
+       145
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section1011SmoothUniform.lean",
+       228
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section1011SmoothUniform.lean",
+       252
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section1011SmoothUniform.lean",
+       341
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section1011SmoothUniform.lean",
+       342
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section1011SmoothUniform.lean",
+       351
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section1011SmoothUniform.lean",
+       352
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section1011SmoothUniform.lean",
+       762
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section1011SmoothUniform.lean",
+       836
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section1011SmoothUniform.lean",
+       871
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       931
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       954
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       977
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       978
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       996
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       997
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1004
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1011
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1061
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1066
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1072
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1102
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1103
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1112
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1122
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1124
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1133
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1135
+      ],
+      [
+       "S6",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Defs.lean",
+       87
+      ]
+     ]
+    },
+    "OuterBilliardsIvrii.MainTheorem.theoremBFormalOuterPath": {
+     "flow": "unknown",
+     "paths": "b5fd1ef339fd391bd2e53e08d70ff94d2a79eb86c2e53e163767f18412a478d3",
+     "projections": 84,
+     "reasons": {
+      "boundary": 29,
+      "field path": 1,
+      "unresolved higher-order": 12
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section1011SmoothUniform.lean",
+       63
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section1011SmoothUniform.lean",
+       70
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section1011SmoothUniform.lean",
+       71
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section1011SmoothUniform.lean",
+       72
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       931
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       954
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       977
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       978
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       996
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       997
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1004
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1011
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1061
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1066
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1072
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1102
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1103
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1112
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1122
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1124
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1133
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1135
+      ]
+     ]
+    },
+    "OuterBilliardsIvrii.MainTheorem.theoremCUniformOrderAndRegularity": {
+     "flow": "unknown",
+     "paths": "82d78a4ddd3277e8e121f601b2b418c2663df9f206ab1a1e255f66376f67a914",
+     "projections": 14,
+     "reasons": {
+      "boundary": 50,
+      "unresolved higher-order": 87
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Defs.lean",
+       518
+      ],
+      [
+       "S1",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/SpecDefs.lean",
+       418
+      ],
+      [
+       "S1",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/SpecDefs.lean",
+       433
+      ],
+      [
+       "S1",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/SpecDefs.lean",
+       492
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section1011SmoothUniform.lean",
+       145
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section1011SmoothUniform.lean",
+       228
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section1011SmoothUniform.lean",
+       252
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section1011SmoothUniform.lean",
+       1845
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section1011SmoothUniform.lean",
+       1889
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       931
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       954
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       977
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       978
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       996
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       997
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1004
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1011
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1061
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1066
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1072
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1102
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1103
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1112
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1122
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1124
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1133
+      ],
+      [
+       "S2",
+       "OuterBilliardsIvrii/OuterBilliardsIvrii/Section89DescentInduction.lean",
+       1135
+      ]
+     ]
+    }
+   },
+   "source_sha256": "bab8cc5ce07ff0ae7672f90705205af29740161e174119c834421823c0b437b0",
+   "storage_sha256": "e4338af3b719b2538561e9c69998ed9a7caefa28afd585a7cd599d098806af8b",
+   "total_s": 5.057906709000235
+  },
+  {
+   "expressions": 7980950,
+   "load_s": 4.696014667002601,
+   "native": {
+    "bound_paths": 265983,
+    "boxed": 378,
+    "choice_refs": 37,
+    "declarations": 61772,
+    "direct_projections": 3972,
+    "expressions": 7980950,
+    "max_depth": 347,
+    "named_projections": 1282661,
+    "parse_s": 1.76847,
+    "raw_bytes": 452385005,
+    "raw_sha256": "f333d674c574ccc4dbd2490fa877d57471fbb4194dbce9e3baf2f66b1b6ca782",
+    "records": 8429459,
+    "recursor_refs": 2818,
+    "result_producers": 40370,
+    "reverse_ctor_edges": 68020,
+    "scoped_bvars": 799558,
+    "scoped_visits": 19202308,
+    "unbound": 0,
+    "walk_s": 1.30133,
+    "wall_s": 3.099173417009297
+   },
+   "raw_sha256": "f333d674c574ccc4dbd2490fa877d57471fbb4194dbce9e3baf2f66b1b6ca782",
+   "review": 54,
+   "roots": {
+    "GlutsyukAllK.MainTheorem.thmCorollary2SingleCurve": {
+     "flow": "unknown",
+     "paths": "f5eeed15f3d2d52e47ad685cc613781134ed46baff1ffaa8b263afd3f5b3bee1",
+     "projections": 6,
+     "reasons": {
+      "boundary": 3
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "GlutsyukAllKLean/Defs.lean",
+       229
+      ],
+      [
+       "S1",
+       "GlutsyukAllKLean/Defs.lean",
+       1736
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/FormalBilliards.lean",
+       1900
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       491
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       559
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       753
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       874
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       887
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       888
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       901
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       909
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       930
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       962
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       969
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       971
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       1146
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       1151
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       1161
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       1168
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       1172
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       1209
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       1216
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       1220
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       1291
+      ],
+      [
+       "S5",
+       "GlutsyukAllKLean/Defs.lean",
+       1495
+      ]
+     ]
+    },
+    "GlutsyukAllK.MainTheorem.thmCorollary3EvenK": {
+     "flow": "unknown",
+     "paths": "643a49dd36948a497d62d431ae08b26815ab04e4406467687cc7a97706229931",
+     "projections": 586,
+     "reasons": {
+      "boundary": 612,
+      "evaluation budget": 1,
+      "field path": 3,
+      "partial": 79,
+      "unresolved higher-order": 3151
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "GlutsyukAllKLean/Defs.lean",
+       229
+      ],
+      [
+       "S1",
+       "GlutsyukAllKLean/Defs.lean",
+       1736
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/FormalBilliards.lean",
+       751
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/FormalBilliards.lean",
+       1014
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/FormalBilliards.lean",
+       1135
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/FormalBilliards.lean",
+       1900
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       491
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       559
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       753
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       874
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       887
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       888
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       901
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       909
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       930
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       962
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       969
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       971
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       1146
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       1151
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       1161
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       1168
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       1172
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       1477
+      ],
+      [
+       "S5",
+       "GlutsyukAllKLean/Defs.lean",
+       1495
+      ]
+     ]
+    },
+    "GlutsyukAllK.MainTheorem.thmCorollary4AndTheoremB": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 256,
+      "evaluation budget": 1,
+      "field path": 4,
+      "partial": 55,
+      "unresolved higher-order": 1663
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "GlutsyukAllKLean/Defs.lean",
+       229
+      ],
+      [
+       "S1",
+       "GlutsyukAllKLean/Defs.lean",
+       1183
+      ],
+      [
+       "S1",
+       "GlutsyukAllKLean/Defs.lean",
+       1736
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/FormalBilliards.lean",
+       751
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/FormalBilliards.lean",
+       1014
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/FormalBilliards.lean",
+       1135
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/FormalBilliards.lean",
+       1900
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       491
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       559
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       753
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       874
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       887
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       888
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       901
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       909
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       930
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       962
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       969
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       971
+      ],
+      [
+       "S5",
+       "GlutsyukAllKLean/Defs.lean",
+       1495
+      ]
+     ]
+    },
+    "GlutsyukAllK.MainTheorem.thmDifferentialAndSquareDescent": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "GlutsyukAllK.MainTheorem.thmProp33JointInduction": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 3
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "GlutsyukAllKLean/Defs.lean",
+       229
+      ],
+      [
+       "S1",
+       "GlutsyukAllKLean/Defs.lean",
+       1736
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       491
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       559
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       753
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       874
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       887
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       888
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       901
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       909
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       930
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       962
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       969
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       971
+      ],
+      [
+       "S5",
+       "GlutsyukAllKLean/Defs.lean",
+       1495
+      ]
+     ]
+    },
+    "GlutsyukAllK.MainTheorem.thmTheoremAIdentityRigidity": {
+     "flow": "unknown",
+     "paths": "07d6864367da32271b11a2eef068359035eb81ecedd0ae6aef3c67813523a9a9",
+     "projections": 110,
+     "reasons": {
+      "boundary": 88,
+      "field path": 1,
+      "unresolved higher-order": 100
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "GlutsyukAllKLean/Defs.lean",
+       229
+      ],
+      [
+       "S1",
+       "GlutsyukAllKLean/Defs.lean",
+       1736
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/FormalBilliards.lean",
+       751
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/FormalBilliards.lean",
+       1014
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/FormalBilliards.lean",
+       1135
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/FormalBilliards.lean",
+       1900
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       491
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       559
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       753
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       874
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       887
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       888
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       901
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       909
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       930
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       962
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       969
+      ],
+      [
+       "S2",
+       "GlutsyukAllKLean/JointInductionAndHeadlines.lean",
+       971
+      ],
+      [
+       "S5",
+       "GlutsyukAllKLean/Defs.lean",
+       1495
+      ],
+      [
+       "S5",
+       "GlutsyukAllKLean/SpecGate.lean",
+       326
+      ]
+     ]
+    }
+   },
+   "source_sha256": "d0998ac479701187b482939405600a54bcc3923379e79ec997522bad457c1b85",
+   "storage_sha256": "36f918aa35883f505aa7a460a70b3fc87203028f78d631b2aadd8f10a722d0c4",
+   "total_s": 7.388427792000584
+  },
+  {
+   "expressions": 2213753,
+   "load_s": 1.4414121250010794,
+   "native": {
+    "bound_paths": 55576,
+    "boxed": 107,
+    "choice_refs": 12,
+    "declarations": 24787,
+    "direct_projections": 2583,
+    "expressions": 2213753,
+    "max_depth": 88,
+    "named_projections": 287459,
+    "parse_s": 0.525701,
+    "raw_bytes": 126931154,
+    "raw_sha256": "c7d9893cf4ff74d907967667853c03581e7fbba05c707f9bbd77885e7e688b37",
+    "records": 2377727,
+    "recursor_refs": 1311,
+    "result_producers": 15643,
+    "reverse_ctor_edges": 32116,
+    "scoped_bvars": 252196,
+    "scoped_visits": 5120263,
+    "unbound": 0,
+    "walk_s": 0.351308,
+    "wall_s": 0.8965325000026496
+   },
+   "raw_sha256": "c7d9893cf4ff74d907967667853c03581e7fbba05c707f9bbd77885e7e688b37",
+   "review": 56,
+   "roots": {
+    "MatchingQuasiNC.EndToEnd.gallai_edmonds_deletion_criterion": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MatchingQuasiNC.MainTheorem.appendixA_balanced_lift_cut_zero": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MatchingQuasiNC.MainTheorem.lemma3_2_grammar_projection": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MatchingQuasiNC.MainTheorem.lemma4_2_three_pins_accounting": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MatchingQuasiNC.MainTheorem.lemma4_3_simultaneous_grid_hit": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MatchingQuasiNC.MainTheorem.lemma5_1_edge_level_formula": {
+     "flow": "unknown",
+     "paths": "3e849fcbaa90b32bf7823b3af9386ddf8750909cd51fceb7206997bab5a8fd51",
+     "projections": 16,
+     "reasons": {
+      "boundary": 63,
+      "unresolved higher-order": 38
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "src/MatchingQuasiNC/SpecDefs.lean",
+       264
+      ]
+     ]
+    },
+    "MatchingQuasiNC.MainTheorem.lemma5_2_frontier_three": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MatchingQuasiNC.MainTheorem.proposition7_2_charging_approx": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MatchingQuasiNC.MainTheorem.section11_centroid_separator": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MatchingQuasiNC.MainTheorem.section12_clique_pin_lower_bound": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MatchingQuasiNC.MainTheorem.section6_external_ineq": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MatchingQuasiNC.MainTheorem.section9_global_charging": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MatchingQuasiNC.MainTheorem.theorem1_universal_isolation_induction": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MatchingQuasiNC.MainTheorem.theorem4_disjoint_routes_lift": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MatchingQuasiNC.MainTheorem.theorem7_dense_spanning_regular": {
+     "flow": "unknown",
+     "paths": "b5c77040d1a112dc7d79194d58de9a2c5a26c9f4805f27b4b8386655c2604bb0",
+     "projections": 9,
+     "reasons": {
+      "boundary": 177,
+      "unresolved higher-order": 65
+     },
+     "status": "present",
+     "warnings": []
+    }
+   },
+   "source_sha256": "e468ea02f275495984d1f3db476ba94d0c20a9a53e91fbec64bb4eeab25dd121",
+   "storage_sha256": "7e5dbdd85bb8bde57646902d15ba4a3bc4728dfbfb55bba763d293925d1cccda",
+   "total_s": 1.9001664999959758
+  },
+  {
+   "expressions": 5304923,
+   "load_s": 3.0722877079970203,
+   "native": {
+    "bound_paths": 173255,
+    "boxed": 248,
+    "choice_refs": 26,
+    "declarations": 45238,
+    "direct_projections": 3470,
+    "expressions": 5304923,
+    "max_depth": 150,
+    "named_projections": 830218,
+    "parse_s": 1.19545,
+    "raw_bytes": 302289747,
+    "raw_sha256": "03853fd24085e3c6f078f150c237f17ec9fedaf58486fb49fe0cb3f62e138f93",
+    "records": 5626445,
+    "recursor_refs": 2101,
+    "result_producers": 28872,
+    "reverse_ctor_edges": 50086,
+    "scoped_bvars": 554280,
+    "scoped_visits": 12560416,
+    "unbound": 0,
+    "walk_s": 0.816033,
+    "wall_s": 2.0337771249905927
+   },
+   "raw_sha256": "03853fd24085e3c6f078f150c237f17ec9fedaf58486fb49fe0cb3f62e138f93",
+   "review": 57,
+   "roots": {
+    "HyperbolicSphericalBilliards.MainTheorem.gate01_frameReflectionFlightAndPhase": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 281,
+      "unresolved higher-order": 1146
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/SpecDefs.lean",
+       114
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/FrameAndPhase.lean",
+       497
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/FrameAndPhase.lean",
+       507
+      ]
+     ]
+    },
+    "HyperbolicSphericalBilliards.MainTheorem.gate02_diffDisjointnessSymmetryAndConfocal": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 63,
+      "unresolved higher-order": 275
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/SpecDefs.lean",
+       114
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/InterchangesAndTransfer.lean",
+       137
+      ]
+     ]
+    },
+    "HyperbolicSphericalBilliards.MainTheorem.gate03_transferHessianCuspAndSingleRefl": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "HyperbolicSphericalBilliards.MainTheorem.gate09_wordReductionAndJointInduction": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 16,
+      "unresolved higher-order": 82
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       347
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       356
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       361
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       371
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       380
+      ]
+     ]
+    },
+    "HyperbolicSphericalBilliards.MainTheorem.gate10_formalPathClosureTheoremC": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 46,
+      "unresolved higher-order": 107
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       347
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       356
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       361
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       371
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       380
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/JointInductionAndPathClosure.lean",
+       511
+      ]
+     ]
+    },
+    "HyperbolicSphericalBilliards.MainTheorem.gate11_sphericalResonanceParityFlatVisitsAndAnalytic": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 40,
+      "unresolved higher-order": 162
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/SpecDefs.lean",
+       165
+      ]
+     ]
+    },
+    "HyperbolicSphericalBilliards.MainTheorem.gate12_hyperbolicLineReturnsAndMeasureHausdorff": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 92,
+      "unresolved higher-order": 131
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/SpecDefs.lean",
+       341
+      ],
+      [
+       "S2",
+       "HyperbolicSphericalBilliards/HyperbolicSphericalBilliards/PeriodicMeasureAndBalls.lean",
+       713
+      ]
+     ]
+    },
+    "HyperbolicSphericalBilliards.MainTheorem.gate14_sphericalOpenFamiliesTheoremB2": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "HyperbolicSphericalBilliards.MainTheorem.gate17_dicksonRealSpecializationAndUniformOrder": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    }
+   },
+   "source_sha256": "7fc362f9ec258047d60c3dd974f16053270ec502acd542f8d792b3ce52b8b19d",
+   "storage_sha256": "feb47819d2fd5f1ffbdd7e71cf24c904dc96c67cc210bedb865efea535fb2ba3",
+   "total_s": 4.636679999995977
+  },
+  {
+   "expressions": 4479002,
+   "load_s": 2.706097625006805,
+   "native": {
+    "bound_paths": 161523,
+    "boxed": 236,
+    "choice_refs": 27,
+    "declarations": 43484,
+    "direct_projections": 3203,
+    "expressions": 4479002,
+    "max_depth": 150,
+    "named_projections": 780738,
+    "parse_s": 1.04865,
+    "raw_bytes": 258508436,
+    "raw_sha256": "2630ed8b748c714908753945e752f3fbb66207c361c59e6450ba0bcfe7ae4df2",
+    "records": 4785259,
+    "recursor_refs": 1989,
+    "result_producers": 27386,
+    "reverse_ctor_edges": 44656,
+    "scoped_bvars": 533246,
+    "scoped_visits": 11203177,
+    "unbound": 0,
+    "walk_s": 0.6992,
+    "wall_s": 1.771124916995177
+   },
+   "raw_sha256": "2630ed8b748c714908753945e752f3fbb66207c361c59e6450ba0bcfe7ae4df2",
+   "review": 59,
+   "roots": {
+    "Magnetic.disk_foliation": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "Magnetic.extended_rank": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "Magnetic.flight_unique": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "Magnetic.fundamental_row": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "Magnetic.no_ordered_contact": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "Magnetic.shape_recovery": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "Magnetic.strip_iteration": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    }
+   },
+   "source_sha256": "c09502684d3d7cabd09b8655c226bdd2f526ef6705ee4c99fec40a758d308598",
+   "storage_sha256": "8dece0108e12a96aad232cc7f88b97250acc1f8b548af9eeea497749d14bd6e6",
+   "total_s": 3.598055791997467
+  },
+  {
+   "expressions": 1093737,
+   "load_s": 0.7530943749879953,
+   "native": {
+    "bound_paths": 28774,
+    "boxed": 75,
+    "choice_refs": 11,
+    "declarations": 14421,
+    "direct_projections": 1795,
+    "expressions": 1093737,
+    "max_depth": 61,
+    "named_projections": 140482,
+    "parse_s": 0.241735,
+    "raw_bytes": 63028345,
+    "raw_sha256": "d867ab7cc8358c2b2dc56e33927eb202ad43fa5b4993cefdd4ea18cb61c399e7",
+    "records": 1190242,
+    "recursor_refs": 936,
+    "result_producers": 8696,
+    "reverse_ctor_edges": 19626,
+    "scoped_bvars": 143315,
+    "scoped_visits": 2574025,
+    "unbound": 0,
+    "walk_s": 0.188249,
+    "wall_s": 0.44761329199536704
+   },
+   "raw_sha256": "d867ab7cc8358c2b2dc56e33927eb202ad43fa5b4993cefdd4ea18cb61c399e7",
+   "review": 63,
+   "roots": {
+    "PQC.checked_AdversaryLower": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "PQC.checked_ElementarySplit": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "PQC.checked_Joint": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "PQC.checked_ParityDepth": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "PQC.checked_WeakDuality": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    }
+   },
+   "source_sha256": "e57462d2f12f732c62065f34e4e2fedc9da2a6c82e23e1c8ee9940445d39f5e6",
+   "storage_sha256": "18b49d991cfd330b0f95ca7e01a2a7614676fa669f3bd4bb2fe5d20f3b76cf6b",
+   "total_s": 1.3291643749980722
+  },
+  {
+   "expressions": 3500742,
+   "load_s": 2.331174791994272,
+   "native": {
+    "bound_paths": 62950,
+    "boxed": 149,
+    "choice_refs": 16,
+    "declarations": 25808,
+    "direct_projections": 2418,
+    "expressions": 3500742,
+    "max_depth": 211,
+    "named_projections": 387806,
+    "parse_s": 1.13358,
+    "raw_bytes": 193577348,
+    "raw_sha256": "c4e740e5db0b3827ba4a31374afa8ccb386fe94787ddf9b3887f8a0fba4962ab",
+    "records": 3677645,
+    "recursor_refs": 1351,
+    "result_producers": 16624,
+    "reverse_ctor_edges": 39601,
+    "scoped_bvars": 281079,
+    "scoped_visits": 7916775,
+    "unbound": 0,
+    "walk_s": 0.486453,
+    "wall_s": 1.6693335000018124
+   },
+   "raw_sha256": "c4e740e5db0b3827ba4a31374afa8ccb386fe94787ddf9b3887f8a0fba4962ab",
+   "review": 67,
+   "roots": {
+    "BrownErdosSosV200.Bundle.gate01_decompositionAndAccounting": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "BrownErdosSosV200.Bundle.gate07_boundaryMinimizersProp35": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    }
+   },
+   "source_sha256": "1feb2ac16457f6939f488ab4c3b9457e7fb69ede42d4062306ed8f8958fbd327",
+   "storage_sha256": "f7822f9f15d55ce6c8d4f18cc825b8f93e4502e6add8a8241b24ec0cec6a31dc",
+   "total_s": 2.96612537499459
+  },
+  {
+   "expressions": 7325828,
+   "load_s": 4.460760250003659,
+   "native": {
+    "bound_paths": 251871,
+    "boxed": 345,
+    "choice_refs": 27,
+    "declarations": 56658,
+    "direct_projections": 3729,
+    "expressions": 7325828,
+    "max_depth": 150,
+    "named_projections": 1218847,
+    "parse_s": 1.67826,
+    "raw_bytes": 415149388,
+    "raw_sha256": "d2645fc459d6c96d986a5f3f50371a655f80584f8612b0264c72fe822aedd49c",
+    "records": 7735420,
+    "recursor_refs": 2579,
+    "result_producers": 36589,
+    "reverse_ctor_edges": 57951,
+    "scoped_bvars": 742676,
+    "scoped_visits": 17784098,
+    "unbound": 0,
+    "walk_s": 1.2497,
+    "wall_s": 2.9606740000017453
+   },
+   "raw_sha256": "d2645fc459d6c96d986a5f3f50371a655f80584f8612b0264c72fe822aedd49c",
+   "review": 104,
+   "roots": {
+    "MemoryQueryLB.MainTheorem.lemMarkAndCorrelation": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MemoryQueryLB.MainTheorem.propVaidyaUpper": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MemoryQueryLB.MainTheorem.thmCoarseWall": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MemoryQueryLB.MainTheorem.thmComputableCheckersSound": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MemoryQueryLB.MainTheorem.thmGaussianShiftAndLists": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MemoryQueryLB.MainTheorem.thmGraphAndNet": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 315,
+      "partial": 6,
+      "unresolved higher-order": 829
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "MemoryQueryLB/Defs.lean",
+       132
+      ]
+     ]
+    },
+    "MemoryQueryLB.MainTheorem.thmHighPrecWall": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "MemoryQueryLB.MainTheorem.thmLocalAndSmooth": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 680,
+      "unresolved higher-order": 2669
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "MemoryQueryLB/SpecDefs.lean",
+       91
+      ],
+      [
+       "S2",
+       "MemoryQueryLB/LocalAndSmooth.lean",
+       461
+      ],
+      [
+       "S2",
+       "MemoryQueryLB/LocalAndSmooth.lean",
+       464
+      ]
+     ]
+    },
+    "MemoryQueryLB.MainTheorem.thmMultiScaleDetAndTh1": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 241,
+      "unresolved higher-order": 1993
+     },
+     "status": "present",
+     "warnings": []
+    }
+   },
+   "source_sha256": "047cccd54aee057135f2b20b24bda271ac959d92bed68c31ea890a9d8973febc",
+   "storage_sha256": "fd3435ac0f4618c8f891fa2932451db5204374a14e9d7337bd055b977bbbf3ee",
+   "total_s": 7.305667874999926
+  },
+  {
+   "expressions": 6931001,
+   "load_s": 3.899979041001643,
+   "native": {
+    "bound_paths": 213958,
+    "boxed": 291,
+    "choice_refs": 27,
+    "declarations": 51128,
+    "direct_projections": 3493,
+    "expressions": 6931001,
+    "max_depth": 205,
+    "named_projections": 1035696,
+    "parse_s": 1.46153,
+    "raw_bytes": 389861144,
+    "raw_sha256": "2f3078173c5eed1f61db31822f82a7853f5657db5c71a3506cd97c938b3f43b2",
+    "records": 7297967,
+    "recursor_refs": 2321,
+    "result_producers": 33544,
+    "reverse_ctor_edges": 61610,
+    "scoped_bvars": 666690,
+    "scoped_visits": 16675483,
+    "unbound": 0,
+    "walk_s": 1.07519,
+    "wall_s": 2.5598504999943543
+   },
+   "raw_sha256": "2f3078173c5eed1f61db31822f82a7853f5657db5c71a3506cd97c938b3f43b2",
+   "review": 127,
+   "roots": {
+    "RGraphMatchingNC.MainTheorem.lemma28PeelingSingleRoundGuarantee": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "RGraphMatchingNC.MainTheorem.residualSafetyCertificatesAndBatch": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 21,
+      "unresolved higher-order": 140
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S2",
+       "src/RGraphMatchingNC/Basic.lean",
+       124
+      ]
+     ]
+    },
+    "RGraphMatchingNC.MainTheorem.theorem3PairedRoutingAndHalfApprox": {
+     "flow": "unknown",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {
+      "boundary": 37,
+      "unresolved higher-order": 224
+     },
+     "status": "present",
+     "warnings": [
+      [
+       "S1",
+       "src/RGraphMatchingNC/Defs.lean",
+       402
+      ],
+      [
+       "S2",
+       "src/RGraphMatchingNC/WronskianAndFlow.lean",
+       574
+      ],
+      [
+       "S2",
+       "src/RGraphMatchingNC/WronskianAndFlow.lean",
+       577
+      ],
+      [
+       "S2",
+       "src/RGraphMatchingNC/WronskianAndFlow.lean",
+       587
+      ],
+      [
+       "S2",
+       "src/RGraphMatchingNC/WronskianAndFlow.lean",
+       588
+      ],
+      [
+       "S2",
+       "src/RGraphMatchingNC/WronskianAndFlow.lean",
+       598
+      ],
+      [
+       "S2",
+       "src/RGraphMatchingNC/WronskianAndFlow.lean",
+       599
+      ],
+      [
+       "S2",
+       "src/RGraphMatchingNC/WronskianAndFlow.lean",
+       648
+      ],
+      [
+       "S2",
+       "src/RGraphMatchingNC/WronskianAndFlow.lean",
+       649
+      ]
+     ]
+    }
+   },
+   "source_sha256": "e64f8aa105dd7ad21d932efe622e1b7c61f17609c3b4702bc1ec4280113e3c33",
+   "storage_sha256": "b2e7b657cf8f796ade81111aa222186524f5805c6297bcac6c9d8c3c0d9cca0a",
+   "total_s": 5.034663166006794
+  },
+  {
+   "expressions": 4359166,
+   "load_s": 2.2734216249955352,
+   "native": {
+    "bound_paths": 123634,
+    "boxed": 156,
+    "choice_refs": 19,
+    "declarations": 33391,
+    "direct_projections": 2814,
+    "expressions": 4359166,
+    "max_depth": 150,
+    "named_projections": 604430,
+    "parse_s": 0.907298,
+    "raw_bytes": 243248311,
+    "raw_sha256": "2971d0869ec70eed3e996c66dad70ed33d4d20bf159ec677fedccc5fb0b4b956",
+    "records": 4592484,
+    "recursor_refs": 1614,
+    "result_producers": 21219,
+    "reverse_ctor_edges": 37124,
+    "scoped_bvars": 398898,
+    "scoped_visits": 9695497,
+    "unbound": 0,
+    "walk_s": 0.597923,
+    "wall_s": 1.5237567919975845
+   },
+   "raw_sha256": "2971d0869ec70eed3e996c66dad70ed33d4d20bf159ec677fedccc5fb0b4b956",
+   "review": 133,
+   "roots": {
+    "SmoothParallelAllBodies.MainTheorem.ballInterpolationAndOneRoundSixth": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "SmoothParallelAllBodies.MainTheorem.computableRoutinesAndCertsSound": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    },
+    "SmoothParallelAllBodies.MainTheorem.perspectiveRiemannAndCertSoundness": {
+     "flow": "not_requested",
+     "paths": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "projections": 0,
+     "reasons": {},
+     "status": "present",
+     "warnings": []
+    }
+   },
+   "source_sha256": "140da5b2e0b68cfac949f4f4df1dd05f07dfbcfbcb5a38fe72e180e12313c7b9",
+   "storage_sha256": "054dc282c22c877a7bd7f739b1cb67a22a01378ad5a52defb53c7f7f5a2769ec",
+   "total_s": 2.878314708999824
+  }
+ ],
+ "system": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+ "version": "0.9.0"
+}

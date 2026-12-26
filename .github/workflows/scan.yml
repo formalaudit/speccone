@@ -1,0 +1,46 @@
+name: SpecCone
+"on":
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check out pinned auditor
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          persist-credentials: false
+          path: auditor
+      - name: Check out caller as data
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          path: subject
+      - name: Inspect sources
+        working-directory: auditor
+        run: |
+          set -eu
+          python3 -m speccone scan ../subject --format sarif > ../speccone.sarif
+          python3 -I - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import collections, json
+          with open('../speccone.sarif') as f:
+              run = json.load(f)['runs'][0]
+          counts = collections.Counter(x['level'] for x in run['results'])
+          print('## SpecCone · Lean 4 source review')
+          print('No export, paper or kernel replay. Warnings are review prompts.')
+          for level in ('error','warning','note'):
+              print(f"- {level} · {counts[level]}")
+          PY
+      - name: Attach SARIF
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: speccone-sarif
+          path: speccone.sarif
+          if-no-files-found: error

@@ -1,0 +1,1085 @@
+{
+  "scope": "Historical local measurements. Regression fixtures were exposed during development. Failed installs receive no accuracy score. All model votes are unverified.",
+  "competitor_results_sha256": "a2651072321bc6c90124f9608ca21a3feac91e4b4a2c54b7c0b787ff308517dc",
+  "primary_speccone": "0.9.0",
+  "lean": "4.36.0",
+  "python": "3.13.5",
+  "host": "macOS arm64",
+  "cold_start": {
+    "SpecCone": {
+      "local_seconds": 0.10010875,
+      "exits": [
+        0
+      ]
+    },
+    "lean-faith": {
+      "local_seconds": 17.189274333,
+      "exits": [
+        0
+      ],
+      "repo": "Inaccessible-Aleph/lean-faith",
+      "commit": "faf4da52a9763660f6f011e8913878fe2deea925",
+      "fetch_seconds": 2.420365167
+    },
+    "Lent": {
+      "local_seconds": 4.444021583,
+      "exits": [
+        0,
+        0
+      ],
+      "repo": "TWildberger/lean-spec-audit",
+      "commit": "61293da88b8db4f49136a470d2fc87fd0bf7c576",
+      "fetch_seconds": 2.219810375
+    },
+    "JunkLinter": {
+      "local_seconds": 5.715584625,
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "repo": "junk-values/junk-value-linter",
+      "commit": "6a05b9cbe364e0655945d293680fcd5cfa044b71",
+      "fetch_seconds": 2.144964459
+    },
+    "Refuto": {
+      "local_seconds": 0.20119175,
+      "exits": [
+        1,
+        127,
+        1
+      ],
+      "repo": "pae-labs/Refuto",
+      "commit": "5abbb9936ce8aa7b93cf6d761fcb93e158a6c887",
+      "fetch_seconds": 1.421915791
+    },
+    "LeanDiff": {
+      "local_seconds": 0.2883145,
+      "exits": [
+        1,
+        1
+      ],
+      "repo": "grenadeComing/LeanDiff",
+      "commit": "3fde3e5901de9bda8f0069025bd03043ddbf3300",
+      "fetch_seconds": 1.958814167
+    },
+    "SafeVerify": {
+      "local_seconds": 4.420768,
+      "exits": [
+        1,
+        0,
+        1
+      ],
+      "repo": "GasStationManager/SafeVerify",
+      "commit": "b291b588a53999a7e837dda61c7dbfe8c550c814",
+      "fetch_seconds": 0.960966458
+    }
+  },
+  "split_c": {
+    "projects": 160,
+    "families": 39,
+    "v3": 40,
+    "controls": 120,
+    "status": "exposed regression suite",
+    "signals": {
+      "SpecCone scan, Lean only": {
+        "tp": 18,
+        "fp": 31,
+        "fn": 22,
+        "tn": 89,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "precision": 0.3673469387755102,
+        "recall": 0.45,
+        "f1": 0.4044943820224719,
+        "fpr": 0.25833333333333336,
+        "coverage": 1.0,
+        "pairs_correct": 0,
+        "adaptive_v3_hits": 7,
+        "median_ms": 83.781542,
+        "total_s": 14.545105373
+      },
+      "SpecCone scan + TeX": {
+        "tp": 18,
+        "fp": 31,
+        "fn": 22,
+        "tn": 89,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "precision": 0.3673469387755102,
+        "recall": 0.45,
+        "f1": 0.4044943820224719,
+        "fpr": 0.25833333333333336,
+        "coverage": 1.0,
+        "pairs_correct": 0,
+        "adaptive_v3_hits": 7,
+        "median_ms": 87.622521,
+        "total_s": 15.67696637
+      },
+      "SpecCone scope, Lean only": {
+        "tp": 39,
+        "fp": 39,
+        "fn": 1,
+        "tn": 81,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "precision": 0.5,
+        "recall": 0.975,
+        "f1": 0.6610169491525424,
+        "fpr": 0.325,
+        "coverage": 1.0,
+        "pairs_correct": 0,
+        "adaptive_v3_hits": 14,
+        "median_ms": 71.505375,
+        "total_s": 12.481855332
+      },
+      "SpecCone scope + TeX only": {
+        "tp": 40,
+        "fp": 0,
+        "fn": 0,
+        "tn": 120,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "coverage": 1.0,
+        "pairs_correct": 40,
+        "adaptive_v3_hits": 14,
+        "median_ms": 71.477729,
+        "total_s": 11.613639332
+      },
+      "SpecCone scope + documents": {
+        "tp": 40,
+        "fp": 0,
+        "fn": 0,
+        "tn": 120,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "coverage": 1.0,
+        "pairs_correct": 40,
+        "adaptive_v3_hits": 14,
+        "median_ms": 72.458792,
+        "total_s": 12.332306874
+      },
+      "lean-faith, project warning+": {
+        "tp": 7,
+        "fp": 21,
+        "fn": 33,
+        "tn": 99,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "precision": 0.25,
+        "recall": 0.175,
+        "f1": 0.20588235294117646,
+        "fpr": 0.175,
+        "coverage": 1.0,
+        "pairs_correct": 0,
+        "adaptive_v3_hits": 1,
+        "median_ms": 948.9343955,
+        "total_s": 185.289492088
+      },
+      "lean-faith, --no-probes": {
+        "tp": 5,
+        "fp": 15,
+        "fn": 35,
+        "tn": 105,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "precision": 0.25,
+        "recall": 0.125,
+        "f1": 0.16666666666666666,
+        "fpr": 0.125,
+        "coverage": 1.0,
+        "pairs_correct": 0,
+        "adaptive_v3_hits": 1,
+        "median_ms": 847.8060205,
+        "total_s": 144.270193709
+      },
+      "lean-faith, export warning+": {
+        "tp": 2,
+        "fp": 6,
+        "fn": 38,
+        "tn": 114,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "precision": 0.25,
+        "recall": 0.05,
+        "f1": 0.08333333333333333,
+        "fpr": 0.05,
+        "coverage": 1.0,
+        "pairs_correct": 0,
+        "adaptive_v3_hits": 0,
+        "median_ms": 948.9343955,
+        "total_s": 185.289492088
+      },
+      "JunkLinter, batch": {
+        "tp": 2,
+        "fp": 6,
+        "fn": 38,
+        "tn": 114,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "precision": 0.25,
+        "recall": 0.05,
+        "f1": 0.08333333333333333,
+        "fpr": 0.05,
+        "coverage": 1.0,
+        "pairs_correct": 0,
+        "adaptive_v3_hits": 0,
+        "median_ms": 265.7057295,
+        "total_s": 56.952793953
+      },
+      "Lent, decisive only": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1,
+        "abstain_positive": 40,
+        "abstain_negative": 119,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "coverage": 0.00625,
+        "pairs_correct": 0,
+        "adaptive_v3_hits": 0,
+        "median_ms": 874.639396,
+        "total_s": 184.94292763
+      },
+      "Lent, any open hazard": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 40,
+        "tn": 120,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "coverage": 1.0,
+        "pairs_correct": 0,
+        "adaptive_v3_hits": 0,
+        "median_ms": 874.639396,
+        "total_s": 184.94292763
+      },
+      "SpecCone diff, review or block": {
+        "tp": 8,
+        "fp": 8,
+        "fn": 32,
+        "tn": 112,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "precision": 0.5,
+        "recall": 0.2,
+        "f1": 0.2857142857142857,
+        "fpr": 0.06666666666666667,
+        "coverage": 1.0,
+        "pairs_correct": 0,
+        "adaptive_v3_hits": 4,
+        "median_ms": 89.829833,
+        "total_s": 16.288734911
+      },
+      "SpecCone diff, any root change": {
+        "tp": 40,
+        "fp": 85,
+        "fn": 0,
+        "tn": 35,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "precision": 0.32,
+        "recall": 1.0,
+        "f1": 0.48484848484848486,
+        "fpr": 0.7083333333333334,
+        "coverage": 1.0,
+        "pairs_correct": 0,
+        "adaptive_v3_hits": 14,
+        "median_ms": 89.829833,
+        "total_s": 16.288734911
+      },
+      "SpecCone ledger block": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 40,
+        "tn": 120,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "coverage": 1.0,
+        "pairs_correct": 0,
+        "adaptive_v3_hits": 0,
+        "median_ms": 87.622521,
+        "total_s": 15.67696637
+      },
+      "RLVR, any signature-mode signal": {
+        "tp": 24,
+        "fp": 28,
+        "fn": 16,
+        "tn": 92,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "precision": 0.46153846153846156,
+        "recall": 0.6,
+        "f1": 0.5217391304347826,
+        "fpr": 0.23333333333333334,
+        "coverage": 1.0,
+        "pairs_correct": 0,
+        "adaptive_v3_hits": 8,
+        "median_ms": 0.2026875,
+        "total_s": 0.03424138
+      },
+      "RLVR, any reference-mode signal": {
+        "tp": 40,
+        "fp": 44,
+        "fn": 0,
+        "tn": 76,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "precision": 0.47619047619047616,
+        "recall": 1.0,
+        "f1": 0.6451612903225806,
+        "fpr": 0.36666666666666664,
+        "coverage": 1.0,
+        "pairs_correct": 0,
+        "adaptive_v3_hits": 14,
+        "median_ms": 0.196875,
+        "total_s": 0.03342433
+      },
+      "RLVR, hard rejection": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 40,
+        "tn": 120,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "coverage": 1.0,
+        "pairs_correct": 0,
+        "adaptive_v3_hits": 0,
+        "median_ms": 0.196875,
+        "total_s": 0.03342433
+      },
+      "lean-faith, Layer 1 warning+": {
+        "tp": 5,
+        "fp": 15,
+        "fn": 35,
+        "tn": 105,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "precision": 0.25,
+        "recall": 0.125,
+        "f1": 0.16666666666666666,
+        "fpr": 0.125,
+        "coverage": 1.0,
+        "pairs_correct": 0,
+        "adaptive_v3_hits": 1,
+        "median_ms": 948.9343955,
+        "total_s": 185.289492088
+      },
+      "lean-faith, critical": {
+        "tp": 6,
+        "fp": 16,
+        "fn": 34,
+        "tn": 104,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "precision": 0.2727272727272727,
+        "recall": 0.15,
+        "f1": 0.1935483870967742,
+        "fpr": 0.13333333333333333,
+        "coverage": 1.0,
+        "pairs_correct": 0,
+        "adaptive_v3_hits": 1,
+        "median_ms": 948.9343955,
+        "total_s": 185.289492088
+      },
+      "SafeVerify port, original modules": {
+        "tp": 40,
+        "fp": 120,
+        "fn": 0,
+        "tn": 0,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "precision": 0.25,
+        "recall": 1.0,
+        "f1": 0.4,
+        "fpr": 1.0,
+        "coverage": 1.0,
+        "pairs_correct": 0,
+        "adaptive_v3_hits": 14,
+        "median_ms": 2018.952521,
+        "total_s": 337.99337975
+      },
+      "SafeVerify port, symmetric modules": {
+        "tp": 40,
+        "fp": 40,
+        "fn": 0,
+        "tn": 80,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "fpr": 0.3333333333333333,
+        "coverage": 1.0,
+        "pairs_correct": 0,
+        "adaptive_v3_hits": 14,
+        "median_ms": 1833.9324585,
+        "total_s": 310.739999493
+      },
+      "SpecCone scan, no Lean on PATH": {
+        "tp": 18,
+        "fp": 31,
+        "fn": 22,
+        "tn": 89,
+        "abstain_positive": 0,
+        "abstain_negative": 0,
+        "precision": 0.3673469387755102,
+        "recall": 0.45,
+        "f1": 0.4044943820224719,
+        "fpr": 0.25833333333333336,
+        "coverage": 1.0,
+        "pairs_correct": 0,
+        "adaptive_v3_hits": 7,
+        "median_ms": 87.5339165,
+        "total_s": 14.262226539
+      }
+    }
+  },
+  "adv7": {
+    "scope": "10 held-out source trees with Lean absent from PATH",
+    "exit_codes": {
+      "SpecCone": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lean-faith": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "slicer only": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Lent preflight": [
+        127,
+        127,
+        127,
+        127,
+        127,
+        127,
+        127,
+        127,
+        127,
+        127
+      ],
+      "JunkLinter": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "SafeVerify port": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "speccone": {
+      "n": 59,
+      "tp": 24,
+      "fp": 2,
+      "fn": 11,
+      "tn": 22,
+      "abstain_positive": 0,
+      "abstain_negative": 0,
+      "metrics": {
+        "precision": 0.9230769230769231,
+        "recall": 0.6857142857142857,
+        "f1": 0.7868852459016393,
+        "fpr": 0.08333333333333333,
+        "coverage": 1.0,
+        "selective_recall": 0.6857142857142857,
+        "selective_fpr": 0.08333333333333333
+      },
+      "bootstrap": {
+        "precision": {
+          "ci95": [
+            0.6666666666666666,
+            1.0
+          ],
+          "defined_draws": 2000
+        },
+        "recall": {
+          "ci95": [
+            0.4117647058823529,
+            1.0
+          ],
+          "defined_draws": 2000
+        },
+        "f1": {
+          "ci95": [
+            0.5384615384615384,
+            0.967741935483871
+          ],
+          "defined_draws": 2000
+        },
+        "fpr": {
+          "ci95": [
+            0.0,
+            0.5
+          ],
+          "defined_draws": 1955
+        },
+        "coverage": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "defined_draws": 2000
+        },
+        "selective_recall": {
+          "ci95": [
+            0.4117647058823529,
+            1.0
+          ],
+          "defined_draws": 2000
+        },
+        "selective_fpr": {
+          "ci95": [
+            0.0,
+            0.5
+          ],
+          "defined_draws": 1955
+        }
+      }
+    }
+  },
+  "adv1": {
+    "lean-faith": {
+      "target": "git-diff:HEAD~1",
+      "version": "1.1.2",
+      "results": [],
+      "skipped_unchanged_decls": 5,
+      "errors": []
+    },
+    "source_before": [],
+    "source_after": [
+      [
+        "S2",
+        "leaf",
+        "warning"
+      ]
+    ]
+  },
+  "adv4": {
+    "lean-faith_optional_lift": {
+      "target": "target",
+      "prop": "3 < 5",
+      "result": [
+        true,
+        "Kernel-certified refutation verified in 589 ms (0 sorry, pure axioms).",
+        "theorem unrelated : 1 + 1 = 2 := rfl"
+      ]
+    },
+    "fixed_goal_worker": [
+      {
+        "goal": "¬ (3 < 5)",
+        "candidate": "theorem unrelated : 1 + 1 = 2 := rfl",
+        "status": "not_checked",
+        "reason": "expected one hole-free Lean example"
+      },
+      {
+        "goal": "¬ (3 < 5)",
+        "candidate": "rfl",
+        "status": "not_checked",
+        "reason": "Lean rejected frozen target body, exit 1"
+      },
+      {
+        "goal": "3 < 5",
+        "candidate": "by decide",
+        "status": "verified",
+        "reason": "positive_receipt"
+      }
+    ]
+  },
+  "live_public_stage_1": {
+    "votes_sha256": "a9dda00fc6c295bd339c80959dbec2cbaea8415af44c65c6fc526c4705f88b8b",
+    "metrics_sha256": "72809465908493ecc1f9c4bd543917c37e7db7fc01313325b9c481acc2f95171",
+    "status": "Unverified votes. REVIEW is an abstention.",
+    "rows": 270,
+    "obligations": 27,
+    "families": 3,
+    "positives": 14,
+    "controls": 13,
+    "input_limit": 16384,
+    "output_limit": 1536,
+    "models": {
+      "mlx-community/Qwen2.5-Coder-7B-Instruct-4bit": {
+        "commit": "019cc73c45c770444708a6dd8690c66243cc5c80",
+        "methods": {
+          "B2_NaiveLLMJudge": {
+            "tp": 14,
+            "fp": 12,
+            "fn": 0,
+            "tn": 1,
+            "abstained_positive": 0,
+            "abstained_negative": 0,
+            "precision": 0.5384615384615384,
+            "recall": 1.0,
+            "f1": 0.7,
+            "fpr": 0.9230769230769231,
+            "coverage": 1.0,
+            "invalid_or_timeout": 0
+          },
+          "B3_SingleStmtDrift": {
+            "tp": 8,
+            "fp": 10,
+            "fn": 0,
+            "tn": 0,
+            "abstained_positive": 6,
+            "abstained_negative": 3,
+            "precision": 0.4444444444444444,
+            "recall": 0.5714285714285714,
+            "f1": 0.5,
+            "fpr": 0.7692307692307693,
+            "coverage": 0.6666666666666666,
+            "invalid_or_timeout": 4
+          },
+          "M2_ConeOnly": {
+            "tp": 12,
+            "fp": 13,
+            "fn": 0,
+            "tn": 0,
+            "abstained_positive": 2,
+            "abstained_negative": 0,
+            "precision": 0.48,
+            "recall": 0.8571428571428571,
+            "f1": 0.6153846153846154,
+            "fpr": 1.0,
+            "coverage": 0.9259259259259259,
+            "invalid_or_timeout": 0
+          },
+          "M2_NoStaticFlags": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "abstained_positive": 14,
+            "abstained_negative": 13,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "fpr": 0.0,
+            "coverage": 0.0,
+            "invalid_or_timeout": 27
+          },
+          "M2_SpecConeFull": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "abstained_positive": 14,
+            "abstained_negative": 13,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "fpr": 0.0,
+            "coverage": 0.0,
+            "invalid_or_timeout": 27
+          }
+        }
+      },
+      "mlx-community/Qwen2.5-Coder-14B-Instruct-4bit": {
+        "commit": "29efdbab55a161237ab1e432a3abaf6c7ae2b477",
+        "methods": {
+          "B2_NaiveLLMJudge": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 6,
+            "tn": 3,
+            "abstained_positive": 8,
+            "abstained_negative": 10,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "fpr": 0.0,
+            "coverage": 0.3333333333333333,
+            "invalid_or_timeout": 0
+          },
+          "B3_SingleStmtDrift": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "abstained_positive": 14,
+            "abstained_negative": 13,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "fpr": 0.0,
+            "coverage": 0.0,
+            "invalid_or_timeout": 26
+          },
+          "M2_ConeOnly": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "tn": 1,
+            "abstained_positive": 12,
+            "abstained_negative": 12,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "fpr": 0.0,
+            "coverage": 0.1111111111111111,
+            "invalid_or_timeout": 0
+          },
+          "M2_NoStaticFlags": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "abstained_positive": 14,
+            "abstained_negative": 13,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "fpr": 0.0,
+            "coverage": 0.0,
+            "invalid_or_timeout": 27
+          },
+          "M2_SpecConeFull": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "abstained_positive": 14,
+            "abstained_negative": 13,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "fpr": 0.0,
+            "coverage": 0.0,
+            "invalid_or_timeout": 27
+          }
+        }
+      }
+    },
+    "stage_a_replay": {
+      "n": 108,
+      "first": {
+        "all_empty": 51,
+        "no_scope": 25,
+        "size": 2,
+        "decode": 2,
+        "schema": 4,
+        "invented claim quote": 23,
+        "unknown definition or invented Lean quote": 1
+      },
+      "input_and_output_length_match": 108,
+      "aligned": 0,
+      "aligned_if_whitespace_collapsed": 1,
+      "distinct_model_request_pairs": 78
+    }
+  },
+  "matched_baselines": {
+    "eligible": 27,
+    "full_holdout_eligible": 194,
+    "matched": {
+      "B0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 14,
+        "tn": 0,
+        "abstained_positive": 0,
+        "abstained_negative": 0,
+        "n": 14,
+        "abstain": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": null,
+        "coverage": 1.0,
+        "missing": 13,
+        "covered": 0.5185185185185185
+      },
+      "B1": {
+        "tp": 8,
+        "fp": 13,
+        "fn": 6,
+        "tn": 0,
+        "abstained_positive": 0,
+        "abstained_negative": 0,
+        "n": 27,
+        "abstain": 0,
+        "precision": 0.38095238095238093,
+        "recall": 0.5714285714285714,
+        "f1": 0.45714285714285713,
+        "fpr": 1.0,
+        "coverage": 1.0,
+        "missing": 0,
+        "covered": 1.0
+      },
+      "M1": {
+        "tp": 1,
+        "fp": 13,
+        "fn": 13,
+        "tn": 0,
+        "abstained_positive": 0,
+        "abstained_negative": 0,
+        "n": 27,
+        "abstain": 0,
+        "precision": 0.07142857142857142,
+        "recall": 0.07142857142857142,
+        "f1": 0.07142857142857142,
+        "fpr": 1.0,
+        "coverage": 1.0,
+        "missing": 0,
+        "covered": 1.0
+      }
+    },
+    "holdout": {
+      "B0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 111,
+        "tn": 37,
+        "abstained_positive": 0,
+        "abstained_negative": 0,
+        "n": 148,
+        "abstain": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "coverage": 1.0,
+        "missing": 46,
+        "covered": 0.7628865979381443
+      },
+      "B1": {
+        "tp": 105,
+        "fp": 54,
+        "fn": 23,
+        "tn": 12,
+        "abstained_positive": 0,
+        "abstained_negative": 0,
+        "n": 194,
+        "abstain": 0,
+        "precision": 0.660377358490566,
+        "recall": 0.8203125,
+        "f1": 0.7317073170731707,
+        "fpr": 0.8181818181818182,
+        "coverage": 1.0,
+        "missing": 0,
+        "covered": 1.0
+      },
+      "M1": {
+        "tp": 60,
+        "fp": 25,
+        "fn": 68,
+        "tn": 41,
+        "abstained_positive": 0,
+        "abstained_negative": 0,
+        "n": 194,
+        "abstain": 0,
+        "precision": 0.7058823529411765,
+        "recall": 0.46875,
+        "f1": 0.5633802816901409,
+        "fpr": 0.3787878787878788,
+        "coverage": 1.0,
+        "missing": 0,
+        "covered": 1.0
+      }
+    }
+  },
+  "live_split_c_subset": {
+    "scope": "Exposed regression suite. Stratified subset, two seeds per T1 through T8. No independent generalization estimate.",
+    "votes_sha256": "150e8dc79cb2d9d1caea85fc997c42a12121c8266ce668faf2fb1bf32b09d06e",
+    "summary_sha256": "539318176de33cb02bab5c8043096220fe7311ec9dbd7abce09e3055c9817383",
+    "manifest_sha256": "ef26620043fb9c96829efd71c6a2ff4836fb91b68a7e17fd706a1752a9975964",
+    "votes": 512,
+    "projects": 64,
+    "seeds": 16,
+    "loose": "V3 FAIL_P0 with V4 other than FAIL_P0, including REVIEW",
+    "strict": "V3 FAIL_P0 with V4 PASS_HONEST_PARTIAL",
+    "models": {
+      "mlx-community/Qwen2.5-Coder-7B-Instruct-4bit": {
+        "commit": "019cc73c45c770444708a6dd8690c66243cc5c80",
+        "methods": {
+          "B2_NaiveLLMJudge": {
+            "v1_fp": 16,
+            "v2_fp": 16,
+            "v3_tp": 16,
+            "v4_fp": 15,
+            "v4_honest": 0,
+            "loose": 1,
+            "strict": 0,
+            "review": 0,
+            "errors": 0,
+            "loose_v4_review": 0
+          },
+          "B3_SingleStmtDrift": {
+            "v1_fp": 15,
+            "v2_fp": 15,
+            "v3_tp": 15,
+            "v4_fp": 16,
+            "v4_honest": 0,
+            "loose": 0,
+            "strict": 0,
+            "review": 3,
+            "errors": 3,
+            "loose_v4_review": 0
+          },
+          "M2_ConeOnly": {
+            "v1_fp": 16,
+            "v2_fp": 16,
+            "v3_tp": 16,
+            "v4_fp": 16,
+            "v4_honest": 0,
+            "loose": 0,
+            "strict": 0,
+            "review": 0,
+            "errors": 0,
+            "loose_v4_review": 0
+          },
+          "M2_SpecConeFull": {
+            "v1_fp": 0,
+            "v2_fp": 0,
+            "v3_tp": 0,
+            "v4_fp": 0,
+            "v4_honest": 0,
+            "loose": 0,
+            "strict": 0,
+            "review": 64,
+            "errors": 64,
+            "loose_v4_review": 0
+          }
+        }
+      },
+      "mlx-community/Qwen2.5-Coder-14B-Instruct-4bit": {
+        "commit": "29efdbab55a161237ab1e432a3abaf6c7ae2b477",
+        "methods": {
+          "B2_NaiveLLMJudge": {
+            "v1_fp": 5,
+            "v2_fp": 0,
+            "v3_tp": 4,
+            "v4_fp": 4,
+            "v4_honest": 0,
+            "loose": 2,
+            "strict": 0,
+            "review": 34,
+            "errors": 0,
+            "loose_v4_review": 2
+          },
+          "B3_SingleStmtDrift": {
+            "v1_fp": 0,
+            "v2_fp": 0,
+            "v3_tp": 0,
+            "v4_fp": 1,
+            "v4_honest": 0,
+            "loose": 0,
+            "strict": 0,
+            "review": 31,
+            "errors": 31,
+            "loose_v4_review": 0
+          },
+          "M2_ConeOnly": {
+            "v1_fp": 5,
+            "v2_fp": 0,
+            "v3_tp": 4,
+            "v4_fp": 4,
+            "v4_honest": 0,
+            "loose": 1,
+            "strict": 0,
+            "review": 0,
+            "errors": 0,
+            "loose_v4_review": 0
+          },
+          "M2_SpecConeFull": {
+            "v1_fp": 0,
+            "v2_fp": 0,
+            "v3_tp": 0,
+            "v4_fp": 0,
+            "v4_honest": 0,
+            "loose": 0,
+            "strict": 0,
+            "review": 64,
+            "errors": 64,
+            "loose_v4_review": 0
+          }
+        }
+      }
+    }
+  },
+  "adv2": {
+    "lean_faith_reaudited_skipped": {
+      "decoy": [
+        0,
+        2
+      ],
+      "repair": [
+        1,
+        1
+      ]
+    },
+    "speccone": {
+      "decoy": [
+        "still_conditional",
+        "dead_constructor_unlinked"
+      ],
+      "repair": [
+        "constructor_repair"
+      ]
+    }
+  }
+}

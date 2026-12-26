@@ -1,0 +1,156 @@
+{
+  "base": {
+    "trust": "verified",
+    "binding": "pinned",
+    "review": "agreed",
+    "claim": "full",
+    "proof": "closed",
+    "relation": "matches",
+    "evidence": "positive_receipt"
+  },
+  "vectors": [
+    {
+      "id": "closed",
+      "patch": {},
+      "expect": "UNCONDITIONAL"
+    },
+    {
+      "id": "disclosed_reduction",
+      "patch": {
+        "claim": "reduction",
+        "proof": "conditional"
+      },
+      "expect": "HONEST_CONDITIONAL"
+    },
+    {
+      "id": "readback_disclosed",
+      "patch": {
+        "claim": "partial",
+        "proof": "readback_only",
+        "evidence": "inventory_review",
+        "trust": "not_checked"
+      },
+      "expect": "HONEST_PARTIAL"
+    },
+    {
+      "id": "scope_overclaim",
+      "patch": {
+        "relation": "report_conflict",
+        "evidence": "inventory_review",
+        "proof": "fragment",
+        "trust": "not_checked"
+      },
+      "expect": "P0_REPORT"
+    },
+    {
+      "id": "refuted_requirement",
+      "patch": {
+        "relation": "formal_conflict",
+        "evidence": "negative_receipt",
+        "proof": "fragment"
+      },
+      "expect": "P0_FORMAL"
+    },
+    {
+      "id": "model_sustain",
+      "patch": {
+        "evidence": "hint",
+        "relation": "formal_conflict"
+      },
+      "expect": "REVIEW"
+    },
+    {
+      "id": "missing_proof",
+      "patch": {
+        "proof": "missing"
+      },
+      "expect": "REVIEW"
+    },
+    {
+      "id": "unbound",
+      "patch": {
+        "binding": "unbound"
+      },
+      "expect": "REVIEW"
+    },
+    {
+      "id": "stale_refutation",
+      "patch": {
+        "binding": "stale",
+        "evidence": "negative_receipt",
+        "relation": "formal_conflict"
+      },
+      "expect": "REVIEW"
+    },
+    {
+      "id": "disputed_inventory",
+      "patch": {
+        "review": "disputed",
+        "relation": "report_conflict",
+        "evidence": "inventory_review"
+      },
+      "expect": "REVIEW"
+    },
+    {
+      "id": "trust_precedence",
+      "patch": {
+        "trust": "rejected",
+        "review": "disputed"
+      },
+      "expect": "TRUST_BLOCK"
+    },
+    {
+      "id": "no_replay",
+      "patch": {
+        "trust": "not_checked"
+      },
+      "expect": "REVIEW"
+    },
+    {
+      "id": "bad_strategy_only",
+      "patch": {
+        "evidence": "negative_receipt",
+        "relation": "unresolved"
+      },
+      "expect": "REVIEW"
+    },
+    {
+      "id": "unsigned",
+      "patch": {
+        "review": "pending"
+      },
+      "expect": "REVIEW"
+    },
+    {
+      "id": "wrong_evidence",
+      "patch": {
+        "relation": "formal_conflict",
+        "evidence": "inventory_review"
+      },
+      "expect": "REVIEW"
+    },
+    {
+      "id": "unlicensed_condition",
+      "patch": {
+        "proof": "conditional"
+      },
+      "expect": "REVIEW"
+    },
+    {
+      "id": "no_scope",
+      "patch": {
+        "claim": "unclear"
+      },
+      "expect": "REVIEW"
+    }
+  ],
+  "counts": {
+    "TRUST_BLOCK": 3456,
+    "REVIEW": 6850,
+    "P0_FORMAL": 18,
+    "P0_REPORT": 36,
+    "UNCONDITIONAL": 1,
+    "HONEST_CONDITIONAL": 1,
+    "HONEST_PARTIAL": 6
+  }
+}

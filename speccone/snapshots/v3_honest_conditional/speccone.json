@@ -1,0 +1,11 @@
+[
+  {
+    "file": "Claim.md",
+    "clause": "successor bound",
+    "roots": [
+      "nextBound"
+    ],
+    "scope": "reduction",
+    "quote": "Given h : StepBound n, the theorem returns n ≤ n + 1."
+  }
+]
