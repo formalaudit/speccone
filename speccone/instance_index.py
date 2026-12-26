@@ -147,35 +147,8 @@ class InstanceIndex:
         self.by_class = defaultdict(list)
         self.bindings = {}
         self.edges = defaultdict(set)
-        self._contexts = {}
         self._disabled = defaultdict(list)
         self._trust = {}
-
-    def section_context(self, d):
-        """Lean includes instance variables whose section dependencies are in scope."""
-        if d.name in self._contexts:
-            return self._contexts[d.name]
-        entries = [b for v in d.context for b in _binders(v)]
-        variables = {n for n, _, _, _ in entries} - {"_"}
-        keys = {v.split(".")[0] for v in IDENT.findall(d.signature if d.theorem else d.statement)}
-        keys.update(d.included)
-        keys.difference_update(n for n, _, _, _ in _binders(_header(d)))
-        chosen = set()
-        for i in reversed(range(len(entries))):
-            name, _, domain, group = entries[i]
-            if (name != "_" and name in keys) or " ".join(group) in d.included:
-                chosen.add(i)
-                keys.update(t for t in domain if t in variables)
-        for i, (name, kind, domain, group) in enumerate(entries):
-            if kind != "[":
-                continue
-            if name in d.omitted or " ".join(group) in d.omitted:
-                chosen.discard(i)
-            elif (d.theorem or d.kind == "instance") and variables.intersection(domain) <= keys:
-                chosen.add(i)
-        result = " ".join(dict.fromkeys(" ".join(entries[i][3]) for i in sorted(chosen)))
-        self._contexts[d.name] = result
-        return result
 
     def head(self, owner, tokens):
         """Follow local parameterized aliases with a cycle and expansion bound."""

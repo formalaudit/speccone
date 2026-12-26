@@ -1,4 +1,4 @@
-# SpecCone 1.1.0
+# SpecCone 1.2.0
 
 > Trace the assumptions behind a Lean 4 theorem, compare proof revisions and check whether the claim changed. Python 3.10+ with no third-party runtime dependencies. MIT license.
 
@@ -10,6 +10,9 @@
 
 ## Lean 4 audits
 
+- [Incremental PR review](https://github.com/formalaudit/speccone/blob/main/docs/pr-diff.md) — `speccone pr-diff base/ head/ --format json` shows up to three new findings. Use `--targets Project.result` to focus on a theorem.
+- [MCP and audit packets](https://github.com/formalaudit/speccone/blob/main/docs/mcp.md) — `speccone mcp --workspace-root .` serves five read-only tools. `speccone prompt-pack . --root Project.result` builds one offline packet.
+- [Export provenance](https://github.com/formalaudit/speccone/blob/main/docs/export-flow.md) — read `resolution` and `return_unknown` for the returned value, `status` and `unknown` for the broader walk.
 - [Field guide](https://github.com/formalaudit/speccone/blob/main/docs/README.md) — map a claim to a theorem, trace dependencies and read lean4export 3.1.0 terms.
 - [Assumption Ledger](https://github.com/formalaudit/speccone/blob/main/docs/evidence.md) — proof closures, frozen goals, checker receipts and unresolved imports.
 - [Local typeclasses](https://github.com/formalaudit/speccone/blob/main/docs/evidence.md#local-typeclasses) — inspect candidates in `local_instances` and follow `instance_changed` across files.
@@ -26,7 +29,8 @@
 
 ## Paper and benchmarks
 
-- [Proof Repair or a Narrower Claim? Auditing Lean 4 Revisions](https://doi.org/10.5281/zenodo.25654682) — Qian Peng and Peiwei Wu (2026). [PDF and source](https://zenodo.org/records/25654682).
+- [External Mathlib checks](https://github.com/formalaudit/speccone/blob/main/docs/mathlib.md) — 0/1,010 library files falsely flagged by S0 errors or hard rollout rejections on ten pinned projects.
+- [Proof Repair or a Narrower Claim? Auditing Lean 4 Revisions](https://doi.org/10.5281/zenodo.25654681) — Qian Peng and Peiwei Wu (2026). [PDF and source (v2.0.0)](https://zenodo.org/records/25659416).
 - [PaperSpecDrift-Bench](https://github.com/formalaudit/paperspecdrift-bench) — historical protocol, unlabeled scout list and Split C, the controlled regression suite used during development.
 - [Pinned comparisons](https://github.com/formalaudit/speccone/blob/main/docs/comparisons.md) — ADV-7 report availability, recall and false positives.
 - [Paired exports and CLI latency](https://github.com/formalaudit/speccone/blob/main/HARDENING_V09_BENCHMARK_REPORT.md) — throughput and unresolved traces across 23 snapshots.

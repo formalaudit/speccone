@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/formalaudit/speccone/actions/workflows/ci.yml/badge.svg)](https://github.com/formalaudit/speccone/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/speccone.svg)](https://pypi.org/project/speccone/)
-[![DOI](https://img.shields.io/badge/Paper-10.5281%2Fzenodo.25654682-006C70.svg)](https://doi.org/10.5281/zenodo.25654682)
+[![DOI](https://img.shields.io/badge/Paper-10.5281%2Fzenodo.25654681-006C70.svg)](https://doi.org/10.5281/zenodo.25654681)
 [![HF Space](https://img.shields.io/badge/Demo-Hugging%20Face%20Space-FFD21E.svg)](https://huggingface.co/spaces/QianPeng01/speccone)
 [简体中文](README.zh-CN.md)
 
@@ -17,6 +17,18 @@ pip install speccone && speccone demo
 ![Four proofs of n ≤ n + 1. Only the second builds the bound at n.](docs/assets/hero_4way_revision.svg)
 
 [Lean authors & reviewers](#lean) · [RLVR engineers](#rlvr) · [Dafny & Verus maintainers](#ci)
+
+## Review a pull request with v1.2.0
+
+```sh
+speccone pr-diff base/ head/ --targets Project.result
+speccone prompt-pack head/ --root Project.result --format md
+speccone mcp --workspace-root "$PWD"
+```
+
+[PR diff](docs/pr-diff.md) shows up to three new findings with source links. It stays advisory unless you pass `--fail-on-new-p0`. For a deeper look, [send one theorem to a reviewer or use the five local MCP tools](docs/mcp.md). In a kernel export, [trace the returned value](docs/export-flow.md) separately from arguments consumed along the way.
+
+On [ten pinned Mathlib projects](docs/mathlib.md), both the S0 error check and the rollout gate had **0 false positives in 1,010 library files**. Across the full trees both found all 10 files containing direct `sorry` uses.
 
 <a name="lean"></a>
 
@@ -127,7 +139,7 @@ name: SpecCone
 permissions: {contents: read}
 jobs:
   audit:
-    uses: formalaudit/speccone/.github/workflows/speccone-audit.yml@v1.1.0
+    uses: formalaudit/speccone/.github/workflows/speccone-audit.yml@v1.2.0
 ```
 
 The [workflow](.github/workflows/speccone-audit.yml) uploads the report as `speccone-audit-sarif`. For full Lean tracing in a mixed tree, [select `--backend lean`](docs/software-bridge.md).
@@ -161,7 +173,7 @@ The table counts alerts. Both RLVR settings rejected **0/40** planted cases.
 
 ## Paper
 
-Qian Peng and Peiwei Wu (2026). [*Proof Repair or a Narrower Claim? Auditing Lean 4 Revisions*](https://doi.org/10.5281/zenodo.25654682). [PDF and source](https://zenodo.org/records/25654682)
+Qian Peng and Peiwei Wu (2026). [*Proof Repair or a Narrower Claim? Auditing Lean 4 Revisions*](https://doi.org/10.5281/zenodo.25654681). [PDF and source (v2.0.0)](https://zenodo.org/records/25659416)
 
 ## Scope & limitations
 

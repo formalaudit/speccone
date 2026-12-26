@@ -45,16 +45,18 @@ def binders(p, d):
     )
     out = []
     props = set()
+    header = re.sub(r"^\s*\.\{[^{}]*\}", "", header)
     for group in argument_groups(tokens(header)):
         if group[0] not in ("(", "{", "[", "⦃"):
             return None
-        if ":" in group:
+        if group[0] == "[" and (len(group) < 3 or group[2] != ":"):
+            # A nested lambda or type ascription need not name the instance.
+            names = ["_"]
+            domain = group[1:-1]
+        elif ":" in group:
             colon = group.index(":")
             names = group[1:colon]
             domain = group[colon + 1 : -1]
-        elif group[0] == "[":
-            names = ["_"]
-            domain = group[1:-1]
         else:
             return None
         if not names or not domain or any(not IDENT.fullmatch(x) for x in names):
@@ -64,6 +66,7 @@ def binders(p, d):
         is_prop = (
             domain[0] in props
             or domain[0] in ("True", "False", "Fact", "Not")
+            or (not ref and domain[0] in ("Integrable", "MeasureTheory.Integrable"))
             or (ref and p.decls[ref].type == "Prop")
             or any(
                 op in domain

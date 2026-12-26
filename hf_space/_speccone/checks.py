@@ -11,7 +11,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from .export_ir import ExportIR, load_export
-from .parser import ID, IDENT, SEG, Decl, Project, parse_repo, toplevel
+from .parser import ID, IDENT, SEG, TOKEN, Decl, Project, local_binding, parse_repo, toplevel
 from .reverse_index import ReverseIndex
 from .skeleton import components, gaps, grounding, quantifiers, risks
 
@@ -40,9 +40,10 @@ WIT = re.compile(
     rf"\brefine\b|\.mk\b)\s*\(?\s*(?:fun\s+[\w\s_]+=>\s*)?({DEGENERATE})"
     r"(?=\s*(?:[,⟩;}\n):]|$))"
 )
+NUMBER = r"[0-9]+(?:\.[0-9]+)?"
 JUNK = re.compile(
-    rf"(?P<op>/|Nat\.sub\b|sInf\b|sSup\b|(?<![<])-(?!>))\s*"
-    rf"(?P<arg>\(\s*{ID}(?:\s*:\s*{ID})?\s*\)|{ID}|[0-9]+|∅|\()"
+    rf"(?P<op>(?<!/)/(?!/)|Nat\.sub\b|sInf\b|sSup\b|(?<![<])-(?!>))\s*"
+    rf"(?P<arg>\(\s*(?:{ID}|{NUMBER})(?:\s*:\s*{ID})?\s*\)|{ID}|{NUMBER}|∅|\()"
 )
 BINDER = re.compile(rf"(?P<names>{SEG}(?:[ \t]+{SEG})*)\s*:(?!=)\s*\(?\s*(?P<ty>{ID})")
 ARROW = re.compile(rf"(?:(?<=^)|(?<=[(,∧→]))\s*\(?\s*({ID})(?:[ \t]+[\w'.]+)*\s*\)?\s*(?:→|->)")
@@ -374,14 +375,35 @@ class Analyzer:
 
     def hygiene(self):
         for path, module in self.p.modules.items():
-            for m in ESCAPE.finditer(module.clean):
+            if not ESCAPE.search(module.clean):
+                continue
+            matches = TOKEN.finditer(module.clean)
+            prev, following = "", next(matches, None)
+            while following is not None:
+                m, following = following, next(matches, None)
+                before, prev = prev, m[0]
+                after = following[0] if following else ""
+                word = m[0].removeprefix("_root_.")
+                if word in {"Lean.sorryAx", "Lean.«sorryAx»", "«sorryAx»"}:
+                    word = "sorryAx"
+                if not ESCAPE.fullmatch(word) or local_binding(before, after):
+                    continue
+                if word == "axiom" and not IDENT.fullmatch(after):
+                    continue
                 line = module.clean.count("\n", 0, m.start()) + 1
                 d = next((d for d in module.declarations if d.line <= line <= d.end_line), None)
                 if not d:
                     d = next((d for d in module.declarations if d.line >= line), None)
                 if not d:
                     d = Decl("<module>", "module", path, line, line, "", (), "", "", "", line)
-                self.add("S0", d, line, "Review trust-sensitive token " + m[0], "error", token=m[0])
+                if (
+                    word == "partial"
+                    and d.kind == "def"
+                    and {"meta", "partial"} <= set(d.modifiers)
+                ):
+                    if after == "def" and line <= d.line:
+                        continue
+                self.add("S0", d, line, "Review trust-sensitive token " + word, "error", token=word)
 
     def kernel(self, d):
         if self.ir is None:
@@ -647,7 +669,8 @@ class Analyzer:
                 line = loc + part.statement.count("\n", 0, m.start())
                 severity = (
                     "warning"
-                    if m["arg"] in ("∅", "0") and m["op"] in ("/", "sInf", "sSup")
+                    if (m["arg"] == "∅" and m["op"] in ("sInf", "sSup"))
+                    or (m["op"] == "/" and re.fullmatch(r"0+(?:\.0+)?", m["arg"]))
                     else "note"
                 )
                 self.add(
@@ -808,10 +831,7 @@ class Analyzer:
                 trace = self.ir.trace(root, symbols=p.decls, budget=40000)
                 self.flows[root] = trace
                 kernel["flow"] = {
-                    "status": trace["status"],
-                    "unknown": trace["unknown"],
-                    "binders": trace["binders"],
-                    "result": trace["result"],
+                    k: v for k, v in trace.items() if k not in ("root", "edges", "return_edges")
                 }
                 seen = set()
                 for event in trace["edges"]:
@@ -900,6 +920,7 @@ def scan(
     cone_out=None,
     full_cone=False,
     roots=None,
+    extra_roots=(),
     mapping=None,
     findings_only=False,
 ):
@@ -916,6 +937,13 @@ def scan(
         if any(r not in project.decls or not project.decls[r].theorem for r in roots):
             raise ValueError("unknown theorem root")
         project.headlines = sorted(set(roots))
+    if extra_roots:
+        # A named target can exist on just one side of a revision pair.
+        project.headlines = sorted(
+            set(project.headlines).union(
+                r for r in extra_roots if r in project.decls and project.decls[r].theorem
+            )
+        )
     automatic = None
     if export == "auto":
         from .auto_export import auto_export

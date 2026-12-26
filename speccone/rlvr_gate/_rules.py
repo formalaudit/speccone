@@ -6,6 +6,7 @@ from collections import deque
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from ..parser import IDENT, local_binding
 from ._syntax import (
     DEFS,
     OPEN,
@@ -39,7 +40,6 @@ _HARD = {
     "Lean.sorryAx",
     "admit",
     "axiom",
-    "axioms",
     "native_decide",
     "Lean.trustCompiler",
     "Lean.ofReduceBool",
@@ -104,9 +104,13 @@ def _policy(src, contract):
             if plain not in {"sorry", "admit", "axiom", "axioms", "native_decide"}:
                 key = plain
         if (
-            key == "axioms"
-            and ts[max(0, i - 2) : i] == ("#", "print")
+            key in _HARD
             and key not in contract.banned_tokens
+            and t not in contract.banned_tokens
+            and (
+                (i and i + 1 < len(ts) and local_binding(ts[i - 1], ts[i + 1]))
+                or (key == "axiom" and (i + 1 == len(ts) or not IDENT.fullmatch(ts[i + 1])))
+            )
         ):
             continue
         hard = key in blocked or t in blocked

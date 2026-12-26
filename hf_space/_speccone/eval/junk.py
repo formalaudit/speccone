@@ -8,7 +8,7 @@ from ..parser import mask
 
 ATOM = r"(?:[\w.']+|\([^()\n]{1,160}\))"
 OP = re.compile(
-    rf"(?P<div>/)\s*(?P<den>{ATOM})|"
+    rf"(?P<div>(?<!/)/(?!/))\s*(?P<den>{ATOM})|"
     rf"\bNat\.sub\s+(?P<a>{ATOM})\s+(?P<b>{ATOM})|"
     rf"(?P<x>{ATOM})\s*-(?!>)\s*(?P<y>{ATOM})|"
     rf"\bFin\s+(?P<fin>{ATOM})|\b(?P<ext>sSup|sInf)\s+(?P<s>{ATOM})"
@@ -26,8 +26,8 @@ def _matches(cond, pattern):
 
 
 def _positive(name, cond, *, nonzero=False):
-    if name.isdecimal():
-        return bool(name.strip("0"))
+    if re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", name):
+        return bool(name.strip("0."))
     if name.startswith("Nat.succ") or name.startswith("Real.exp"):
         return True
     x = re.escape(name)
@@ -106,7 +106,7 @@ def lint(text):
                 y.endswith("+1") and types.get(y[:-2]) in {"Nat", "ℕ"}
             ):
                 continue
-            rule = "division-by-zero" if y == "0" else "missing-NeZero"
+            rule = "division-by-zero" if re.fullmatch(r"0+(?:\.0+)?", y) else "missing-NeZero"
         elif m["fin"]:
             size = _name(m["fin"])
             if _positive(size, guards, nonzero=True) or size.endswith("+1"):

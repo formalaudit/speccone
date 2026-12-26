@@ -313,12 +313,17 @@ class ExportIR:
         # Events retain export-local IDs. Cross-file hits require an identical
         # stream as well as a matching proof, environment and tracing policy.
         stream = getattr(self, "stream_digest", None)
-        key = digest(["trace/2", root, graph, self.meta, stream, options])
+        key = digest(["trace/4", root, graph, self.meta, stream, options])
         if stream and not gaps and key in cache:
             return deepcopy(cache[key])
         out = Tracer(self, root, **options).run()
         out["proof_closure_digest"] = graph
-        if stream and not gaps and out["status"] != "unknown":
+        if (
+            stream
+            and not gaps
+            and out["status"] != "unknown"
+            and out["resolution"].startswith("resolved_")
+        ):
             cache[key] = deepcopy(out)
         return out
 

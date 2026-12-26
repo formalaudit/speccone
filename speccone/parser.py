@@ -126,13 +126,15 @@ SEG = r"(?:«[^»\n]*»|[^\W\d][\w'?!\u0300-\u036f₀-₉]*)"
 ID = rf"{SEG}(?:\.{SEG})*"
 IDENT = re.compile(ID)
 TOKEN = re.compile(ID + r"|[0-9]+(?:\.[0-9]+)?|:=|=>|->|<->|↔|⟨|⟩|[^\s]")
-LEX = re.compile(r"""--|/-|«[^»\n]*»|(?<!\w)r[#]*"|"{3}|"|(?<![\w'])'(?:\\.|[^\\'\n])'""")
+LEX = re.compile(
+    r"""--|/-|«[^»\n]*»|(?<!\w)r[#]*"|"{3}|"|(?<![\w'])'(?:\\.|[^\\'\n])'""" + rf"|``?{ID}"
+)
 NEST = re.compile(r"/-|-/")
 NORMAL_END = re.compile(r'\\.|"', re.DOTALL)
 
 
 def mask(source: str) -> str:
-    """Erase comments, strings and character literals, retaining offsets and newlines."""
+    """Erase comments and literals, retaining offsets and newlines."""
     chunks = []
     at = cursor = 0
     while m := LEX.search(source, cursor):
@@ -160,7 +162,7 @@ def mask(source: str) -> str:
                 cursor = hit.end()
                 if hit[0] == '"':
                     break
-        elif marker[0] != "'":
+        elif marker[0] not in ("'", "`"):
             end = '"' + marker[1:-1] if marker.startswith("r") else marker
             cursor = source.find(end, cursor)
             if cursor == -1:
@@ -331,9 +333,38 @@ COMMANDS = DECLS + [
 ]
 MODS = r"(?:(?:private|protected|noncomputable|unsafe|partial|public|meta|local|scoped|nonrec)\s+)*"
 ATTRS = r"(?:@\[(?:[^\[\]]|\[[^\]]*\])*\]\s*)*"
-COMMAND = re.compile(
-    rf"^(?P<indent>[ \t]*){ATTRS}(?P<mod>{MODS})(?P<cmd>{'|'.join(COMMANDS)}|#\w+)\b", re.MULTILINE
+# A bare hash is also a term prefix, including at the start of a result line.
+HASH_COMMANDS = frozenset(
+    "check check_failure eval print reduce guard guard_msgs guard_expr guard_target "
+    "synth run exit help lint count_heartbeats time where assert_no_sorry "
+    "find exact? min_imports list_options".split()
 )
+HASH_COMMAND = r"#(?:" + "|".join(map(re.escape, sorted(HASH_COMMANDS))) + ")"
+
+
+def local_binding(prev, after):
+    """Recognize a binding site without exempting its RHS or later proof holes."""
+    return prev in {"let", "have", "mut"} and after in {":", ":=", "←"}
+
+
+COMMAND = re.compile(
+    rf"^(?P<indent>[ \t]*){ATTRS}(?P<mod>{MODS})(?P<cmd>{'|'.join(COMMANDS)}|{HASH_COMMAND})\b",
+    re.MULTILINE,
+)
+_INLINE = re.compile(COMMAND.pattern.removeprefix("^"))
+_SCOPED = re.compile(rf"[ \t]+(?:(?:\[[^\]\n]*\]|{ID})[ \t]+)+?in[ \t]+")
+
+
+def _commands(text):
+    for command in COMMAND.finditer(text):
+        yield command
+        while command["cmd"] in ("include", "omit"):
+            scope = _SCOPED.match(text, command.end())
+            if not scope or not (command := _INLINE.match(text, scope.end())):
+                break
+            yield command
+
+
 FIELD = re.compile(
     rf"(?m)(?:^|;)[ \t]*(?:@\[[^\]]+\]\s*)?(?:private\s+)?"
     rf"(?P<br>[\[({{]?)(?P<names>{SEG}(?:[ \t]+{SEG})*)[ \t]*(?=[(:{{\[])"
@@ -344,6 +375,69 @@ PROP = re.compile(
     r"|[=<>≤≥≠∧∨↔∈∉⊆∣]"
 )
 BIND = re.compile(rf"[\(\[{{⦃]\s*({SEG}(?:[ \t]+{SEG})*)\s*:(?!=)")
+
+
+def _section_groups(text):
+    """Balanced groups preserve notation and nested type ascriptions verbatim."""
+    groups = []
+    start = None
+    for m in toplevel(text):
+        if m[0] in PAIRS:
+            start = m.start()
+        elif start is not None and m[0] in CLOSE:
+            group = text[start : m.end()]
+            start = None
+            binder = BIND.match(group)
+            if binder:
+                names = tuple(IDENT.findall(binder[1]))
+                domain = group[binder.end() : -1].strip()
+            elif group[0] == "[":
+                names = ("_",)
+                domain = group[1:-1].strip()
+            else:
+                continue
+            groups.append((group[0], names, domain, group))
+    return tuple(groups)
+
+
+def _free_section_names(d, variables):
+    """A theorem acquires parameters from its type, including nested quantifiers."""
+    text = d.signature if d.theorem else d.signature + " := " + d.body
+    if not variables:
+        return set()
+    names = set()
+    bound = set()
+    # Binder groups of the declaration and of a nested forall/lambda introduce
+    # names in the surrounding scope. A parenthesized subterm has its own scope.
+    stack = []
+    binding = True
+    pending = set()
+    for m in TOKEN.finditer(text):
+        t = m[0]
+        if t in PAIRS:
+            binder = BIND.match(text, m.start()) if binding else None
+            new = set(IDENT.findall(binder[1])) if binder else set()
+            stack.append((binding, bound, pending, new))
+            bound = bound | new
+            pending = set()
+            binding = False
+        elif t in CLOSE and stack:
+            binding, bound, pending, new = stack.pop()
+            bound = bound | new
+        elif t in {"∀", "∃", "forall", "exists", "fun", "λ"}:
+            binding = True
+        elif t in {":", ",", "=>", ":=", "where"}:
+            binding = False
+            bound.update(pending)
+            pending.clear()
+        else:
+            head = t.partition(".")[0]
+            if head in variables and head not in bound:
+                if binding:
+                    pending.add(head)
+                else:
+                    names.add(head)
+    return names
 
 
 def _fields(body: str, line: int) -> tuple[list[Field], list[str]]:
@@ -421,7 +515,7 @@ def parse_source(source: str, path: str = "Main.lean") -> Module:
 
     ns = ""
     opens, stack, context = [], [], []
-    commands = list(COMMAND.finditer(text))
+    commands = list(_commands(text))
     scoped_opens = []
     aliases, scoped_aliases = [], []
     included, omitted = set(), set()
@@ -431,6 +525,8 @@ def parse_source(source: str, path: str = "Main.lean") -> Module:
     public = re.match(r"\s*module(?:[^\S\n]*\n|$)", text) is None
     for i, m in enumerate(commands):
         cmd = m["cmd"]
+        if cmd not in DECLS and cmd not in {"include", "omit", "open", "set_option"}:
+            one_command = None
         mods = m["mod"].split()
         exposed = "private" not in mods and (public or "public" in mods)
         start = m.end()
@@ -647,6 +743,8 @@ class Project:
         self.ambiguous: set[tuple[str, str]] = set()
         self.symbols: dict[str, list[str]] = defaultdict(list)
         self._resolution = {}
+        self._contexts = {}
+        self._section_groups = {}
         paths = defaultdict(list)
         for p, module in self.modules.items():
             parts = p[:-5].split("/")
@@ -735,20 +833,40 @@ class Project:
         self.headlines = self._roots()
 
     def section_context(self, d):
+        """Select individual section binders, including their type dependencies."""
         if not d.context:
             return ""
-        if self.instances and any("[" in v for v in d.context):
-            return self.instances.section_context(d)
-        keys = set(IDENT.findall(d.signature + (" " + d.body if not d.theorem else "")))
-        if d.theorem:
-            keys.update(d.included)
-        keys.update(k.split(".")[0] for k in list(keys))
+        if d.name in self._contexts:
+            return self._contexts[d.name]
+        groups = []
+        for text in d.context:
+            if text not in self._section_groups:
+                self._section_groups[text] = _section_groups(text)
+            groups.extend(self._section_groups[text])
+        variables = {n for _, names, _, _ in groups for n in names} - {"_"}
+        keys = _free_section_names(d, variables)
+        keys.update(d.included)
         chosen = []
-        for v in reversed(d.context):
-            if any(n in keys for g in BIND.findall(v) for n in g.split()):
-                chosen.append(v)
-                keys.update(IDENT.findall(v))
-        return " ".join(reversed(chosen))
+        for opening, names, domain, original in reversed(groups):
+            selected = [n for n in names if n in keys]
+            deps = {t.partition(".")[0] for t in TOKEN.findall(domain)} & variables
+            if opening == "[":
+                label = " ".join(TOKEN.findall(original))
+                if label in d.omitted or set(names).intersection(d.omitted):
+                    continue
+                if label in d.included or (d.theorem or d.kind == "instance") and deps <= keys:
+                    selected = names
+            if not selected:
+                continue
+            if len(selected) == len(names):
+                chosen.append(original)
+            else:
+                chosen.append(opening + " ".join(selected) + " : " + domain + PAIRS[opening])
+            keys.difference_update(selected)
+            keys.update(deps)
+        result = " ".join(reversed(chosen))
+        self._contexts[d.name] = result
+        return result
 
     def resolve(self, d: Decl, ident: str) -> str | None:
         aliases = [real for local, real in d.aliases if local == ident] if d.aliases else ()

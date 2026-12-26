@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from .checks import scan
@@ -40,6 +40,17 @@ def _instances(row, name):
         dict(target=b["target"], status=b["status"], candidates=b["candidates"])
         for b in row.get("local_instances", {}).get(name, ())
     ]
+
+
+def _parameters(row):
+    args = (row.get("source_statement") or {}).get("inputs")
+    if args is None:
+        return None
+    return Counter((a["name"], a["kind"], " ".join(a["domain"])) for a in args)
+
+
+def _parameter_delta(inputs):
+    return [dict(name=n, kind=k, domain=d) for n, k, d in inputs.elements()]
 
 
 def compare(old, new, *, renames=None):
@@ -81,8 +92,12 @@ def compare(old, new, *, renames=None):
             continue
         a, b = a[0], b[0]
         old_fields, new_fields = _fields(a), _fields(b)
+        narrowed = a["declared_scope"] == "full" and b["declared_scope"] in ("reduction", "partial")
+        target = b.get("disclosure_candidate") or {}
+        added_trust = sorted(set(b["trust_violations"]) - set(a["trust_violations"]))
         evidence = dict(
             record,
+            new_trust_violations=added_trust,
             old_fields=old_fields,
             environment_changed=any(
                 old["pins"][k] != new["pins"][k] for k in ("toolchain_hash", "dependency_lock_hash")
@@ -111,6 +126,12 @@ def compare(old, new, *, renames=None):
             trust=[a["artifact_trust"], b["artifact_trust"]],
             outcomes=[a["outcome"], b["outcome"]],
         )
+        old_params, new_params = _parameters(a), _parameters(b)
+        if old_params is not None and new_params is not None:
+            evidence.update(
+                parameters_added=_parameter_delta(new_params - old_params),
+                parameters_removed=_parameter_delta(old_params - new_params),
+            )
         if a.get("proof_digest") and b.get("proof_digest"):
             evidence.update(
                 exported_proof_changed=a.get("export_proof_closure_digest")
@@ -118,6 +139,7 @@ def compare(old, new, *, renames=None):
                 exported_type_changed=a["type_digest"] != b["type_digest"],
                 exported_definitions_changed=a["def_closure_digest"] != b["def_closure_digest"],
             )
+        start = len(changes)
         for name in sorted(old_fields.keys() | new_fields.keys()):
             old_instances, new_instances = _instances(a, name), _instances(b, name)
             drift = old_instances != new_instances
@@ -170,7 +192,7 @@ def compare(old, new, *, renames=None):
                 and not (path and path.get("producer"))
             ):
                 delta = "dead_constructor_unlinked"
-            elif b["declared_scope"] in ("reduction", "partial") and a["declared_scope"] == "full":
+            elif narrowed and target.get("name") == name:
                 delta = "disclosure_narrowed"
             elif b["declared_scope"] == "full":
                 delta = "still_undisclosed"
@@ -228,7 +250,28 @@ def compare(old, new, *, renames=None):
                         kernel_result_projection=None,
                     )
                 )
-        if not old_fields and not new_fields:
+        if narrowed and not any(c["change"] == "disclosure_narrowed" for c in changes[start:]):
+            changes.append(
+                dict(
+                    evidence,
+                    change="disclosure_narrowed",
+                    decision="NARROWING_CANDIDATE",
+                    assumption=target.get("name", ""),
+                    basis=target.get("basis", "clause"),
+                    severity="note",
+                )
+            )
+        if added_trust and not any(c["change"] == "trust_block" for c in changes[start:]):
+            changes.append(
+                dict(
+                    evidence,
+                    change="trust_block",
+                    decision="TRUST_BLOCK",
+                    severity="error",
+                    dependencies=added_trust,
+                )
+            )
+        if len(changes) == start:
             changed = any(v for k, v in evidence.items() if k.endswith("_changed"))
             changes.append(
                 dict(
@@ -247,8 +290,8 @@ def compare(old, new, *, renames=None):
     )
 
 
-def snapshot(path, *, export=None, mapping=None, tex=None):
-    root = Path(path)
+def scan_snapshot(path, *, export=None, mapping=None, tex=None, extra_roots=()):
+    root = Path(path).absolute()
 
     def optional(name):
         f = root / name
@@ -261,9 +304,14 @@ def snapshot(path, *, export=None, mapping=None, tex=None):
     return scan(
         root,
         export=Path(export) if export else None,
+        extra_roots=extra_roots,
         mapping=mapping or optional("speccone.json"),
         tex=tex or optional("paper/main.tex"),
-    )["ledger"]
+    )
+
+
+def snapshot(path, *, export=None, mapping=None, tex=None):
+    return scan_snapshot(path, export=export, mapping=mapping, tex=tex)["ledger"]
 
 
 def diff(

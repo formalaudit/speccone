@@ -6,6 +6,8 @@ import re
 from bisect import bisect_right
 from dataclasses import dataclass
 
+from ..parser import HASH_COMMANDS, local_binding
+
 Tokens = tuple[str, ...]
 # Retain the original spelling of identifiers, numerals and literals. In particular,
 # normalizing "x : String := ..." must not normalize the contents of the string.
@@ -13,6 +15,7 @@ _IDENT = r"(?:[^\W\d][\w'?!₀-₉′ₐ-ₜ]*|«[^»]*»)"
 _WORD = rf"{_IDENT}(?:\.(?:{_IDENT}|\d+))*"
 _LEX = re.compile(
     r"""\s*(--[^\n\r]*|/-|r\#*"|"{3}|"|'(?:\\(?:u\{[0-9a-fA-F]+\}|x[\da-fA-F]{2}|.)|[^'\\\n])'|"""
+    + r"(?:``?)?"
     + _WORD
     + r"|\d+(?:\.\d+)?|:=|=>|->|<->|::|!=|==|<=|>=|\|>|<\||.|\Z)",
     re.DOTALL,
@@ -118,7 +121,6 @@ _COMMAND = _DECL | {
     "public",
     "unsafe",
     "partial",
-    "#",
     "local",
     "scoped",
     "register_option",
@@ -270,7 +272,11 @@ def parse(src: str) -> Source:
             else:
                 problem = problem or "unbalanced delimiters"
         elif depth == 0:
-            if token in _COMMAND:
+            if token == "#" and i + 1 < len(ts) and ts[i + 1] in HASH_COMMANDS:
+                commands.append(i)
+            elif token in _COMMAND and not (
+                token == "axiom" and i and i + 1 < len(ts) and local_binding(ts[i - 1], ts[i + 1])
+            ):
                 commands.append(i)
             elif token == "@" and ts[i + 1 : i + 2] == ("[",):
                 commands.append(i)

@@ -1,5 +1,6 @@
 """Twelve locked behavior controls. No threshold depends on repository names."""
 
+import os
 import tempfile
 from itertools import combinations
 from pathlib import Path
@@ -146,8 +147,10 @@ def test_missing_axiom_report_rejected():
 
 
 def test_macos_tmp_symlink_root():
-    with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
-        base = Path("/tmp") / Path(tmp).name
+    with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR", "/tmp")) as tmp:
+        # Exercise a directory alias even on runners where /tmp is a real directory.
+        base = Path(tmp) / "alias"
+        base.symlink_to(Path(tmp).resolve(), target_is_directory=True)
         root = base / "project"
         root.mkdir()
         inside = root / "Main.lean"

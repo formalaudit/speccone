@@ -367,6 +367,38 @@ def _mapping(path, repo, roots):
     return rows
 
 
+def _disclosure_target(assumptions, signals, violations):
+    """Attribute at most one candidate. Leave ambiguous scope at clause level."""
+    axioms = {
+        f["declaration"]
+        for f in signals
+        if f["rule"] == "S0"
+        and f["evidence"].get("token") == "axiom"
+        and f["declaration"] in violations
+    }
+    used = {
+        a["name"]
+        for a in assumptions
+        if a["uses"] or any(b["projections"] for b in a.get("instance_bindings", ()))
+    }
+    for basis, names in (
+        ("proof_axiom", axioms),
+        ("projection", used),
+        (
+            "local_instance",
+            {
+                a["name"]
+                for a in assumptions
+                if a.get("instance_bindings") and a["producer_status"] == "unlocated"
+            },
+        ),
+        ("single_input", {a["name"] for a in assumptions}),
+    ):
+        if names:
+            return dict(name=next(iter(names)), basis=basis) if len(names) == 1 else None
+    return None
+
+
 def build_ledger(engine, report, root, tex=None, export=None, mapping=None):
     p = engine.p
     mapped = _mapping(mapping, root, report["headlines"])
@@ -524,7 +556,25 @@ def build_ledger(engine, report, root, tex=None, export=None, mapping=None):
         if k.get("unsafe_or_partial"):
             unknown.append("unsafe or partial dependencies")
         if k.get("flow"):
-            unknown.extend(k["flow"]["unknown"])
+            # The policy needs the union of blockers. Keep the two walks
+            # independently inspectable, including edges from discarded terms.
+            trace = engine.flows[n]
+            row["return_path"] = {
+                key: trace[key]
+                for key in (
+                    "resolution",
+                    "return_unknown",
+                    "return_edges",
+                    "return_origins",
+                    "return_binder_ids",
+                    "external_boundaries",
+                    "constructor",
+                )
+            }
+            row["reachability"] = {
+                key: trace[key] for key in ("status", "unknown", "edges", "input_calls")
+            }
+            unknown.extend(dict.fromkeys(trace["unknown"] + trace["return_unknown"]))
         row.update(
             snapshot_id=snapshot,
             doc_hash=m["sha256"],
@@ -566,8 +616,13 @@ def build_ledger(engine, report, root, tex=None, export=None, mapping=None):
             export_meta=report.get("export"),
             constructors=[x for a in assumptions for x in a["producers"]],
         )
+        candidate = _disclosure_target(assumptions, signals, violations) if disclosure else None
+        if candidate:
+            row["disclosure_candidate"] = candidate
         for assumption in assumptions:
-            assumption["disclosure_quote"] = disclosure
+            assumption["disclosure_quote"] = (
+                disclosure if candidate and candidate["name"] == assumption["name"] else None
+            )
             assumption["index_substitutions"] = [
                 path["index_substitution"] for path in assumption["paths"]
             ]

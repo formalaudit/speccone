@@ -163,6 +163,18 @@ def load(path):
             raise ValueError("inconsistent native declarations")
         ir.finish()
         _indices(ir, dest / "refs")
+        # Native symbolic transfers are indexed by expression ID, so shared
+        # bodies also share their transfer. A missing entry uses normal eval.
+        ir.native_transfers = {}
+        words = memoryview((dest / "transfers").read_bytes()).cast("I")
+        pos = 0
+        while pos < len(words):
+            root, count = words[pos : pos + 2]
+            pos += 2
+            if root >= n or not 4 <= count <= 132 or pos + count > len(words):
+                raise ValueError("inconsistent native transfer")
+            ir.native_transfers[root] = words[pos : pos + count]
+            pos += count
         ir.native_binders = (dest / "binders").read_bytes()
         if len(ir.native_binders) != stats["bound_paths"] * 44:
             raise ValueError("inconsistent native provenance")

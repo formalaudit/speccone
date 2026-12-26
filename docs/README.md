@@ -1,10 +1,14 @@
 # SpecCone field guide
 
 Start with [the four proofs](../README.md) and [the rule reference](rules.md).
-For a new project, choose the question first.
+In v1.2.0, run `speccone pr-diff` to triage a change, `speccone prompt-pack` to inspect one theorem or `speccone mcp` to connect a local client.
 
 | Question | Where to look |
 | --- | --- |
+| What did this PR introduce? | [PR review and reusable workflow](pr-diff.md) |
+| How do I share one Lean theorem with an agent? | [MCP tools and audit packets](mcp.md) |
+| Which argument determined the returned value? | [Return paths in kernel exports](export-flow.md) |
+| Where did the 0/1,010 false-positive count come from? | [External Mathlib projects](mathlib.md) |
 | Which input supplied this proof? | [Assumption Ledger and proof evidence](evidence.md) |
 | Can I run a scan on an unfamiliar repository? | [Trust boundaries](threat-model.md) |
 | How do I score a Lean completion? | [RLVR callbacks](rlvr.md) |
@@ -30,7 +34,7 @@ A scan reads a directory, Lean file or tar archive as data. A [mapping](../specc
 
 The [reader](../speccone/export_ir.py) accepts lean4export 3.1.0 NDJSON, plain or gzip. The wheel ships [C++17 source](../speccone/native/ir_walk.cpp). Run `speccone build-native` with a C++17 compiler, simdjson, zlib and CommonCrypto on macOS or OpenSSL on Linux. The reader uses a matching cached binary when present and falls back to Python when absent. Set `SPECCONE_IR_BACKEND=python` to force Python. The separate [Lean companion](../lean_meta/SpecConeMeta.lean) is included in the source distribution.
 
-The source reader tracks explicit section inputs, renamed declarations and module visibility. A direct `s.val.field` can yield a `source_guess`. When a returned function crosses an unresolved import boundary, or a function or structure passes through an unresolved equality transport, inspect the trace's `unknown` reasons before drawing conclusions.
+The source reader tracks explicit section inputs, renamed declarations and module visibility. A direct `s.val.field` can yield a `source_guess`. When a returned function crosses an unresolved import boundary, or a function or structure passes through an unresolved equality transport, inspect [the return classification](export-flow.md) and both `return_unknown` and `unknown` before drawing conclusions.
 
 ## Follow a typeclass across files
 

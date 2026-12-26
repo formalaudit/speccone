@@ -35,6 +35,13 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install --no-deps .
           python -m pip install pytest ruff jsonschema PyYAML
+      - name: Prepare Lean export and native parity tests
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan libsimdjson-dev zlib1g-dev libssl-dev
+          elan default leanprover/lean4:v4.36.0
+          test -x "$(lean --print-prefix)/bin/leanexport"
+          python -m speccone build-native
       - name: Lint with ruff
         if: matrix.python-version == '3.13'
         run: ruff check .
@@ -43,6 +50,9 @@ jobs:
       - name: Smoke check demo, standalone web server, and examples
         run: |
           speccone demo
+          speccone mcp --help
+          speccone prompt-pack --help
+          speccone pr-diff speccone/snapshots/v1_smuggled_fail speccone/snapshots/v3_honest_conditional
           speccone web --check
           python -S hf_space/local_server.py --check
           python examples/rlvr_shadow.py

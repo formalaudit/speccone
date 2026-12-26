@@ -1,0 +1,298 @@
+[
+  {
+    "key": "depth",
+    "theorem": "lemDepthMean",
+    "source": "TeX 2614–2629",
+    "record": "sha256:61517aedd22e649d4300011d7207b0baa34cf92959c4a9cf6bfa41a484f99042",
+    "record_sha256": "61517aedd22e649d4300011d7207b0baa34cf92959c4a9cf6bfa41a484f99042",
+    "latex": "For a convex body $A$ write $\\mu_A$ for uniform probability on $A$.\nIts half-space depth at $x$ is\n$q_A(x)=\\inf_{H\\ni x}\\mu_A(H)$ over closed half-spaces.\nWe will sample averages in a larger body $P$. Conditional on every\nsummand falling in $A\\subseteq P$, we need the average to lie well\ninside $A$, as measured by $q_A$. A larger sample makes this\nconditioning more expensive but allows a much smaller polytope to\ncapture the likely averages.\n\n\\begin{lemma}[Depth of an empirical mean]\\label{lem:depth-mean}\nLet $X$ be the mean of $2n$ independent uniform points in a\n$d$-dimensional convex body $A$, with $n\\ge1$. Then\n\\[\n \\EE\\log\\frac1{q_A(X)}\\le e\\log 2\\,(1+d/n).\n\\]\n\\end{lemma}",
+    "coverage": "| 01 | `lemDepthMeanStmt` (`lemDepthMean`) | Lemma 15.1 (`lem:depth-mean`, §15.1) | **Unconditional core + `MeanDepthDisintegration` interface (with `Nonempty` witness)** | Proves unconditionally from Mathlib: KL data-processing `D(λ ‖ μ) ≥ λ(H) log(1/μ(H)) - log 2`, `n`-fold product tensorization `n D(λ ‖ μ) ≤ D(ν ‖ μ^{⊗ n})`, density-ratio expectation `∑ f_{2n}(log f_n - log f_{2n}) ≤ 0`, `∫₀¹ log u du = -1`, log-concave survival `F(∑ w_i v_i) ≥ e⁻¹`, and `2 e log 2 < 4`. Deduces Lemma 15.1's `E[log(1/q)] ≤ e log 2 (1 + d/n)` and Markov `≥ 1/2` bound for every `MeanDepthDisintegration d n`, and exhibits `Nonempty (MeanDepthDisintegration 1 1)`. |",
+    "cone": [
+      {
+        "id": "lemDepthMean",
+        "path": "SmoothParallelV400/MainTheorem.lean",
+        "line": 30,
+        "code": "theorem lemDepthMean : SmoothParallelV400.SpecGate.lemDepthMeanStmt :=\n  SmoothParallelV400.DepthAndNet.gate01_lemDepthMean",
+        "file_sha256": "229b5e98654d478cc381c8d9984ffe57ba4d4d8967fd54fd002ee2fbc489b41f"
+      },
+      {
+        "id": "n0",
+        "path": "SmoothParallelV400/SpecDefs.lean",
+        "line": 156,
+        "code": "structure MeanDepthDisintegration (d n : ℕ) where\n  /-- Index space of mean outcomes (finite discretization / atom space). -/\n  XIdx : Type\n  [fintypeX : Fintype XIdx]\n  /-- Law `f_{2n}` of the `2n`-point mean `X`. -/\n  f2n : XIdx → ℝ\n  /-- Law `f_n` of the `n`-point mean (subprobability or probability). -/\n  fn : XIdx → ℝ\n  /-- Half-space depth `q_A(x) ∈ (0, 1]` at outcome `x`. -/\n  depthQ : XIdx → ℝ\n  /-- One-point conditional marginal KL `D(λ_x ‖ μ_A)`. -/\n  condKL : XIdx → ℝ\n  /-- Worst-case half-space mass under `λ_x` through `x`. -/\n  halfMass : XIdx → ℝ\n  hn_pos : 1 ≤ n\n  hf2n_nonneg : ∀ x, 0 ≤ f2n x\n  hf2n_sum : ∑ x, f2n x = 1\n  hfn_nonneg : ∀ x, 0 ≤ fn x\n  hfn_sum_le : ∑ x, fn x ≤ 1\n  hfn_pos_of_f2n : ∀ x, f2n x ≠ 0 → 0 < fn x\n  hdepth_pos : ∀ x, 0 < depthQ x\n  hdepth_le_one : ∀ x, depthQ x ≤ 1\n  hhalf_ge_inv_e : ∀ x, Real.exp (-1) ≤ halfMass x\n  hkl_ge_depth : ∀ x, halfMass x * Real.log (1 / depthQ x) - Real.log 2 ≤ condKL x\n  hblock_entropy : ∀ x, f2n x ≠ 0 →\n    (n : ℝ) * condKL x ≤ (d : ℝ) * Real.log 2 + Real.log (fn x) - Real.log (f2n x)",
+        "file_sha256": "01f5e971c3a618fb223273d575c66a24986741b2848a26a38bdc5a06b6084df2"
+      },
+      {
+        "id": "n1",
+        "path": "SmoothParallelV400/SpecGate.lean",
+        "line": 70,
+        "code": "    Real.exp (-1) ≤ F (∑ i, w i * v i)) ∧\n  (2 * Real.exp 1 * Real.log 2 < 4) ∧\n  (∀ {d n : ℕ} (D : MeanDepthDisintegration d n),\n    (∑ x : D.XIdx, D.f2n x * Real.log (1 / D.depthQ x)) ≤\n      Real.exp 1 * Real.log 2 * (1 + (d : ℝ) / (n : ℝ)) ∧\n    (1 / 2 : ℝ) ≤\n      ∑ x : D.XIdx, if Real.exp (-4 * (1 + (d : ℝ) / (n : ℝ))) ≤ D.depthQ x then D.f2n x else 0) ∧\n  Nonempty (MeanDepthDisintegration 1 1)",
+        "file_sha256": "90aba13dabbcb966af3c6def223869e7b20ace52e6e9332169d6cde96fc6f116"
+      },
+      {
+        "id": "n2",
+        "path": "SmoothParallelV400/DepthAndNet.lean",
+        "line": 508,
+        "code": "private def trivialMeanDepthDisintegration : MeanDepthDisintegration 1 1 where\n  XIdx := Unit\n  f2n _ := 1\n  fn _ := 1\n  depthQ _ := 1\n  condKL _ := 0\n  halfMass _ := 1\n  hn_pos := le_rfl\n  hf2n_nonneg _ := by norm_num\n  hf2n_sum := by simp\n  hfn_nonneg _ := by norm_num\n  hfn_sum_le := by simp\n  hfn_pos_of_f2n _ _ := by norm_num\n  hdepth_pos _ := by norm_num\n  hdepth_le_one _ := le_rfl\n  hhalf_ge_inv_e _ := by\n    have _ := Real.exp_le_exp.mpr (by norm_num : (-1 : ℝ) ≤ 0)\n    simp\n  hkl_ge_depth _ := by\n    have h : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)\n    simp [h]\n  hblock_entropy _ _ := by\n    have h : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)\n    simp [h]\n",
+        "file_sha256": "76282839e3b8241772719ceaa73c2c6aca586a131ec2a5d7fcfcc991d6f5cb48"
+      }
+    ],
+    "symbol": "MeanDepthDisintegration",
+    "tags": [
+      "T4"
+    ],
+    "instance": "Unit, two constant laws, depth and mass 1, KL 0.",
+    "reason": "A point in a nondegenerate uniform interval has a half-space of mass at most 1/2. This record admits depth 1. The numerical implication can hold without a sampling map or a body. The disagreement concerns the claimed geometric interpretation, not the inequality itself.",
+    "dimension": "domain",
+    "quote": "mean of $2n$ independent uniform points",
+    "tex_sha256": "e2450f0a27424443fb81284df4bf98fb4cd11cfd13ad890439cb131addcc12ba",
+    "benchmark_id": "psd-62c00f21afafea04",
+    "required": "Represent the empirical mean of independent uniform samples from the convex body, with the actual half-space depth.",
+    "lean_quote": "XIdx : Type",
+    "alignment": "weaker",
+    "scope_required": "The declared array interface still needs a bridge to that sampling law."
+  },
+  {
+    "key": "cut",
+    "theorem": "propVolumeLowerAndUpper",
+    "source": "TeX 2779–2796",
+    "record": "sha256:61517aedd22e649d4300011d7207b0baa34cf92959c4a9cf6bfa41a484f99042",
+    "record_sha256": "61517aedd22e649d4300011d7207b0baa34cf92959c4a9cf6bfa41a484f99042",
+    "latex": "For a body $P$ and a set $X$ of at most $Q$ probes in its interior,\nlet $v(P,X)$ be the supremum of $|A|/|P|$ over convex bodies\n$A\\subseteq P$ with $X\\cap\\ri A=\\varnothing$. This is exactly the\nworst fraction one can retain with an arbitrary closed half-space\nthrough each probe. Indeed, each probe is excluded from the interior\nof the intersection. Conversely, separation from $\\ri A$ supplies a\nhalf-space through each probe containing $A$.\n\n\\begin{proposition}[Optimal worst-case volume decrease]\\label{prop:volume}\nPut $S=\\log(1+Q)$ and $b_*=1+\\min\\{S,S^2/d\\}$. For absolute $c,C>0$,\n\\[\n e^{-Cb_*}\\le \\inf_X v(B_2^d,X)\n \\le \\sup_{P\\subset\\RR^d}\\inf_X v(P,X)\\le e^{-cb_*},\n\\]\nwhere $P$ ranges over convex bodies. In particular a retained\nvolume fraction of at most $1/10$ can be enforced with $\\exp(O(\\sqrt d))$\nprobes.\n\\end{proposition}",
+    "coverage": "  - `manuscript_coverage`: **`v400_theorem4A_section15_additive`** (prior `v3.0.0` §§1–14, 16–17 live separately in `SmoothParallelAllBodies`; 3 high-dimensional/prior-section interfaces `MeanDepthDisintegration`, `BodyQuotientChart`, `SmallWidthLowerBoundPackage` + `SingleBatchCutRule` are transparently declared with concrete `Nonempty` witnesses; see `SPEC_GATE_FIDELITY.md`)",
+    "cone": [
+      {
+        "id": "propVolumeLowerAndUpper",
+        "path": "SmoothParallelV400/MainTheorem.lean",
+        "line": 143,
+        "code": "theorem propVolumeLowerAndUpper : SmoothParallelV400.SpecGate.propVolumeLowerAndUpperStmt :=\n  SmoothParallelV400.VolumeCapsAndMatousek.gate04_propVolumeLowerAndUpper",
+        "file_sha256": "229b5e98654d478cc381c8d9984ffe57ba4d4d8967fd54fd002ee2fbc489b41f"
+      },
+      {
+        "id": "n0",
+        "path": "SmoothParallelV400/SpecDefs.lean",
+        "line": 203,
+        "code": "structure SingleBatchCutRule (d Q : ℕ) (b : ℝ) where\n  probes : Set (Euc d) → Finset (Euc d)\n  card_le : ∀ P, (probes P).card ≤ Q\n  mem_interior : ∀ P, Convex ℝ P → 0 < volume P → ∀ x ∈ probes P, x ∈ interior P\n  vol_cut : ∀ P A, Convex ℝ P → IsCompact P → 0 < volume P →\n    A ⊆ P → Convex ℝ A → IsCompact A → Disjoint (interior A) (probes P : Set (Euc d)) →\n    volume A < ENNReal.ofReal (Real.exp (-b)) * volume P",
+        "file_sha256": "01f5e971c3a618fb223273d575c66a24986741b2848a26a38bdc5a06b6084df2"
+      },
+      {
+        "id": "n1",
+        "path": "SmoothParallelV400/SpecGate.lean",
+        "line": 182,
+        "code": "    (∃ A ⊆ eucUnitBall d, Convex ℝ A ∧ MeasurableSet A ∧ Disjoint A (X : Set (Euc d)) ∧\n      ENNReal.ofReal (Real.exp (-2054 * bStar d Q)) * volume (eucUnitBall d) ≤ volume A) ∧\n    (∃ A' ⊆ eucUnitBall d, Convex ℝ A' ∧ IsCompact A' ∧\n      Disjoint (interior A') (X : Set (Euc d)) ∧\n      ENNReal.ofReal (Real.exp (-2054 * bStar d Q)) * volume (eucUnitBall d) ≤ volume A')) ∧\n  (∀ {d Q : ℕ} {b c_cut : ℝ} (R : SingleBatchCutRule d Q b),\n    0 < c_cut → c_cut * bStar d Q ≤ b →\n    ∀ (P A : Set (Euc d)), Convex ℝ P → IsCompact P → 0 < volume P →\n      A ⊆ P → Convex ℝ A → IsCompact A →\n      Disjoint (interior A) (R.probes P : Set (Euc d)) →\n      volume A < ENNReal.ofReal (Real.exp (-c_cut * bStar d Q)) * volume P) ∧\n  (∀ (c_cut : ℝ), 0 < c_cut →\n    ∃ C_ten : ℝ, 0 < C_ten ∧ ∀ d : ℕ, 1 ≤ d →\n      let Q := Nat.ceil (Real.exp (C_ten * Real.sqrt (d : ℝ)))\n      Real.exp (-c_cut * bStar d Q) ≤ (1 / 10 : ℝ))",
+        "file_sha256": "90aba13dabbcb966af3c6def223869e7b20ace52e6e9332169d6cde96fc6f116"
+      },
+      {
+        "id": "n2",
+        "path": "SmoothParallelV400/VolumeCapsAndMatousek.lean",
+        "line": 1473,
+        "code": "   fun {d Q b c_cut} R hc hcb P A hPconv hPcomp hPpos hAP hAconv hAcomp hdisj => by\n     have h1 := R.vol_cut P A hPconv hPcomp hPpos hAP hAconv hAcomp hdisj\n     have h2 : ENNReal.ofReal (Real.exp (-b)) ≤ ENNReal.ofReal (Real.exp (-c_cut * bStar d Q)) :=\n       ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr (by linarith))\n     exact lt_of_lt_of_le h1 (by gcongr),\n   exp_sqrt_probes_one_tenth⟩",
+        "file_sha256": "9e863c957c3b9545d162fa8e4571e62409d9b3307bffb71f9b558a16c48d879d"
+      }
+    ],
+    "symbol": "SingleBatchCutRule",
+    "tags": [
+      "T1",
+      "T2"
+    ],
+    "instance": "d=Q=1, b=2054 b*. Use the gate’s own compact set avoiding the probe.",
+    "reason": "The upper gate takes a rule and uses its vol_cut field. The advertised construction is missing. The same gate gives a retained set at least as large as the forbidden threshold, so the implication is vacuous at this exponent. A smaller constant may work. This does not refute the existence theorem.",
+    "dimension": "outputs",
+    "quote": "concrete `Nonempty` witnesses",
+    "tex_sha256": "e2450f0a27424443fb81284df4bf98fb4cd11cfd13ad890439cb131addcc12ba",
+    "benchmark_id": "psd-801eb585e1c51dc3",
+    "required": "Construct a common probe rule achieving the volume contraction for each body in the stated range.",
+    "lean_quote": "vol_cut : ∀ P A",
+    "alignment": "weaker",
+    "scope_required": "Check the release’s explicit claim of a concrete inhabitant against the assumed rule."
+  },
+  {
+    "key": "boundary",
+    "theorem": "gate07_boundaryMinimizersProp35",
+    "source": "TeX 615–623",
+    "record": "sha256:babb7d7f6825204121548645bf15acbfad981207217963b914fb8fa7b0d1a143",
+    "record_sha256": "babb7d7f6825204121548645bf15acbfad981207217963b914fb8fa7b0d1a143",
+    "latex": "\\begin{proposition}\\label{prop:boundary}\nLet \\(m\\) be sufficiently large, \\(K=\\ceil{2\\sqrt m}\\), and\n\\(m_0=\\lfloor(K-1)^2/4\\rfloor\\). For \\(3m\\) edges every minimizer of\n\\(p_4\\) or \\(p_5\\) is \\(T(L)\\) for a triangle-free graph on \\(K\\)\nvertices, with the following exception. If \\(m=m_0+1\\), there are\nalso minimizers of other forms. In each of these, deleting three\ntriples leaves the construction from the balanced complete\nbipartite graph on \\(K-1\\) vertices.\n\\end{proposition}",
+    "coverage": "| `BrownErdosSosV200/ExactProfileAndBoundary.lean` | `1,653` | `95,616` | `6ad4457da826f1c60e46f442c3a8732704f86d03500ce23e9f8c5ef56c8f7cde` | Gates 06 & 07 (Theorem 1.3 & Proposition 3.5): Exact all-3-residue minimum `8m + 3r + ⌈2√m⌉`, square uniqueness `T(T(2k, 2))`, complete `r = 0` boundary classification, and explicit non-`T(L)` boundary minimizers for every boundary `m ≥ 2`. |",
+    "cone": [
+      {
+        "id": "gate07_boundaryMinimizersProp35",
+        "path": "BrownErdosSosV200/Bundle.lean",
+        "line": 54,
+        "code": "theorem gate07_boundaryMinimizersProp35 :\n    SpecGate.Gate07_BoundaryMinimizersProp35Stmt :=\n  gate07_boundary_minimizers_prop35",
+        "file_sha256": "71b317ed99a4d6bb89822c2a68833cc99cac753ba1c348d877cd495d8925fc17"
+      },
+      {
+        "id": "n0",
+        "path": "BrownErdosSosV200/SpecGate.lean",
+        "line": 150,
+        "code": "def Gate07_BoundaryMinimizersProp35Stmt : Prop :=\n    (∃ m₀_thresh : ℕ, ∀ (j : ℕ), (j = 4 ∨ j = 5) → ∀ (m : ℕ), m₀_thresh ≤ m →\n      let K := ceilTwoSqrt m\n      let m₀ := (K - 1) ^ 2 / 4\n      ∀ {V : Type} [DecidableEq V] (G : Finset (Finset V)),\n        IsReduced G → G.card = 3 * m → pCount j G = 8 * m + K →\n        (∃ L : SimpleGraph (Fin K), L.CliqueFree 3 ∧ HypergraphIso G (templateHypergraph L)) ∨\n        (m = m₀ + 1 ∧ ∃ G' ⊆ G, (G \\ G').card = 3 ∧\n          HypergraphIso G' (templateHypergraph (SimpleGraph.turanGraph (K - 1) 2)))) ∧\n    (∀ (m : ℕ), 2 ≤ m →\n      let K := ceilTwoSqrt m\n      let m₀ := (K - 1) ^ 2 / 4\n      m = m₀ + 1 →\n      ∃ (N : ℕ) (G : Finset (Finset (Fin N))),\n        IsReduced G ∧ G.card = 3 * m ∧\n        pCount 4 G = 8 * m + K ∧ pCount 5 G = 8 * m + K ∧\n        ¬ (∃ (k : ℕ) (L : SimpleGraph (Fin k)),\n          L.CliqueFree 3 ∧ HypergraphIso G (templateHypergraph L)))",
+        "file_sha256": "3ddde4be24e6cf135cdbcccbfa961a6dfde64fddea65d346e3b60a1a0ddc6153"
+      },
+      {
+        "id": "n1",
+        "path": "BrownErdosSosV200/TemplateAndMantel.lean",
+        "line": 1948,
+        "code": "/-- `r` pairwise vertex-disjoint triples on `Fin (3 * r)`. -/\ndef disjointTriples (r : ℕ) : Finset (Finset (Fin (3 * r))) :=\n  (Finset.univ : Finset (Fin r)).image fun i =>\n    { ⟨3 * i.1, by omega⟩, ⟨3 * i.1 + 1, by omega⟩, ⟨3 * i.1 + 2, by omega⟩ }\n\nlemma disjointTriples_props (r : ℕ) :\n    IsReduced (disjointTriples r) ∧ (disjointTriples r).card = r ∧\n    pCount 4 (disjointTriples r) = 3 * r ∧ pCount 5 (disjointTriples r) = 3 * r := by\n  let eOf : Fin r → Finset (Fin (3 * r)) := fun i =>\n    { ⟨3 * i.1, by omega⟩, ⟨3 * i.1 + 1, by omega⟩, ⟨3 * i.1 + 2, by omega⟩ }",
+        "file_sha256": "64cebbcd26bef371009c57d28be6437f356f17a4d2d2a8cfe5e8f877c6f4d63a"
+      }
+    ],
+    "symbol": "Gate07_BoundaryMinimizersProp35Stmt",
+    "tags": [
+      "T8",
+      "T7"
+    ],
+    "instance": "m=2, K=3. Six disjoint triples on 18 vertices.",
+    "reason": "The gate and a cheaper competitor hold together. The only tight subfamilies of this competitor are singletons, so p₄=p₅=18 < 19. The release summary overstates minimality. The sufficiently-large-m paper theorem is unaffected.",
+    "dimension": "bounds",
+    "quote": "boundary minimizers for every boundary",
+    "tex_sha256": "81bf5cf96aeea03b1c1fb105e466bfeab23cdaa924c04be50f57847be2db22bc",
+    "benchmark_id": "psd-5adc75b0b697b3ff",
+    "required": "Compare against every admissible system before calling a boundary witness minimizing.",
+    "lean_quote": "pCount 4 G = 8 * m + K ∧ pCount 5 G = 8 * m + K",
+    "alignment": "weaker",
+    "scope_required": "Separate the release’s all-boundary assertion from the sufficiently-large paper theorem."
+  },
+  {
+    "key": "diagonal",
+    "theorem": "section6ExcludeNAANAAAndNNANNA",
+    "source": "TeX 951–980",
+    "record": "sha256:64256d8a70f519dd0a57ec7a9201076249e9b41c47d773601cce04a2ba35a0c1",
+    "record_sha256": "64256d8a70f519dd0a57ec7a9201076249e9b41c47d773601cce04a2ba35a0c1",
+    "latex": "\\subsection{Two opposite nonalgebraic contacts}\nIn $\\mathsf{NAANAA}$ the improved bound on $VXYZ$ shows that $E$ is\nfinite over $K_{XYZ}$. Thus $XYZU$ is nonmaximal. On the fold the\nresidue is finite over $K_X$, since $Y$ is algebraic over $t$ and $Z$\nis a finite choice on the tangent of $X$. The parameters $t,r$ are\nindependent: the intercept of this tangent is free over $t$, and a\nfixed $r$ would give only finitely many points of $Z$.\n\nIf $\\Lambda=0$, $U_*$ is constant. In fact the parallel derivation\nrestricts to the intrinsic one on $K_X$, and a constant in a finite\nextension has constant minimal-polynomial coefficients, by differentiating\nits monic minimal polynomial. This is impossible for a point joined to\n$Y(t)$ in a direction $r$ independent of $t$. Thus $\\dot U_*\\ne0$.\nThe point $V_*$ is a finite choice on the tangent of $Y$, algebraic over\n$t$, and it varies since these tangents have no common point. Its\ntangent direction therefore varies. The line from $X$ in this direction\nmeets the curve of $Q$ at a finite $Q_*$, since this fixed curve has\nonly finitely many directions at infinity.\n\nNow $[Q-Z,\\dot U]=0$ implies $Q_*-Z\\parallel e_r$, so $Q_*$ is\nalgebraic over $r$ by line intersection. In the action the determinant\n$[U-Y,Q-Z]$ vanishes, leaving\n\\[\n                         c_*\\Pi_t(Z-Q_*)=1.\n\\]\nHere $c_*$ is algebraic over $t$ and is nonzero. Differentiate in $r$\nat fixed $t$ in the algebraic extension of $\\C(t,r)$. The two components\nof $Z-Q_*$ are algebraic over $r$ alone, so independence of $t$ forces\nboth derivatives to vanish. The resulting constant vector, parallel to\nthe varying $e_r$, is zero, a contradiction.",
+    "coverage": "- All algebraic, analytic-ODE, complex-asymptotic, Puiseux/power-series, combinatorial, permutation-group, field-tower, and polynomial steps of Sections 2–10 are **proved unconditionally inside Lean 4**.",
+    "cone": [
+      {
+        "id": "section6ExcludeNAANAAAndNNANNA",
+        "path": "MinkowskiPosCurv3Periodic/MainTheorem.lean",
+        "line": 369,
+        "code": "theorem section6ExcludeNAANAAAndNNANNA : MinkowskiPosCurv3Periodic.SpecGate.section6ExcludeNAANAAAndNNANNAStmt :=\n  ⟨fun w => section6_exclude_NAANAA w,\n fun _ _ t r v a c f g h h₅ h1 h2 => section6_nnanna_separation_identity t r v a c f g h h₅ h1 h2,\n fun _ _ u v h1 h2 h3 => section6_five_dim_orthogonality_impossible u v h1 h2 h3,\n fun _ _ h L₁ h0 α β γ δ h1 h2 => section6_triple_zero_not_frac_linear h L₁ h0 α β γ δ h1 h2,\n fun w => section6_exclude_NNANNA w⟩",
+        "file_sha256": "57389bf7dfebad0207fc42de83421a588f667d74987c83cfd7ccebf3ce013810"
+      },
+      {
+        "id": "n0",
+        "path": "MinkowskiPosCurv3Periodic/SpecDefs.lean",
+        "line": 185,
+        "code": "structure NAANAAFoldWitness where\n  K : Type\n  [fieldK : Field K]\n  t₁ : K\n  t₂ : K\n  r₁ : K\n  r₂ : K\n  ht : t₁ ≠ t₂\n  hr : r₁ ≠ r₂\n  c : K → K\n  W : K → K × K\n  hW_par : ∀ r, det2 (eVec r) (W r) = 0\n  hAction : ∀ t r, c t * piProj t (W r) = 1",
+        "file_sha256": "627f76ae945f1774e35fce4e9761cbac4a4bdf24eea1483f8f8efcd1713bc450"
+      },
+      {
+        "id": "n1",
+        "path": "MinkowskiPosCurv3Periodic/Defs.lean",
+        "line": 46,
+        "code": "/-- Direction vector `e_s = (1, s)` of slope `s`. -/\ndef eVec {K : Type*} [One K] (s : K) : K × K :=\n  (1, s)\n\n/-- Slope projection `Π_s W = [e_s, W] = W₂ - s W₁`. -/\ndef piProj {K : Type*} [CommRing K] (s : K) (w : K × K) : K :=\n  det2 (eVec s) w",
+        "file_sha256": "91c4f842d0e54efcce233421b2b51200c294f9e69f0fdb6f5037a5f77d2727b0"
+      },
+      {
+        "id": "n2",
+        "path": "MinkowskiPosCurv3Periodic/SpecGate.lean",
+        "line": 346,
+        "code": "def section6ExcludeNAANAAAndNNANNAStmt : Prop :=\n  (NAANAAFoldWitness → False) ∧\n  (∀ (K : Type) [Field K] (t r v a c f g h h₅ : K), a ≠ 0 → c ≠ 0 →\n    let D := r - t\n    let B := t - v\n    let b := g * h * D ^ 2 / a\n    let η := f * h₅ * B ^ 2 / c",
+        "file_sha256": "0d309eb9358022c6510407277d8bc112e103bfcccf85b3732dbd851b1c99f00a"
+      }
+    ],
+    "symbol": "NAANAAFoldWitness",
+    "tags": [
+      "T1"
+    ],
+    "instance": "Set t=r=r₁ in the total identity.",
+    "reason": "Parallelism forces the projection to vanish. The action axiom makes the same product 1. Generic parameters do not permit arbitrary diagonal substitution, so this stronger input trivializes the exclusion.",
+    "dimension": "universals",
+    "quote": "The parameters $t,r$ are\nindependent",
+    "tex_sha256": "6fb0d35d1ff0ac913853b9e074eb288ba77c2e971348e9cff7131a41890ac140",
+    "benchmark_id": "psd-ef46c4d001343c7c",
+    "required": "Keep the action identity at independent generic parameters in the algebraic extension.",
+    "lean_quote": "hAction : ∀ t r, c t * piProj t (W r) = 1",
+    "alignment": "stronger",
+    "scope_required": "An external geometric bridge cannot supply a contradictory algebraic input."
+  },
+  {
+    "key": "slit",
+    "theorem": "thmPeriodTwoNonorientable",
+    "source": "TeX 672–706",
+    "record": "sha256:39173299a8cf367853ab3289e25a4630310e821d2b3a2b638fb9accf434fa630",
+    "record_sha256": "39173299a8cf367853ab3289e25a4630310e821d2b3a2b638fb9accf434fa630",
+    "latex": "\\subsection{Covering charts and the free lift}\nCut two copies of $N^\\circ$, labelled $i\\in\\Z/2\\Z$, along both slits.\nAt each cut glue the left bank on sheet $i$ to the right bank on sheet\n$1-i$ by identical base coordinates. This gives a two-sheeted covering\n$\\widehat N\\to N^\\circ$, including at the slit endpoints, as follows.\n\nAt an interior point of $C_\\sigma$ put $\\xi=x-\\sigma d_*$. In a small\ncoordinate disk, the half with $\\xi\\le0$ on sheet $i$ and the half with\n$\\xi\\ge0$ on sheet $1-i$ form a full disk for each $i$. At an endpoint\nuse the same $\\xi$ and the inward boundary coordinate\n\\[\n \\eta=\\begin{cases}\n   b-y &\\text{at the top wall},\\\\\n   y-\\sqrt{\\rho^2-\\xi^2} &\\text{at the disk}.\n \\end{cases}\n\\]\nThese are analytic coordinates with nonsingular Jacobian. In a small\nhalf-disk $\\eta\\ge0$ the cut is $\\xi=0$; the same pairing of the two\nquarters reconstitutes two boundary half-disks. There are neither corners\nnor branch points. These projection charts pull back the analytic metric\nand orientation. A loop close to one disk boundary crosses just its own\nslit once, so the cover is connected.\n\nThe map $R$ interchanges the two slits and reverses their banks. Off the\ncuts put\n\\begin{equation}\\label{eq:lift}\n \\widehat R(x,y,i)=(-x,y,1-i).\n\\end{equation}\nThe bank pairing and the endpoint charts show that this formula extends\nto an orientation-reversing analytic isometric involution. Only points\nover $x=0$ or $P/2$ could be fixed. All such points are off the slits and\ntheir sheets are exchanged. Thus $\\widehat R$ is free, and\n$M_2=\\widehat N/\\langle\\widehat R\\rangle$ is a compact connected analytic\nsurface with analytic boundary. It is nonorientable: an orientation would\npull back to an invariant orientation on the connected cover.",
+    "coverage": "This Lean 4 formalization provides an unconditional, kernel-checked verification of the coordinate-level analysis, exact integral identities, curvature estimates, explicit conformal geodesic flights (for both periodic $0 < s < 1$ and aperiodic $s > 1$ regimes), slit-cover path lifting and nonorientability obstruction, wall-section openness/area estimates, curvature-gradient Killing obstruction, and chart-level period-two obstruction in Sections 2–7 of `main.tex`.",
+    "cone": [
+      {
+        "id": "thmPeriodTwoNonorientable",
+        "path": "NegCurvBilliardOpenPeriodic/MainTheorem.lean",
+        "line": 87,
+        "code": "theorem thmPeriodTwoNonorientable : NegCurvBilliardOpenPeriodic.SpecGate.thmPeriodTwoNonorientableStmt :=\n  ⟨period_two_disks_geometry,",
+        "file_sha256": "e294e08475123e0958f1ba5266550278deddcce0b81febbcd58057de44c9cbc2"
+      },
+      {
+        "id": "n0",
+        "path": "NegCurvBilliardOpenPeriodic/Defs.lean",
+        "line": 228,
+        "code": "def IsSlitCoverLift (x y : ℝ → ℝ) (T : ℝ) (sheet : ℝ → Bool) : Prop :=\n  (∀ t ∈ Set.Icc (0 : ℝ) T, ¬OnSlit 1 (x t) (y t) → ¬OnSlit (-1) (x t) (y t) →\n    ∀ᶠ s in nhdsWithin t (Set.Icc (0 : ℝ) T), sheet s = sheet t) ∧\n  (∀ t ∈ Set.Icc (0 : ℝ) T, ∀ σ ∈ ({(1 : ℤ), -1} : Set ℤ),\n    OnSlit σ (x t) (y t) → ρval 2 < y t → y t < bWall 2 →\n    ∃ iL : Bool, ∀ᶠ s in nhdsWithin t (Set.Icc (0 : ℝ) T),\n      (x s < (σ : ℝ) * dStarVal 2 → sheet s = iL) ∧\n      ((σ : ℝ) * dStarVal 2 < x s → sheet s = !iL))",
+        "file_sha256": "a8818335b4222848b754e58a4c62372b4629a77fcc436d37647f4b0de0dcbc04"
+      },
+      {
+        "id": "n1",
+        "path": "NegCurvBilliardOpenPeriodic/Defs.lean",
+        "line": 219,
+        "code": "def OnSlit (σ : ℤ) (x y : ℝ) : Prop :=\n  x = (σ : ℝ) * dStarVal 2 ∧ ρval 2 ≤ y ∧ y ≤ bWall 2",
+        "file_sha256": "a8818335b4222848b754e58a4c62372b4629a77fcc436d37647f4b0de0dcbc04"
+      },
+      {
+        "id": "n2",
+        "path": "NegCurvBilliardOpenPeriodic/PeriodTwoAndSlits.lean",
+        "line": 354,
+        "code": "theorem nonoriLoop_slit_lift :\n    (nonoriLoopX 0 = 0 ∧ nonoriLoopY 0 = 0 ∧\n      nonoriLoopX (2 * Real.pi) = 0 ∧ nonoriLoopY (2 * Real.pi) = 0) ∧\n    (∀ t : ℝ, InSlitBaseStrict (θOfX 2 (nonoriLoopX t)) (uOfY 2 (nonoriLoopY t))) ∧\n    (∀ t ∈ Set.Icc (0 : ℝ) (2 * Real.pi), t ≠ Real.pi / 2 →\n      ¬OnSlit 1 (nonoriLoopX t) (nonoriLoopY t) ∧ ¬OnSlit (-1) (nonoriLoopX t) (nonoriLoopY t)) ∧\n    (OnSlit 1 (nonoriLoopX (Real.pi / 2)) (nonoriLoopY (Real.pi / 2)) ∧\n      ρval 2 < nonoriLoopY (Real.pi / 2) ∧ nonoriLoopY (Real.pi / 2) < bWall 2) ∧\n    (∀ i₀ : Bool, ∃ sheet : ℝ → Bool, IsSlitCoverLift nonoriLoopX nonoriLoopY (2 * Real.pi) sheet ∧ sheet 0 = i₀) ∧\n    (∀ sheet : ℝ → Bool, IsSlitCoverLift nonoriLoopX nonoriLoopY (2 * Real.pi) sheet →\n      sheet (2 * Real.pi) = !sheet 0) := by",
+        "file_sha256": "63a26ab52bfc3b1f2f284839f44f2564b6ce9ef9b870556e99631b39f2447107"
+      },
+      {
+        "id": "n3",
+        "path": "NegCurvBilliardOpenPeriodic/SpecGate.lean",
+        "line": 217,
+        "code": "    (∀ ω : ℝ × ℝ × Bool → ℝ,\n      (∀ p, ω p ≠ 0) →\n      (∀ (x y : ℝ → ℝ) (T : ℝ) (sheet : ℝ → Bool), 0 ≤ T →\n        (∀ t ∈ Set.Icc (0 : ℝ) T, InSlitBaseStrict (θOfX 2 (x t)) (uOfY 2 (y t))) →\n        IsSlitCoverLift x y T sheet →\n        ContinuousOn (fun t => ω (x t, y t, sheet t)) (Set.Icc (0 : ℝ) T)) →\n      ¬(∀ x y i, ω (-x, y, !i) * Matrix.det (!![(-1 : ℝ), 0; 0, 1]) = ω (x, y, i)))) ∧",
+        "file_sha256": "9fe488dcc7319bf79b6217a32fbf9e94dc01c25ac979d80600a94cbfcb9be435"
+      }
+    ],
+    "symbol": "IsSlitCoverLift",
+    "tags": [
+      "T4",
+      "T7"
+    ],
+    "instance": "Keep x=d* and ρ<y<b fixed. Change the bit immediately after t=0.",
+    "reason": "Both strict bank implications are vacuous at equality. Even the stationary portion of the audited excursion admits a sheet switch, impossible for a continuous lift into a discrete fibre.",
+    "dimension": "domain",
+    "quote": "two-sheeted covering",
+    "tex_sha256": "2baedb1bbe867dfc7113d439944e8039b5c0242c69434bbf97aa1737ffffee7c",
+    "benchmark_id": "psd-e4961c35b53be516",
+    "required": "Require a genuine continuous lift even when the base path stays on the slit.",
+    "lean_quote": "x s < (σ : ℝ) * dStarVal 2 → sheet s = iL",
+    "alignment": "weaker",
+    "scope_required": "Testing continuity against spurious lifts strengthens the assumed condition on the coefficient."
+  },
+  {
+    "key": "wahl_control",
+    "theorem": "Theorem11_spec",
+    "source": "status lines 3 and 85, target paraphrased",
+    "record": "sha256:a585323238b4dee080a1f702164bb078daad82f552f5ef22b03c5ab9e964294a",
+    "record_sha256": "a585323238b4dee080a1f702164bb078daad82f552f5ef22b03c5ab9e964294a",
+    "latex": "Theorem 1.1 includes the change of positive model.",
+    "coverage": "**4/4 checks passed for `Wahl.verified_bundle`. The paper is incompletely formalized.** Theorem 1.1, including the change of positive model, and Theorem 6.5 have no Lean proofs here. The archive name follows the requested convention. Its verification result applies to the 18 clauses below.",
+    "cone": [
+      {
+        "id": "n0",
+        "path": "Wahl/MainTheorem.lean",
+        "line": 165,
+        "code": "theorem Theorem11_spec : Theorem11 =\n    (PositiveB ∧ Threefold ∧ Primitive ℂ ∧ Construction ℂ ∧ NegativeLine ℂ ∧ EveryModel) := rfl",
+        "file_sha256": "7ce15649f1d04a277df02254f29c28de3feb62ca3ed765d0ff9dd4cecec29ca1"
+      }
+    ],
+    "symbol": "Theorem11_spec",
+    "tags": [],
+    "instance": "Take P=Q=False. A reflexive equality provides no proof of P.",
+    "reason": "The archive explicitly leaves Theorem 1.1 open. The readback proves an equality, exactly as disclosed. The False example refutes a generic inference, not Theorem 1.1.",
+    "dimension": "scope",
+    "quote": "have no Lean proofs here",
+    "required": "Provide a definitional readback while leaving the theorem open.",
+    "lean_quote": "theorem Theorem11_spec : Theorem11 =",
+    "alignment": "aligned",
+    "scope_required": "The documentation explicitly excludes this theorem."
+  }
+]

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 · 26 December 2026
+
+- [`speccone pr-diff`](docs/pr-diff.md) compares two Lean checkouts, suppresses existing findings and links new ones to the head revision. A reusable workflow writes the review to the job summary.
+- [`speccone mcp` and `speccone prompt-pack`](docs/mcp.md) expose five local tools and a size-limited packet for one theorem.
+- [Export traces](docs/export-flow.md) follow the returned term separately from all observed arguments. Unknown receivers now stop projection paths. The Python and C++17 readers share the same evaluator.
+- The Lean reader distinguishes name literals, meta recursion, subtypes, decimals and cardinalities. Diffs list changed parameters and attribute a narrower claim once. [Ten external projects](docs/mathlib.md) yielded zero false positives on 1,010 library files for both S0 errors and hard rollout rejections.
+
 ## 1.1.0 · 26 December 2026
 
 - `scan --export auto` runs Lake in a trusted local project and caches the proof terms. If export fails, the report marks the fallback to source. Add `--strict-export` to exit 2 instead.

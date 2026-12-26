@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/formalaudit/speccone/actions/workflows/ci.yml/badge.svg)](https://github.com/formalaudit/speccone/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/speccone.svg)](https://pypi.org/project/speccone/)
-[![DOI](https://img.shields.io/badge/Paper-10.5281%2Fzenodo.25654682-006C70.svg)](https://doi.org/10.5281/zenodo.25654682)
+[![DOI](https://img.shields.io/badge/Paper-10.5281%2Fzenodo.25654681-006C70.svg)](https://doi.org/10.5281/zenodo.25654681)
 [![HF Space](https://img.shields.io/badge/Demo-Hugging%20Face%20Space-FFD21E.svg)](https://huggingface.co/spaces/QianPeng01/speccone)
 [English](README.md)
 
@@ -17,6 +17,18 @@ pip install speccone && speccone demo
 ![同一个不等式 n ≤ n + 1 的四版证明。只有第二版为当前的 n 构造了证明。](docs/assets/hero_4way_revision.svg)
 
 [Lean 作者与审稿人](#lean) · [RLVR 工程师](#rlvr) · [Dafny 与 Verus 项目维护者](#ci)
+
+## 用 v1.2.0 看这次提交改了什么
+
+```sh
+speccone pr-diff base/ head/ --targets Project.result
+speccone prompt-pack head/ --root Project.result --format md
+speccone mcp --workspace-root "$PWD"
+```
+
+[PR 差分](docs/pr-diff.md)默认只列三条新增风险，每条都能跳到源码。加上 `--fail-on-new-p0`，才会因新增 P0 信号拦截。需要细查时，可[导出单个定理的审阅材料，或使用五个本地 MCP 工具](docs/mcp.md)。读内核导出时，[返回值的来源](docs/export-flow.md)和求值过程中用过的参数分开显示。
+
+在[固定版本的 10 个 Mathlib 项目](docs/mathlib.md)中，S0 错误检查和无契约门控对 1,010 个库文件均为 **0 误报**。检查完整源码树时，两项都检出了全部 10 个直接使用 `sorry` 的文件。
 
 <a name="lean"></a>
 
@@ -127,7 +139,7 @@ name: SpecCone
 permissions: {contents: read}
 jobs:
   audit:
-    uses: formalaudit/speccone/.github/workflows/speccone-audit.yml@v1.1.0
+    uses: formalaudit/speccone/.github/workflows/speccone-audit.yml@v1.2.0
 ```
 
 [工作流](.github/workflows/speccone-audit.yml)会把报告上传为 `speccone-audit-sarif`。在混合语言项目中追踪 Lean 证明时，[指定 `--backend lean`](docs/software-bridge.md)。
@@ -161,7 +173,7 @@ jobs:
 
 ## 论文
 
-Qian Peng and Peiwei Wu (2026). [*Proof Repair or a Narrower Claim? Auditing Lean 4 Revisions*](https://doi.org/10.5281/zenodo.25654682). [PDF 与源码](https://zenodo.org/records/25654682)
+Qian Peng and Peiwei Wu (2026). [*Proof Repair or a Narrower Claim? Auditing Lean 4 Revisions*](https://doi.org/10.5281/zenodo.25654681). [PDF 与源码（v2.0.0）](https://zenodo.org/records/25659416)
 
 ## 适用边界与局限
 

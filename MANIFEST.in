@@ -1,4 +1,4 @@
-include LICENSE CITATION.cff llms.txt README.md PYPI.md CHANGELOG.md CONTRIBUTING.md
+include LICENSE CITATION.cff llms.txt README.md README.zh-CN.md PYPI.md CHANGELOG.md CONTRIBUTING.md
 include HARDENING_V09_BENCHMARK_REPORT.md RLVR_BENCHMARK_REPORT.md SOFTWARE_BRIDGE_BENCHMARK.md
 include .pre-commit-hooks.yaml
 recursive-include docs *.md *.svg

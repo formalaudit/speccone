@@ -1,4 +1,4 @@
-"""Console interface. Standard output always contains one complete report."""
+"""Console reports and a separate newline-framed stdio endpoint."""
 
 from __future__ import annotations
 
@@ -140,6 +140,33 @@ def main(argv=None):
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(required=True, dest="command")
     commands.add_parser("build-native", help="build the optional C++17 reader locally")
+    mcp = commands.add_parser(
+        "mcp", allow_abbrev=False, help="serve local audit tools over MCP stdio"
+    )
+    mcp.add_argument(
+        "--workspace-root", type=Path, help="confine reads to this directory and disable execution"
+    )
+    mcp.add_argument(
+        "--allow-auto-export",
+        action="store_true",
+        help="allow explicit Lake execution in trusted projects only (disabled in a workspace jail)",
+    )
+    packet = commands.add_parser(
+        "prompt-pack", allow_abbrev=False, help="build a compact Lean audit packet"
+    )
+    packet.add_argument("path", type=Path)
+    packet.add_argument("--root", required=True, help="fully qualified theorem or lemma")
+    packet.add_argument(
+        "--mapping", type=Path, help="scope mapping (default: project speccone.json if present)"
+    )
+    packet.add_argument(
+        "--tex", type=Path, help="claim document (default: paper/main.tex if present)"
+    )
+    packet.add_argument("--claim", help="additional claim text to compare with the Lean statement")
+    packet.add_argument("--format", choices=("json", "md", "markdown"), default="json")
+    packet.add_argument(
+        "--max-bytes", type=int, default=32768, help="UTF-8 output budget (default: 32768)"
+    )
     sub = commands.add_parser(
         "scan", allow_abbrev=False, help="scan a directory, source file or Lean tar archive"
     )
@@ -227,6 +254,25 @@ def main(argv=None):
     web.add_argument("--host", choices=("127.0.0.1",), default="127.0.0.1")
     web.add_argument("--port", type=int, default=7860, help="loopback port (default: 7860)")
     web.add_argument("--check", action="store_true", help="check all routes offline and exit")
+    pr = commands.add_parser("pr-diff", help="report new Lean risks in a pull request")
+    pr.add_argument("base_path", type=Path)
+    pr.add_argument("head_path", type=Path)
+    pr.add_argument(
+        "--max-findings", type=int, default=3, help="maximum displayed items (default: 3)"
+    )
+    pr.add_argument("--format", choices=("markdown", "json"), default="markdown")
+    pr.add_argument(
+        "--targets",
+        nargs="+",
+        action="extend",
+        metavar="THEOREM",
+        help="fully qualified Lean names, separated by spaces or commas",
+    )
+    pr.add_argument(
+        "--fail-on-new-p0",
+        action="store_true",
+        help="exit 1 on any new P0 signal, including undisplayed items",
+    )
     diff_cmd = commands.add_parser("diff", help="compare sources, disclosures and producer use")
     diff_cmd.add_argument("before")
     diff_cmd.add_argument("after")
@@ -267,6 +313,40 @@ def main(argv=None):
     try:
         from .canonical import digest, loads
 
+        if args.command == "pr-diff":
+            from .pr_diff import pr_diff, render
+
+            result = pr_diff(
+                args.base_path, args.head_path, targets=args.targets, max_findings=args.max_findings
+            )
+            if args.format == "json":
+                print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
+            else:
+                print(render(result))
+            return int(args.fail_on_new_p0 and result["new_p0"] > 0)
+        if args.command == "mcp":
+            from .mcp_server import serve
+
+            return serve(args.workspace_root, args.allow_auto_export)
+        if args.command == "prompt-pack":
+            from .prompt_pack import build_packet, compact
+            from .prompt_pack import markdown as render_packet
+
+            packet = build_packet(
+                args.path,
+                args.root,
+                mapping=args.mapping,
+                tex=args.tex,
+                claim=args.claim,
+                max_bytes=args.max_bytes,
+                format=args.format,
+            )
+            output = compact(packet) if args.format == "json" else render_packet(packet)
+            if hasattr(sys.stdout, "buffer"):
+                sys.stdout.buffer.write(output.encode("utf-8") + b"\n")
+            else:
+                print(output)
+            return 0
         if args.command == "build-native":
             from .native import build
 

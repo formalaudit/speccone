@@ -11,7 +11,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WHEEL = ROOT / "dist/speccone-1.1.0-py3-none-any.whl"
+WHEEL = ROOT / "dist/speccone-1.2.0-py3-none-any.whl"
 VERSIONS = [
     "v1_smuggled_fail",
     "v2_repaired_pass",
@@ -36,12 +36,13 @@ SITES = {
 
 
 def smoke(runtime):
-    with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
-        base = Path("/tmp") / Path(tmp).name
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp)
         assert not base.resolve().is_relative_to(ROOT)
         env = dict(
             PATH="/usr/bin:/bin",
             HOME=tmp,
+            TMPDIR=tmp,
             OMP_NUM_THREADS="1",
             PYTHONDONTWRITEBYTECODE="1",
             PYTHONHASHSEED="0",
@@ -71,7 +72,7 @@ def smoke(runtime):
         )
         cli = venv / "bin/speccone"
         version = call(cli, "--version").strip()
-        assert version == "1.1.0"
+        assert version == "1.2.0"
         print(call(python, "--version").strip(), "speccone --version", version, flush=True)
         imports = call(
             python,
@@ -102,6 +103,52 @@ print(len(modules), "submodules imported, no third-party dependencies")""",
         assert all(s["rows"][0]["outcome"] == "REVIEW" for s in data["snapshots"].values())
         print(preview.strip())
         study = base / VERSIONS[0]
+        for command in ("mcp", "prompt-pack", "pr-diff"):
+            assert command in call(cli, command, "--help")
+        packet = json.loads(call(cli, "prompt-pack", study, "--root", "nextBound"))
+        pr = json.loads(call(cli, "pr-diff", study, base / VERSIONS[2], "--format", "json"))
+        assert pr["total"] == 1 and pr["findings"][0]["change"] == "disclosure_narrowed"
+        requests = [
+            dict(
+                jsonrpc="2.0",
+                id=1,
+                method="initialize",
+                params=dict(
+                    protocolVersion="2025-06-18",
+                    capabilities={},
+                    clientInfo=dict(name="smoke", version="1"),
+                ),
+            ),
+            dict(jsonrpc="2.0", method="notifications/initialized"),
+            dict(jsonrpc="2.0", id=2, method="tools/list"),
+            dict(
+                jsonrpc="2.0",
+                id=3,
+                method="tools/call",
+                params=dict(
+                    name="speccone_cone", arguments=dict(path=VERSIONS[0], root="nextBound")
+                ),
+            ),
+        ]
+        replies = subprocess.run(
+            [cli, "mcp", "--workspace-root", base],
+            cwd=base,
+            env=env,
+            input="".join(json.dumps(q) + "\n" for q in requests),
+            text=True,
+            capture_output=True,
+            timeout=30,
+            check=True,
+        )
+        assert not replies.stderr
+        init, listing, result = map(json.loads, replies.stdout.splitlines())
+        assert [init["id"], listing["id"], result["id"]] == [1, 2, 3]
+        assert init["result"]["serverInfo"]["version"] == version
+        tools = listing["result"]["tools"]
+        assert len(tools) == 5 and all(t["annotations"]["readOnlyHint"] for t in tools)
+        assert not result["result"]["isError"]
+        assert result["result"]["structuredContent"] == packet
+        print("MCP initialize, 5 read-only tools, cone equals prompt-pack, PR scope delta OK")
         for after, expected in zip(VERSIONS[1:], CHANGES, strict=True):
             delta = json.loads(call(cli, "diff", study, base / after, "--json"))
             changes = [x["change"] for x in delta["changes"]]

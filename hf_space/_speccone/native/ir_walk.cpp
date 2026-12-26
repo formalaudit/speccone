@@ -70,7 +70,7 @@ static vector<unsigned char> tags;
 // Native-endian scratch files live for one invocation only. The Python side
 // re-parses declarations and universe/name records with the reference decoder.
 // Extra attributes are decoded lazily, preserving all literal/metadata bytes.
-static ofstream metadata, attrs, columns, indexOut, provenance;
+static ofstream metadata, attrs, columns, indexOut, provenance, transfers;
 static U levels = 1, bytesExtra = 0;
 static vector<U> projIds;
 static string_view raw;
@@ -263,6 +263,13 @@ void row(E r) {
       if (x.k == Let)
         x.need = max(x.need, ns[x.d].need);
     }
+    // Cache the (metadata-transparent) head and length of every spine.
+    // This avoids quadratic scans through successively longer applications.
+    if (x.k == App || x.k == Meta) {
+      const Node &f = ns[x.a];
+      x.c = f.k == Con ? f.a : (f.k == App || f.k == Meta ? f.c : 0);
+      x.d = (f.k == App || f.k == Meta ? f.d : 0) + U(x.k == App);
+    }
     ns.push_back(x);
   } else if (in != NA) {
     if (in != names.size())
@@ -313,10 +320,70 @@ U head(U i, vector<U> &args) {
   }
   return ns[i].k == Con ? ns[i].a : 0;
 }
+// Symbolic transfer functions for *actual* exported lambda bodies and
+// recursor RHSs. Input numbers are left-to-right (including implicits).
+// No spelling of a theorem grants it a transfer. For a CALL, -1 denotes a
+// nontrivial operand to evaluate in the captured environment. The shared
+// evaluator supplies the caller's values, handles partial/over-application,
+// and checks the policy, declaration kind, inductive and field bounds.
+enum Transfer : U { ReturnInput, Field, Compose, Call };
+static void lower(U root) {
+  U b = strip(root), arity = 0;
+  while (ns[b].k == Lam) {
+    ++arity;
+    b = strip(ns[b].b);
+  }
+  if (!arity)
+    return;
+  auto input = [&](U i) {
+    const Node &x = ns[strip(i)];
+    return x.k == Var && x.a < arity ? arity - x.a - 1 : NA;
+  };
+  auto emit = [&](Transfer op, initializer_list<U> payload) {
+    put(transfers, root);
+    put(transfers, U(payload.size()) + 3);
+    put(transfers, arity);
+    put(transfers, b);
+    put(transfers, op);
+    for (U v : payload)
+      put(transfers, v);
+  };
+  const Node &x = ns[b];
+  if (input(b) != NA)
+    emit(ReturnInput, {input(b)});
+  else if (x.k == Proj && input(x.a) != NA)
+    emit(Field, {input(x.a), x.b, x.c});
+  else if (x.k == App && x.d <= 64) {
+    const Node &inner = ns[strip(x.b)];
+    if (input(x.a) != NA && inner.k == App && input(inner.a) != NA &&
+        input(inner.b) != NA) {
+      emit(Compose, {input(x.a), input(inner.a), input(inner.b), strip(x.b)});
+      return;
+    }
+    // A constructor, eliminator, projection alias or helper application:
+    // substitute all direct arguments now, retain the remaining expression
+    // IDs for delayed evaluation. Preserve both their order and multiplicity.
+    U h = b;
+    vector<U> args;
+    while (ns[h].k == App) {
+      args.push_back(ns[h].b);
+      h = strip(ns[h].a);
+    }
+    put(transfers, root);
+    put(transfers, U(4 + 2 * args.size()));
+    for (U v : {arity, b, U(Call), h})
+      put(transfers, v);
+    for (auto it = args.rbegin(); it != args.rend(); ++it) {
+      put(transfers, *it);
+      put(transfers, input(*it));
+    }
+  }
+}
 void prep() {
   tags.resize(names.size(), 0);
   for (auto &d : ds) {
     if ((d.kind == "def" || d.kind == "thm") && d.v != NA) {
+      lower(d.v);
       U b = strip(d.v), arity = 0;
       while (ns[b].k == Lam) {
         ++arity;
@@ -330,6 +397,8 @@ void prep() {
         }
       }
     }
+    for (U rhs : d.rules)
+      lower(rhs);
     if (ctor.count(d.n))
       tags[d.n] |= 2;
     if (recursor.count(d.n))
@@ -419,19 +488,22 @@ void walk(const Decl &d, U start, U part) {
       U obj = 0, field = 0, body = 0, base = 0, proj = 0;
       if (x.k == App) {
         add(x.b);
-        U name = head(i, args);
+        U name = x.c;
         if (ns[x.a].k == Con && (tags[ns[x.a].a] & (2 | 8 | 16)))
           sites.push_back(i);
         if (!(tags[name] & 1))
           continue;
         auto &q = named.at(name);
-        if (args.size() != q.arity)
+        if (x.d != q.arity)
           continue;
         obj = q.object;
         field = q.field;
         body = q.defbody;
         proj = name;
-        base = strip(args[q.arity - 1 - q.source]);
+        U app = i;
+        for (U j = q.arity - 1; j > q.source; --j)
+          app = strip(ns[app].a);
+        base = strip(ns[app].b);
         stats.named++;
       } else {
         projs.push_back(i);
@@ -534,6 +606,7 @@ int main(int argc, char **argv) {
     openFile(columns, "columns");
     openFile(indexOut, "refs");
     openFile(provenance, "binders");
+    openFile(transfers, "transfers");
     gzFile in = gzopen(argv[1], "rb");
     if (!in)
       throw runtime_error("file");
@@ -603,6 +676,7 @@ int main(int argc, char **argv) {
     columns.close();
     indexOut.close();
     provenance.close();
+    transfers.close();
     if (stats.unbound)
       throw runtime_error("unbound bvar");
     auto t2 = clk::now();

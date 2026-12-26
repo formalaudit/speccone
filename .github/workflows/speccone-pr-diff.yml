@@ -1,0 +1,53 @@
+name: SpecCone PR diff
+
+"on":
+  workflow_call:
+    inputs:
+      fail-on-new-p0:
+        type: boolean
+        default: false
+      max-findings:
+        type: number
+        default: 3
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out reviewed auditor
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          persist-credentials: false
+          path: auditor
+      - name: Check out base as data
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          path: base
+      - name: Check out head as data
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          path: head
+      - name: Summarize new findings
+        working-directory: auditor
+        shell: bash
+        env:
+          SPECCONE_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          LIMIT: ${{ inputs.max-findings }}
+          GATE: ${{ inputs.fail-on-new-p0 }}
+        run: |
+          set -eu
+          flags=(--format markdown)
+          if [ "$GATE" = true ]; then flags+=(--fail-on-new-p0); fi
+          python3 -E -B -S -m speccone pr-diff ../base ../head \
+            --max-findings "$LIMIT" "${flags[@]}" >> "$GITHUB_STEP_SUMMARY"

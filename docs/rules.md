@@ -8,6 +8,8 @@ Lean SARIF reports omit rule links by default. To add them, set `SPECCONE_HELP_B
 
 Check reachable axiom declarations, placeholders, unsafe features and guards on totalized operators. A local custom axiom or placeholder on the selected dependency path blocks artifact trust. Operation hints alone do not. Review the active branch, operand type and sign assumptions.
 
+Quoting a Lean name does not call it. The recursive modifier on `meta partial def` is exempt from S0 errors. Other `partial` definitions, `unsafe` and real holes inside metaprograms remain visible. A subtype separator `//` and the positive decimal in `44 / 0.529177210544` produce no division warning.
+
 ## S1
 
 Ask where a hypothesis record is constructed. Check the producer’s remaining parameters, resulting indices, intermediate transformations and uses in other roots. A constructor declaration defines a way to build the record given its fields. That declaration alone supplies none of those fields. An empty slice need not be a problem in a proof by contradiction.

@@ -169,7 +169,7 @@ def main():
                 if name.startswith("speccone/") and not name.endswith("/"):
                     assert (ROOT / ".work/old" / name).read_bytes() == archive.read(name)
 
-    assert speccone.__version__ == ("0.2.0" if args.mode == "baseline" else "1.1.0")
+    assert speccone.__version__ == ("0.2.0" if args.mode == "baseline" else "1.2.0")
     joined = inventory / "JOINED_IR_TRIALS.json"
     assert (
         corpus.fhash(joined) == "dfcc3d66a06c609854caca8303fd5010097b1186fd3b3dfe4185ea690af07228"

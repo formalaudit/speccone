@@ -34,7 +34,7 @@ def test_metadata_and_demo(capsys):
     with pytest.raises(SystemExit) as exc:
         main(["--version"])
     assert exc.value.code == 0
-    assert capsys.readouterr().out.strip() == citation["version"] == __version__ == "1.1.0"
+    assert capsys.readouterr().out.strip() == citation["version"] == __version__ == "1.2.0"
     assert citation["license"] == "MIT"
     assert [a["family-names"] for a in citation["authors"]] == ["Peng", "Wu"]
     assert main(["demo"]) == 0

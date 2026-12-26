@@ -151,7 +151,7 @@ def _download(owner, repo, ref, end):
                     conn.request(
                         "GET",
                         f"/{owner}/{repo}/tar.gz/{ref}",
-                        headers={"User-Agent": "SpecCone/1.1.0", "Accept-Encoding": "identity"},
+                        headers={"User-Agent": "SpecCone/1.2.0", "Accept-Encoding": "identity"},
                     )
                     tls.settimeout(remaining(end))
                     with conn.getresponse() as response:

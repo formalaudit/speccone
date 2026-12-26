@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "speccone"
-version = "1.1.0"
+version = "1.2.0"
 description = "Lean 4 proof audit and specification drift checks for RLVR, Dafny and Verus"
 readme = "PYPI.md"
 requires-python = ">=3.10"
@@ -26,7 +26,13 @@ Documentation = "https://github.com/formalaudit/speccone/blob/main/docs/README.m
 [project.optional-dependencies]
 manifest = ["PyYAML>=6", "jsonschema>=4"]
 test = ["pytest>=7", "jsonschema>=4", "PyYAML>=6"]
-space = ["gradio==6.34.0", "fastapi==0.168.5", "uvicorn==0.58.0"]
+space = [
+    "gradio==6.34.0",
+    "fastapi==0.162.5; python_version < '3.11'",
+    "uvicorn==0.54.0; python_version < '3.11'",
+    "fastapi==0.168.5; python_version >= '3.11'",
+    "uvicorn==0.58.0; python_version >= '3.11'",
+]
 
 [project.scripts]
 speccone = "speccone.cli:main"

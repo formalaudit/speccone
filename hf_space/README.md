@@ -18,7 +18,7 @@ tags:
 
 # SpecCone
 
-[Open the live demo](https://huggingface.co/spaces/QianPeng01/speccone) · [GitHub](https://github.com/formalaudit/speccone) · [PyPI](https://pypi.org/project/speccone/) · [Paper](https://doi.org/10.5281/zenodo.25654682)
+[Open the live demo](https://huggingface.co/spaces/QianPeng01/speccone) · [GitHub](https://github.com/formalaudit/speccone) · [PyPI](https://pypi.org/project/speccone/) · [Paper](https://doi.org/10.5281/zenodo.25654681)
 
 In **Instant 4-Way Demo**, compare the second and fourth proofs of `n ≤ n + 1`. Both call `stepBound`. The second uses `stepBound n`, while the fourth discards `stepBound 0` and returns the caller’s premise. Expand the diff to see why SpecCone reports `dead_constructor_unlinked`.
 
@@ -88,6 +88,6 @@ The two servers share `GET /healthz`, `GET /api/showcase` and the following same
 | `/api/diff-upload` | `application/octet-stream` with a four-byte big-endian length of the first archive, then both archives in order. |
 | `/api/upload` | `application/octet-stream` with a four-byte big-endian TeX length, UTF-8 TeX and the archive bytes. Use zero for no TeX. |
 
-Use the HTTP routes for untrusted inputs so that worker limits apply. Only local Python callers can pass directories to `engine_bridge.py`. The Space bundles SpecCone 1.1.0’s static modules in `_speccone/`.
+Use the HTTP routes for untrusted inputs so that worker limits apply. Only local Python callers can pass directories to `engine_bridge.py`. The Space bundles SpecCone 1.2.0’s static modules in `_speccone/`.
 
 To test both servers, install pytest in the Gradio environment and run `OMP_NUM_THREADS=1 python3 -m pytest -q tests/test_web_and_security.py` from the SpecCone repository root. The tests use local archive fixtures.
