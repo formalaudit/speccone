@@ -10,7 +10,7 @@ snap=speccone/snapshots
 python3 -m speccone diff "$snap/v1_smuggled_fail" "$snap/v4_dead_constructor_trap" --json
 ```
 
-[Lean 4 Authors & Reviewers](#lean) · [RLVR / AI4Math Engineers](#rlvr) · [Dafny & Verus / CI](#ci) · [中文简介](#中文简介)
+[Lean 4 Authors & Reviewers](#lean) · [RLVR / AI4Math Engineers](#rlvr) · [Dafny & Verus / CI](#ci)
 
 Run these commands from the checkout with Python 3.10+. The source scan needs no Lean, Mathlib or third-party Python packages. To install the CLI in a fresh environment on macOS or Linux, run
 
@@ -164,13 +164,5 @@ On 128 held-out Split A P0 obligations, the theorem alone retained every cited L
 ![Evidence retained per obligation and compression per root on the held-out Split A panel.](docs/assets/cone_retention_and_compression.svg)
 
 [PaperSpecDrift-Bench](https://github.com/formalaudit/paperspecdrift-bench) includes Split C, a **controlled regression suite** of 160 Lean projects. We developed the scope rules on these examples. With the claim and coverage note, `scope` separated 40/40 disclosure pairs. With Lean alone it separated 0/40. [Protocol and limitations](docs/dataset.md)
-
-## 中文简介
-
-`#print axioms` 显示零公理，那个不等式到底是谁证的？
-
-第一版把结论装进了参数 `h`，证明只取出 `h.upper`。第二版才用 `Nat.le_succ n` 证出这个界。第三版没动证明，只把前提写回了论文。第四版多了一行 `stepBound 0`，证的是 `0 ≤ 1`。到了任意的 `n`，它还是原样交回调用者给的 `hn`。
-
-跑一次 `python3 -m speccone demo`，再用 `speccone diff` 看证据在哪一步变了。四版都能通过 Lean，也都留在 `REVIEW`。判断论文里的承诺有没有兑现，还得对照原文。
 
 [Documentation](docs/README.md) · [Trust boundaries](docs/threat-model.md) · [Contributing](CONTRIBUTING.md) · [Cite SpecCone](CITATION.cff) · [MIT](LICENSE)
