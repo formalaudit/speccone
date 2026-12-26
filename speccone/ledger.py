@@ -377,6 +377,11 @@ def build_ledger(engine, report, root, tex=None, export=None, mapping=None):
         documents[report["coverage"][0]["file"] if report["coverage"] else Path(tex).name] = (
             file_hash(tex)
         )
+    export_hash = None
+    if export:
+        # Bind exactly the bytes already parsed, even if a concurrent exporter
+        # replaces a cache entry. Supplied gzip files retain their storage hash.
+        export_hash = engine.ir.stream_digest if "auto_export" in report else file_hash(export)
     pins = dict(
         project_manifest_hash=digest(p.hashes),
         doc_manifest_hash=digest(documents),
@@ -387,7 +392,7 @@ def build_ledger(engine, report, root, tex=None, export=None, mapping=None):
                 for n in ("lake-manifest.json", "lakefile.toml", "lakefile.lean")
             }
         ),
-        export_hash_or_null=file_hash(export) if export else None,
+        export_hash_or_null=export_hash,
     )
     snapshot = identity("snapshot_id", **pins)
     rows, covered = [], set()
@@ -408,15 +413,20 @@ def build_ledger(engine, report, root, tex=None, export=None, mapping=None):
         ]
         violations = set(k.get("nonstandard_axioms", []))
         for f in signals:
-            if f["evidence"].get("token") in {"sorry", "sorryAx", "admit", "axiom"}:
+            if (
+                f["evidence"].get("token") in {"sorry", "sorryAx", "admit", "axiom"}
+                and f["declaration"] in engine.explicit_cones[n]
+            ):
                 violations.add(f["declaration"])
+        instances = info.get("local_instances", {})
         assumptions = []
         for name, rec in info.get("hypotheses", {}).items():
             uses = [f for f in signals if f["rule"] == "S2" and f["evidence"].get("record") == name]
             assumptions.append(
                 dict(
                     name=name,
-                    role="input",
+                    role="instance" if name in instances else "input",
+                    **({"instance_bindings": instances[name]} if name in instances else {}),
                     binders=rec["binders"],
                     fields=rec["proof_fields"],
                     producer_status=rec["producer_status"],
@@ -452,6 +462,10 @@ def build_ledger(engine, report, root, tex=None, export=None, mapping=None):
             for arg in signature["inputs"] or ():
                 if not arg["record"] and (arg["proposition"] or arg["kind"] == "["):
                     name = " ".join(arg["domain"])
+                    if arg["kind"] == "[" and any(
+                        b["domain"] == name for bindings in instances.values() for b in bindings
+                    ):
+                        continue
                     if not any(a["name"] == name for a in assumptions):
                         assumptions.append(
                             dict(
@@ -561,7 +575,9 @@ def build_ledger(engine, report, root, tex=None, export=None, mapping=None):
                 dict(file=u["file"], line=u["line"], declaration=u["declaration"])
                 for u in assumption["uses"]
             ]
-            if assumption["uses"]:
+            if assumption["uses"] and (
+                assumption["role"] != "instance" or assumption["producer_status"] == "unlocated"
+            ):
                 assumption["role"] = "unresolved_bridge"
         if d:
             lines = p.lines[d.file]
@@ -585,6 +601,12 @@ def build_ledger(engine, report, root, tex=None, export=None, mapping=None):
                 edges=[dict(source=n, target=x, kind="source_guess") for x in sorted(d.deps)],
             )
             row["source_spans"].append(anchor)
+            if instances:
+                row["local_instances"] = instances
+                row["edges"].extend(
+                    dict(source=n, target=x, kind="source_guess", relation="instance_candidate")
+                    for x in sorted(p.instances.edges.get(n, ()))
+                )
             row["reachable_producers"] = []
             for x in sorted(engine.cones[n][1]):
                 for producer in by_owner.get(x, ()):

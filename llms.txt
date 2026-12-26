@@ -1,4 +1,4 @@
-# SpecCone 1.0.0
+# SpecCone 1.1.0
 
 > Lean 4 proof audit for authors, reviewers and autoformalization pipelines. SpecCone traces the assumptions used by a theorem and compares proof revisions. Python 3.10+ and MIT. The base package has no third-party dependencies.
 
@@ -6,6 +6,8 @@
 
 - [SpecCone](https://github.com/formalaudit/speccone): run `python3 -m speccone demo` from source. All four synthetic examples stay in REVIEW.
 - [Lean 4 specification drift](https://github.com/formalaudit/speccone/blob/main/docs/README.md): compare a claim with its Lean declaration, inspect a changed dependency and load optional lean4export 3.1.0 terms.
+- [Automatic export](https://github.com/formalaudit/speccone/blob/main/docs/README.md#export-a-trusted-lake-project): `scan --export auto` can run Lake project code. Use it only on trusted projects. Add `--strict-export` to require proof terms.
+- [Local typeclasses](https://github.com/formalaudit/speccone/blob/main/docs/evidence.md#local-typeclasses): follow class binders across imports. `local_instances` lists candidates and exclusions. `diff` can report `instance_changed`.
 - [Rule reference](https://github.com/formalaudit/speccone/blob/main/docs/rules.md): source guesses, projection paths and mapping gaps. SARIF 2.1.0 rule links are opt-in.
 - [Assumption Ledger](https://github.com/formalaudit/speccone/blob/main/docs/evidence.md): proof closures, frozen goals, checker receipts and unresolved imports.
 - [Trust boundaries](https://github.com/formalaudit/speccone/blob/main/docs/threat-model.md): a source scan cannot certify a theorem.

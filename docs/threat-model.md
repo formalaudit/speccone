@@ -4,13 +4,21 @@ Treat analyzed sources, TeX, archives, exports, model replies and project-suppli
 
 Default scans run neither project code nor model inference. The workflow separates caller and auditor checkouts, disables persisted Git credentials and emits only counts in the summary. SARIF contains declaration labels and relative paths. Review artifacts for sensitive names before publishing. HTML displays escaped evidence with a local script hash and no external resources. A ledger or dossier can include original text.
 
-Use hosted or local model adapters only with authorized material. Hosted calls require explicit network opt-in. A local provider command is a trusted executable supplied by the operator. A proof candidate is never executed by this package. Never run checker code, replay callbacks, review providers or environment configuration supplied by a scanned project.
+Use hosted or local model adapters only with authorized material. Hosted calls require explicit network opt-in. A local provider command is a trusted executable supplied by the operator. Rollout scoring only reads the candidate. Never run checker code, replay callbacks, review providers or environment configuration supplied by an untrusted project.
 
 The release and review APIs are for an independently controlled process. Hashes bind bytes and do not prove authorship. A separate authority must authenticate reviewer identities, replay service, protected target list and initial reference. No signature infrastructure, sandbox, Lean installation or remote replay service ships with SpecCone.
 
 The optional accelerator runs only a locally built, source-keyed executable in the operator's home cache. Protect that directory, the compiler and dynamic libraries. Never share the cache with an untrusted checkout. The source digest selects a build and cannot authenticate a replaced executable. Force `SPECCONE_IR_BACKEND=python` to disable automatic native loading. Native input errors stop the scan. The binary uses native-endian temporary columns, 32-bit indices, records smaller than 2 MiB and a 300-second subprocess limit. Use the Python backend for larger valid records. Neither backend establishes kernel acceptance.
 
 The companion receipt format carries an externally observed exit code and a separate global axiom inventory. No project-supplied JSON, manifest, rename map, reviewer label or imported theorem grants release authority. Run the optional action from a separately pinned, trusted checkout.
+
+## Automatic export
+
+Only enable `scan --export auto` or `scan(path, export="auto")` for a trusted project and toolchain. Lake can run build scripts, load plugins, download dependencies and write files. Keep the choice under operator control. For a file literally named `auto`, pass `--export ./auto` or a Python `Path`. The web handlers, review hook and local typeclass index stay static. The standalone Space omits the execution module.
+
+The version probe, build and export share a 120-second default deadline. A timeout stops the process group on POSIX and the direct child elsewhere. The reader has separate resource limits. Check diagnostics before sharing them. They can contain up to 4 KiB of stderr per command.
+
+Keep `~/.cache/speccone/exports` private. The key covers scanned sources, Lake configuration and lock file, toolchain file, selected roots and modules, and exporter bytes and version output. A hit still probes the exporter. Checksums detect corruption, but anyone who can replace both files can forge a cache entry. Use a fresh `--export-cache` directory after changes to external path dependencies or other untracked build inputs.
 
 ## Untrusted web input
 

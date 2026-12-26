@@ -29,6 +29,23 @@ The ledger binds raw-byte SHA-256 digests of project sources, selected documents
 
 `ReverseIndex` inspects declarations throughout the project. Source syntax identifies instances and candidate indexed producers. Exported terms identify constructor applications, choice and helper references. A common caller supports follow-up inspection. The index does not certify coverage or a specific data transfer merely because two names co-occur. Check the argument edges. A direct projection path is a may-flow result.
 
+## Local typeclasses
+
+For a project-defined class, look up the binder in `headlines[root].local_instances` or the corresponding ledger row. Check the indices, declaration sites and reasons for excluding candidates. A `local instance` in an imported file is out of scope. A cycle of instances alone cannot supply its own starting point. If the search exhausts its budget, the unresolved target stays `unknown`.
+
+A candidate shows what a caller could supply. The theorem can still use its own bracketed parameter. The dossier separates `instance_candidate_edges` from explicit `source_edges` and observed `export_edges`. Candidate edits can change the source closure digest. In a diff, compare `old_instances` and `new_instances` alongside `root_proof_changed`.
+
+## Automatic export
+
+For `scan --export auto`, read `auto_export_status` and `evidence_tier` in the JSON report or the ledger's `auto_export` object.
+
+| Status | Evidence tier | What the reader saw |
+| --- | --- | --- |
+| `ok`, `cache_hit` | `kernel_export` | The requested theorem bodies in a fresh or cached stream |
+| `no_lakefile`, `missing_tool`, `timeout`, `failed` | `source_fallback` | Source only. Inspect the diagnostic for the cause. |
+
+An export records elaborated terms. It cannot establish that they match the current source or replace an independent replay.
+
 ## Protected decisions
 
 [policy.json](../speccone/policy.json) contains ordered R0–R9, enumerations, stable ID fields and required ledger groups. `classify` is a pure policy function for already trusted inputs. Use `adjudicate` to assemble evidence in an audit-controlled process, never accept policy axes from a project.

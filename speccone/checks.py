@@ -173,6 +173,9 @@ def _hypotheses(p, d):
             records[record].add("_")
     for cls in re.finditer(rf"\[\s*({ID})\b[^\]:]*\]", text):
         record = _ref_record(p, d, cls[1])
+        if d.theorem and p.instances and record in p.instances.classes:
+            # The local index handles these with balanced header groups.
+            continue
         if record:
             records[record].add("_")
     return records
@@ -347,6 +350,7 @@ class Analyzer:
         self.checked = set()
         self.headlines = {}
         self.cones = {}
+        self.explicit_cones = {}
         self._hyps = {}
         self._junk = {}
 
@@ -469,15 +473,88 @@ class Analyzer:
             }
         return report
 
+    def _local_instances(self, d, info):
+        index = self.p.instances
+        if not index or d.name not in index.bindings:
+            return {}
+        by_record = defaultdict(list)
+        for binding in index.bindings[d.name]:
+            by_record[binding["record"]].append(binding)
+        info["local_instances"] = dict(by_record)
+        for name, bindings in by_record.items():
+            rec = self.p.decls[name]
+            direct = [c for b in bindings for c in b["candidates"] if c["direct"]]
+            usable = [c for c in direct if not c["reasons"]]
+            missing = [b for b in bindings if b["status"] == "unlocated"]
+            status = "indexed_example"
+            if missing:
+                status = "unlocated"
+            elif any(b["status"] == "unknown" for b in bindings):
+                status = "unknown"
+            elif any(c["premises"] for c in usable):
+                status = "conditional_constructor"
+            info["hypotheses"][name] = dict(
+                record=name,
+                binders=sorted({b["binder"] for b in bindings}),
+                proof_fields=[f.name for _, f in self.p.record_fields(name) if f.is_prop],
+                constructions=sorted({c["name"] for c in usable}),
+                producers=direct,
+                paths=[],
+                applied=False,
+                range_coverage="unknown",
+                producer_status=status,
+            )
+            for binding in missing:
+                evidence = dict(
+                    record=name,
+                    target=binding["target"],
+                    binder=binding["binder"],
+                    role="instance",
+                    origin="source_guess",
+                )
+                self.add(
+                    "S1",
+                    d,
+                    d.line,
+                    f"No reachable independent local instance found for [{binding['target']}]",
+                    root=d.name,
+                    **evidence,
+                    class_file=rec.file,
+                    class_line=rec.line,
+                    candidates=binding["candidates"],
+                    excluded=binding["excluded"],
+                )
+                for projection in binding["projections"]:
+                    self.add(
+                        "S2",
+                        d,
+                        projection["line"],
+                        f"Proof uses local class projection {projection['step']} from [{binding['target']}]",
+                        root=d.name,
+                        **evidence,
+                        **{k: v for k, v in projection.items() if k != "line"},
+                    )
+        return by_record
+
     def headline(self, d):
         p, root = self.p, d.name
         full = p.cone(root)
         semantic = p.cone(root, semantic=True)
+        explicit = full
+        statement = semantic
+        if p.instances and p.instances.edges.keys() & full:
+            explicit = p.cone(root, candidates=False)
+            statement = p.cone(root, semantic=True, candidates=False)
         kernel = self.kernel(d)
         if kernel and kernel["status"] != "absent":
             # Retain source edges too (macros, notation, reducible aliases and private names).
-            full |= self.ir.dependencies(root).intersection(p.decls)
-            semantic |= self.ir.dependencies(root, "semantic").intersection(p.decls)
+            observed = self.ir.dependencies(root).intersection(p.decls)
+            types = self.ir.dependencies(root, "semantic").intersection(p.decls)
+            full |= observed
+            semantic |= types
+            explicit |= observed
+            statement |= types
+        self.explicit_cones[root] = explicit
         self.cones[root] = (semantic, full)
         info = self.headlines[root] = {
             "file": d.file,
@@ -490,8 +567,9 @@ class Analyzer:
         }
         if kernel:
             info["kernel"] = kernel
+        instances = self._local_instances(d, info)
         direct, _ = grounding(p, [root])
-        ratio, vocab = grounding(p, semantic)
+        ratio, vocab = grounding(p, statement)
         info["grounding"] = {"direct": direct, "expanded": ratio}
         alias, prop_eq = _readback(p, d)
         reflexive = _refl(d)
@@ -549,13 +627,15 @@ class Analyzer:
             return
         records = defaultdict(set)
         origins = {}
-        for n in sorted(semantic):
+        for n in sorted(statement):
             part = p.decls[n]
             if part.record or part.kind == "inductive":
                 continue
             if n not in self._hyps:
                 self._hyps[n] = _hypotheses(p, part)
             for record, names in self._hyps[n].items():
+                if record in instances:
+                    continue
                 records[record].update(names)
                 origins.setdefault(record, part)
             text = part.signature if part.theorem else part.body
@@ -603,6 +683,8 @@ class Analyzer:
             for r in self.ir.record_hypotheses(
                 root, {n for n, decl in p.decls.items() if decl.record}
             ):
+                if r in instances:
+                    continue
                 records[r].add("_")
                 origins.setdefault(r, d)
         for record, names in sorted(records.items()):
@@ -683,7 +765,7 @@ class Analyzer:
                     fields=[f.name for f in rec.fields if not f.is_prop],
                 )
         if any(
-            re.search(r"\bNonempty\b|∃|\bExists\b", p.decls[n].statement) for n in sorted(semantic)
+            re.search(r"\bNonempty\b|∃|\bExists\b", p.decls[n].statement) for n in sorted(statement)
         ):
             hits = _degeneracy(d)
             if hits:
@@ -695,9 +777,9 @@ class Analyzer:
                     root=root,
                     values=sorted({v for v, _ in hits}),
                 )
-        for name in sorted(full) if records else ():
+        for name in sorted(explicit) if records else ():
             part = p.decls[name]
-            if not records or not part.theorem or (name != root and name in semantic):
+            if not records or not part.theorem or (name != root and name in statement):
                 continue
             if name not in self._hyps:
                 self._hyps[name] = _hypotheses(p, part)
@@ -705,7 +787,7 @@ class Analyzer:
             applicable = {
                 k: local.get(k, names)
                 for k, names in records.items()
-                if k in local or name == root or part.type_deps & semantic
+                if k in local or name == root or part.type_deps & statement
             }
             for r, owner, f, step, line in _proof_uses(p, part, applicable):
                 self.add(
@@ -722,7 +804,7 @@ class Analyzer:
                     field_owner=owner.name,
                 )
         if kernel and kernel["status"] != "absent":
-            if records:
+            if records or instances:
                 trace = self.ir.trace(root, symbols=p.decls, budget=40000)
                 self.flows[root] = trace
                 kernel["flow"] = {
@@ -737,7 +819,7 @@ class Analyzer:
                         continue
                     target = event["target"]
                     r, _, field = target.rpartition(".")
-                    if r not in records or target in seen:
+                    if (r not in records and r not in instances) or target in seen:
                         continue
                     seen.add(target)
                     if any(f.name == field and f.is_prop for f in p.decls[r].fields):
@@ -755,7 +837,7 @@ class Analyzer:
                         )
             for ref in kernel["value_refs"]:
                 rec_name, _, attr = ref.rpartition(".")
-                if rec_name in records and any(
+                if (rec_name in records or rec_name in instances) and any(
                     f.name == attr and f.is_prop for f in p.decls[rec_name].fields
                 ):
                     self.add(
@@ -774,7 +856,7 @@ class Analyzer:
                 if (
                     rec
                     and not rec.parents
-                    and rec.name in records
+                    and (rec.name in records or rec.name in instances)
                     and proj["idx"] < len(rec.fields)
                 ):
                     f = rec.fields[proj["idx"]]
@@ -792,7 +874,7 @@ class Analyzer:
                         )
         title = " ".join(
             [d.name.rsplit(".", 1)[-1]]
-            + [n.rsplit(".", 1)[-1] for n in semantic if p.decls[n].record]
+            + [n.rsplit(".", 1)[-1] for n in statement if p.decls[n].record]
         )
         for domain in gaps(title, vocab):
             self.add(
@@ -811,17 +893,49 @@ def scan(
     *,
     tex=None,
     export=None,
+    export_timeout=120,
+    export_cache=None,
+    lean4export_bin=None,
+    strict_export=False,
     cone_out=None,
     full_cone=False,
     roots=None,
     mapping=None,
     findings_only=False,
 ):
-    engine = Analyzer(parse_repo(repo), load_export(export))
+    """Read source by default. The literal string export="auto" permits trusted code execution."""
+    if export != "auto" and (
+        strict_export
+        or export_cache is not None
+        or lean4export_bin is not None
+        or export_timeout != 120
+    ):
+        raise ValueError("automatic export options require export='auto'")
+    project = parse_repo(repo)
     if roots:
-        if any(r not in engine.p.decls or not engine.p.decls[r].theorem for r in roots):
+        if any(r not in project.decls or not project.decls[r].theorem for r in roots):
             raise ValueError("unknown theorem root")
-        engine.p.headlines = sorted(set(roots))
+        project.headlines = sorted(set(roots))
+    automatic = None
+    if export == "auto":
+        from .auto_export import auto_export
+
+        ir, export, automatic = auto_export(
+            repo,
+            project,
+            timeout=export_timeout,
+            cache=export_cache,
+            binary=lean4export_bin,
+            strict=strict_export,
+        )
+        if not ir:
+            project.diagnostics.append(
+                f"Automatic export {automatic['auto_export_status']}. "
+                f"Source fallback. {automatic['message']}"
+            )
+    else:
+        ir = load_export(export)
+    engine = Analyzer(project, ir)
     if tex and not Path(tex).is_absolute() and Path(repo).is_dir():
         local = Path(repo) / tex
         if local.is_file() or not Path(tex).is_file():
@@ -829,6 +943,10 @@ def scan(
                 raise ValueError("escaped TeX companion")
             tex = local
     report = engine.run(tex)
+    if automatic:
+        report["auto_export"] = automatic
+        for key in ("auto_export_status", "evidence_tier"):
+            report[key] = report["evidence"][key] = automatic[key]
     if tex and Path(repo).is_dir():
         try:
             rel = Path(tex).resolve().relative_to(Path(repo).resolve()).as_posix()
@@ -845,6 +963,8 @@ def scan(
     from .ledger import build_ledger
 
     report["ledger"] = build_ledger(engine, report, Path(repo), tex, export, mapping)
+    if automatic:
+        report["ledger"]["auto_export"] = automatic
     if cone_out:
         from .cone import write_cones
 

@@ -22,6 +22,13 @@ def source_closure(project, root, members=None):
         # Imported library declarations may be absent from the source graph.
         if d.opens or d.aliases:
             graph[name] += (d.opens, d.aliases)
+        if project.instances and name in project.instances.bindings:
+            graph[name] += (
+                [
+                    (b["target"], b["status"], b["candidates"])
+                    for b in project.instances.bindings[name]
+                ],
+            )
     return digest(["source-proof/1", root, graph])
 
 

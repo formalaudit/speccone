@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 · 26 December 2026
+
+- `scan --export auto` runs Lake in a trusted local project and caches the proof terms. If export fails, the report marks the fallback to source. Add `--strict-export` to exit 2 instead.
+- The Lean reader now indexes project-defined classes and instances across imports. `diff` can flag an instance change in another file even when the theorem is unchanged. The rollout gate reports missing candidates and direct field forwarding as advisories.
+- Fixed the reusable workflow path in the README and web preview to point to `formalaudit/speccone`.
+
 ## 1.0.0 · 26 December 2026
 
 - Added the dependency-free Lean rollout gate, frozen contract checks and TRL and veRL reward adapters.

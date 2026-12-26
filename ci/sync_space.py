@@ -8,7 +8,7 @@ PACKAGE = ROOT / "speccone"
 SPACE = ROOT / "hf_space"
 MODULES = (
     "__init__ canonical checks cone contracts demo diff export_ir flow latex_align "
-    "ledger obligation_match parser proof_closure receipts reverse_index sarif skeleton "
+    "instance_index ledger obligation_match parser proof_closure receipts reverse_index sarif skeleton "
     "eval/__init__ eval/junk native/__init__ neurosymbolic/__init__ neurosymbolic/protocol"
 ).split()
 

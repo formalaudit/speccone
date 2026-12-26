@@ -496,7 +496,7 @@ def test_workflow_copy_uses_configured_commit(monkeypatch, pin):
     job = yaml.safe_load(snippet)
     assert job["permissions"] == {"contents": "read"}
     assert job["on"] == ["push", "pull_request"]
-    path = "formalaudit/formalaudit/.github/workflows/speccone-audit.yml"
+    path = "formalaudit/speccone/.github/workflows/speccone-audit.yml"
     assert job["jobs"] == {"audit": {"uses": f"{path}@{pin.lower()}"}}
 
 

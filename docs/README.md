@@ -32,6 +32,30 @@ The [reader](../speccone/export_ir.py) accepts lean4export 3.1.0 NDJSON, plain o
 
 The source reader tracks explicit section inputs, renamed declarations and module visibility. A direct `s.val.field` can yield a `source_guess`. When a returned function crosses an unresolved import boundary, or a function or structure passes through an unresolved equality transport, inspect the trace's `unknown` reasons before drawing conclusions.
 
+## Follow a typeclass across files
+
+From the checkout, compare two source scans.
+
+```sh
+speccone scan tests/fixtures/typeclasses/adversarial --root forwarded
+speccone scan tests/fixtures/typeclasses/clean --root checked
+```
+
+Both proofs return a field of a class parameter. For `forwarded`, the scanner finds no independent instance and flags the input (S1) and projection (S2). For `checked`, it finds `boundAt` in the imported `Proofs.lean`. Inspect [`local_instances`](evidence.md#local-typeclasses) to see which candidates were in scope.
+
+## Export a trusted Lake project
+
+**Lake can execute project code.** From a trusted project root with the matching Lean 4.36 toolchain active, replace `Project.result` with your theorem.
+
+```sh
+speccone scan . --backend lean --root Project.result --export auto \
+  --lean4export-bin "$(lean --print-prefix)/bin/leanexport" --strict-export
+```
+
+Repeat `--root` for more theorems. Without an explicit binary, SpecCone looks for `lean4export` on `PATH`. It builds the selected modules in a registered Lake project and caches the export. Use `--export-cache DIR` to select a private cache and `--export-timeout SECS` to change the 120-second deadline.
+
+With `--strict-export`, an export failure exits 2. Omit it to keep a source report on failure. Check [`auto_export_status`](evidence.md#automatic-export) before relying on proof terms. For unfamiliar projects, leave off `--export auto` and [keep the scan static](threat-model.md#automatic-export).
+
 ## Review with pre-commit
 
 With SpecCone installed, run `python -I -B -m speccone.review_hook` at the project root. The [hook](../speccone/review_hook.py) scans the whole working tree, prints up to six locations and exits 0 even for findings. Scan or report failures return 2. Check diagnostics and coverage separately.

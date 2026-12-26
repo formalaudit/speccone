@@ -12,11 +12,15 @@ Check reachable axiom declarations, placeholders, unsafe features and guards on 
 
 Ask where a hypothesis record is constructed. Check the producer’s remaining parameters, resulting indices, intermediate transformations and uses in other roots. A constructor declaration defines a way to build the record given its fields. That declaration alone supplies none of those fields. An empty slice need not be a problem in a proof by contradiction.
 
+For `[C n]` with a project-defined class, S1 flags a missing independent instance at the requested indices. Check imports, scope and prerequisites in [`local_instances`](evidence.md#local-typeclasses). A missing candidate doesn't prove the class is empty.
+
 ## S2
 
 Follow a proof field from the original binder through helpers, applications and projections. Distinguish a result that is already an input from a real deduction using that input. A branch which consumes a field does not establish that every proof needs it.
 
 For a typed subtype binder, direct forwarding such as `s.val.bound` is a source guess. The reader checks the outer binder and the record's proof field. This rule alone cannot follow arbitrary wrappers or establish transport through an equality.
+
+When S1 flags a class binder, S2 points to a direct projection such as `inst.upper`. A visible independent candidate clears these source warnings. An export can still show the projection as a note.
 
 ## S3
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "speccone"
-version = "1.0.0"
+version = "1.1.0"
 description = "Lean 4 proof audit and specification drift checks for RLVR, Dafny and Verus"
 readme = "PYPI.md"
 requires-python = ">=3.10"

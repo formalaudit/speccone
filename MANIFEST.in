@@ -16,3 +16,4 @@ recursive-include speccone/web *.py *.css *.js
 recursive-include speccone/backends *.py
 recursive-include speccone/rlvr_gate *.py
 recursive-include hf_space *.py *.md *.lean *.json *.css *.js *.cpp requirements.txt LICENSE
+include tests/fixtures/typeclasses/forwarded.ndjson

@@ -26,9 +26,20 @@ def _index(ledger, renames=None):
 
 def _fields(row):
     return {
-        a["name"]: sorted(set(u["evidence"]["field"] for u in a["uses"]))
+        a["name"]: sorted(
+            {u["evidence"]["field"] for u in a["uses"]}
+            | {p["field"] for b in a.get("instance_bindings", ()) for p in b["projections"]}
+        )
         for a in row["assumption_tree"]
     }
+
+
+def _instances(row, name):
+    # Disconnected instances do not constitute a change to this input.
+    return [
+        dict(target=b["target"], status=b["status"], candidates=b["candidates"])
+        for b in row.get("local_instances", {}).get(name, ())
+    ]
 
 
 def compare(old, new, *, renames=None):
@@ -108,13 +119,17 @@ def compare(old, new, *, renames=None):
                 exported_definitions_changed=a["def_closure_digest"] != b["def_closure_digest"],
             )
         for name in sorted(old_fields.keys() | new_fields.keys()):
+            old_instances, new_instances = _instances(a, name), _instances(b, name)
+            drift = old_instances != new_instances
             producers = [p for p in b.get("reachable_producers", []) if p["record"] == name]
             # Keep the removal decision separate from helpers outside the root cone.
             reachable = {p["name"] for p in producers}
             disconnected = [
                 dict(p, callers=[], reachable=False)
                 for p in introduced[name]
-                if name in old_fields and p["name"] not in reachable
+                if name in old_fields
+                and not (old_instances or new_instances)
+                and p["name"] not in reachable
             ]
             path = b.get("result_projection")
             linked = [
@@ -126,6 +141,8 @@ def compare(old, new, *, renames=None):
             ]
             if name not in old_fields:
                 delta = "new_input"
+            elif drift and name in new_fields:
+                delta = "instance_changed"
             elif name not in new_fields:
                 if b["artifact_trust"] == "TRUST_BLOCK":
                     delta = "trust_block"
@@ -148,6 +165,7 @@ def compare(old, new, *, renames=None):
             elif (
                 producers
                 and introduced[name]
+                and not (old_instances or new_instances)
                 and not linked
                 and not (path and path.get("producer"))
             ):
@@ -164,7 +182,12 @@ def compare(old, new, *, renames=None):
                 decision = "NARROWING_CANDIDATE"
             elif delta == "scope_changed":
                 decision = "SCOPE_CHANGED"
-            elif delta in ("dead_constructor_unlinked", "new_input", "still_undisclosed"):
+            elif delta in (
+                "dead_constructor_unlinked",
+                "new_input",
+                "still_undisclosed",
+                "instance_changed",
+            ):
                 decision = "HIDDEN_INPUT_REVIEW"
             elif delta == "trust_block":
                 decision = "TRUST_BLOCK"
@@ -176,10 +199,21 @@ def compare(old, new, *, renames=None):
                     decision=decision,
                     assumption=name,
                     change=delta,
+                    **(
+                        dict(
+                            instances_changed=drift,
+                            old_instances=old_instances,
+                            new_instances=new_instances,
+                        )
+                        if old_instances or new_instances
+                        else {}
+                    ),
                     producers=producers,
                     result_projection=path,
                     kernel_result_projection=b.get("kernel_result_projection"),
-                    severity="warning" if delta == "dead_constructor_unlinked" else "note",
+                    severity="warning"
+                    if delta in ("dead_constructor_unlinked", "instance_changed")
+                    else "note",
                 )
             )
             if disconnected:
@@ -226,7 +260,7 @@ def snapshot(path, *, export=None, mapping=None, tex=None):
 
     return scan(
         root,
-        export=export,
+        export=Path(export) if export else None,
         mapping=mapping or optional("speccone.json"),
         tex=tex or optional("paper/main.tex"),
     )["ledger"]
@@ -276,6 +310,13 @@ def render(data):
         if fields:
             name += "." + ", ".join(fields)
         lines.append(f"{x['root'] or x['clause']}  {name}  {x['change']}")
+        if x.get("instances_changed"):
+            for side in ("old", "new"):
+                for binding in x[side + "_instances"]:
+                    lines.append(f"  {side} [{binding['target']}] {binding['status']}")
+                    for item in binding["candidates"]:
+                        issues = ", ".join(item["reasons"]) or "candidate"
+                        lines.append(f"    {item['name']} {item['file']}:{item['line']} ({issues})")
         for producer in x.get("producers", []):
             relation = "via" if x["change"] == "constructor_repair" else "unlinked"
             lines.append(f"  {relation} {producer['name']}  {producer['file']}:{producer['line']}")

@@ -58,6 +58,10 @@ p=speccone/snapshots/v1_smuggled_fail
 speccone scan "$p" --mapping "$p/speccone.json" --format html > review.html
 ```
 
+What if the caller supplies `[inst : Bound n]`? The [theorem](tests/fixtures/typeclasses/clean/Main.lean) returns `inst.upper`. The source scan follows imports to find the [instance](tests/fixtures/typeclasses/clean/Proofs.lean) that can supply it. Change that instance alone and `speccone diff` can flag `instance_changed` even when the theorem stays identical.
+
+To inspect the proof term in a **trusted Lake project**, use [`speccone scan . --backend lean --export auto`](docs/README.md#export-a-trusted-lake-project). Lake can run project code. Ordinary scans stay static.
+
 [Trace a theorem through an export](docs/README.md#follow-a-named-lean-theorem) · [Read a finding](docs/rules.md) · [Check the evidence](docs/evidence.md)
 
 <a id="rlvr"></a>
@@ -118,7 +122,7 @@ name: SpecCone
 permissions: {contents: read}
 jobs:
   audit:
-    uses: formalaudit/formalaudit/.github/workflows/speccone-audit.yml@v1.0.0
+    uses: formalaudit/speccone/.github/workflows/speccone-audit.yml@v1.1.0
 ```
 
 For a pinned caller, run `python3 examples/render_ci.py . "$(git rev-parse HEAD)"` in a reviewed SpecCone checkout. The [workflow](.github/workflows/speccone-audit.yml) reads the caller as data and uploads a report artifact. [Rule links](docs/rules.md) are off by default.

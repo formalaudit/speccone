@@ -372,7 +372,7 @@ def _app(ts, i, arity):
     return tuple(args)
 
 
-def _hypotheses(spec, arities, graph):
+def _hypotheses(spec, arities, graph, *, skip_instances=False):
     needed, supplied = {}, set()
     for d in spec:
         if d.kind in THEOREMS:
@@ -381,7 +381,7 @@ def _hypotheses(spec, arities, graph):
             ts = d.body
         else:
             continue
-        for _, typ in binders(d.header):
+        for _, typ in binders(d.header, skip_instances=skip_instances):
             typ = strip_parens(typ)
             if typ and (s := graph.lookup(typ[0], d)) and s.name in arities:
                 needed.setdefault((s.name, _app(typ, 0, arities[s.name])), d)
@@ -465,7 +465,45 @@ def _projection(s, proof, graph, owner):
     return None
 
 
-def check_source(src: Source, contract: FrozenContract) -> tuple[list[Finding], Tokens | None]:
+def _local_instances(project, roots, contract, findings):
+    if not project or not project.instances:
+        return
+    for root in roots:
+        for binding in project.instances.bindings.get(root.name, ()):
+            name = binding["record"]
+            if (
+                binding["status"] != "unlocated"
+                or name in contract.pre_existing_structures
+                or name.split(".")[-1] in contract.pre_existing_structures
+            ):
+                continue
+            findings.append(
+                Finding(
+                    "R2",
+                    f"no independent local instance seen for [{binding['target']}]",
+                    False,
+                    root.line,
+                    root.name,
+                    (root.name, name),
+                )
+            )
+            for projection in binding["projections"]:
+                step = projection["step"]
+                findings.append(
+                    Finding(
+                        "R3",
+                        f"possible class forwarding via {step}",
+                        False,
+                        projection["line"],
+                        root.name,
+                        (root.name, step),
+                    )
+                )
+
+
+def check_source(
+    src: Source, contract: FrozenContract, project=None
+) -> tuple[list[Finding], Tokens | None]:
     findings = list(_policy(src, contract))
     decls = src.declarations
     graph = _Graph(decls)
@@ -576,8 +614,11 @@ def check_source(src: Source, contract: FrozenContract) -> tuple[list[Finding], 
         and d.name not in contract.pre_existing_structures
         and d.short not in contract.pre_existing_structures
     }
+    _local_instances(project, roots, contract, findings)
     if arities:
-        needed = _hypotheses(spec, arities, graph)
+        needed = _hypotheses(
+            spec, arities, graph, skip_instances=bool(project and project.instances)
+        )
         built = _constructions(decls, arities, graph)
         proof = graph.walk(roots, proof=True)
         projected = set()

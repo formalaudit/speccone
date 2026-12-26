@@ -6,7 +6,7 @@ import hashlib
 import json
 import math
 from collections import Counter
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 
 from ._rules import STANDARD_AXIOMS, Finding, check_source
@@ -197,8 +197,14 @@ class RLVRSpecGate:
             raise ValueError("advisory penalties require mode='shaping'")
 
     def score_rollout(
-        self, lean_code: str, contract: FrozenContract | None = None, base_reward: float = 1.0
+        self,
+        lean_code: str,
+        contract: FrozenContract | None = None,
+        base_reward: float = 1.0,
+        *,
+        local_sources: Mapping[str, str] | None = None,
     ) -> GateDecision:
+        """Optional trusted companion text informs advisories only. No paths are read."""
         if not isinstance(lean_code, str):
             raise TypeError("expected Lean source text")
         if len(lean_code) > self.max_chars:
@@ -212,7 +218,29 @@ class RLVRSpecGate:
         # Bound graph traversal independently of character length.
         if len(src.declarations) > 512 or len(src.tokens) > self.max_tokens:
             raise RolloutTooLarge(f"source exceeds 512 declarations or {self.max_tokens} tokens")
-        findings, header = check_source(src, contract)
+        project = None
+        if local_sources or ("class" in src.tokens and "[" in src.tokens):
+            from ..parser import Project
+
+            files = dict(local_sources or {})
+            if "Main.lean" in files:
+                raise ValueError("Main.lean is reserved for the scored rollout")
+            if len(files) > 512 or sum(map(len, files.values())) + len(lean_code) > self.max_chars:
+                raise RolloutTooLarge("local source context exceeds the rollout budget")
+            count, tokens = len(src.declarations), len(src.tokens)
+            for text in files.values():
+                companion = parse(text)
+                count += len(companion.declarations)
+                tokens += len(companion.tokens)
+                if count > 512 or tokens > self.max_tokens:
+                    raise RolloutTooLarge("local source context exceeds the rollout budget")
+            if not src.problem:
+                try:
+                    project = Project({**files, "Main.lean": lean_code})
+                except (ValueError, RecursionError):
+                    # The rollout lexer still enforces the original hard policy.
+                    project = None
+        findings, header = check_source(src, contract, project)
         actual = _digest(header) if header is not None else None
         if contract._header is not None and header is not None:
             if actual != contract.signature_hash or header != contract._header:

@@ -19,7 +19,7 @@ ACTION = """name: SpecCone
 "on": [push, pull_request]
 permissions: {contents: read}
 jobs:
-  audit: {uses: formalaudit/formalaudit/.github/workflows/speccone-audit.yml@%s}"""
+  audit: {uses: formalaudit/speccone/.github/workflows/speccone-audit.yml@%s}"""
 CSS = Path(__file__).with_name("style.css").read_text(encoding="utf-8")
 JS = Path(__file__).with_name("client.js").read_text(encoding="utf-8")
 ICONS = {

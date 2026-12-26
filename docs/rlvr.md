@@ -19,6 +19,8 @@ A frozen signature is a lexical contract. It retains binders, names and indices.
 
 Use the [shadow observer](../examples/rlvr_shadow.py) to count proposed decisions while preserving the caller's scores. It keeps aggregate rule counts and latency buckets. Skipped, oversized and invalid inputs are counted separately from scored inputs.
 
+For a rollout that imports a local class, pass trusted companion text with `gate.score_rollout(code, task, local_sources={"Defs.lean": defs, "Proofs.lean": proofs})`. Keep all model edits in `code`, which occupies `Main.lean`. The files share the character, token and declaration limits. A missing instance (R2) or a forwarded proof field (R3) prompts review. Neither triggers a hard rejection. Scoring never runs Lake.
+
 ## CLI
 
 ```sh

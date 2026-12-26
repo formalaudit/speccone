@@ -140,7 +140,9 @@ def main(argv=None):
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(required=True, dest="command")
     commands.add_parser("build-native", help="build the optional C++17 reader locally")
-    sub = commands.add_parser("scan", help="scan a directory, source file or Lean tar archive")
+    sub = commands.add_parser(
+        "scan", allow_abbrev=False, help="scan a directory, source file or Lean tar archive"
+    )
     sub.add_argument("repo")
     sub.add_argument(
         "--backend",
@@ -149,7 +151,19 @@ def main(argv=None):
         help="auto uses the full Lean engine unless Dafny or Verus sources are present",
     )
     sub.add_argument("--tex", help="companion TeX file")
-    sub.add_argument("--export", help="lean4export 3.1.0 NDJSON[.gz]")
+    sub.add_argument(
+        "--export", help="3.1.0 NDJSON[.gz] or 'auto' to execute Lake in a TRUSTED project"
+    )
+    sub.add_argument(
+        "--export-timeout", type=float, metavar="SECS", help="Lake/export deadline (default 120)"
+    )
+    sub.add_argument(
+        "--export-cache", type=Path, metavar="DIR", help="private automatic export cache"
+    )
+    sub.add_argument("--lean4export-bin", metavar="PATH", help="trusted exporter executable")
+    sub.add_argument(
+        "--strict-export", action="store_true", help="fail if automatic export is unavailable"
+    )
     sub.add_argument(
         "--root",
         dest="roots",
@@ -196,7 +210,7 @@ def main(argv=None):
     preflight.add_argument("--receipt", type=Path, required=True)
     preflight.add_argument("--root", dest="roots", action="append")
     preflight.add_argument("--commit")
-    preflight.add_argument("--export")
+    preflight.add_argument("--export", type=Path)
     demo_cmd = commands.add_parser("demo", help="compare four offline synthetic snapshots")
     demo_cmd.add_argument("--json", action="store_true")
     gate_cmd = commands.add_parser("rlvr-check", help="score one Lean rollout and emit JSON")
@@ -239,6 +253,17 @@ def main(argv=None):
     finite.add_argument("problem", type=Path)
     finite.add_argument("--verify", type=Path)
     args = parser.parse_args(argv)
+    if (
+        args.command == "scan"
+        and args.export != "auto"
+        and (
+            args.strict_export
+            or args.export_timeout is not None
+            or args.export_cache is not None
+            or args.lean4export_bin is not None
+        )
+    ):
+        parser.error("automatic export options require --export auto")
     try:
         from .canonical import digest, loads
 
@@ -377,12 +402,18 @@ def main(argv=None):
                 args.repo,
                 tex=args.tex,
                 export=args.export,
+                export_timeout=args.export_timeout if args.export_timeout is not None else 120,
+                export_cache=args.export_cache,
+                lean4export_bin=args.lean4export_bin,
+                strict_export=args.strict_export,
                 cone_out=args.cone_out,
                 full_cone=args.full_cone,
                 roots=args.roots,
                 mapping=args.mapping,
                 findings_only=args.format == "sarif",
             )
+            if args.export == "auto" and args.format not in ("json", "ledger", "sarif"):
+                print(json.dumps(report["auto_export"], ensure_ascii=True), file=sys.stderr)
             if args.format == "sarif":
                 print(json.dumps(sarif(report), ensure_ascii=False, allow_nan=False))
                 return 0

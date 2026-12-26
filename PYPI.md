@@ -32,7 +32,9 @@ speccone scan . --backend lean --format html > review.html
 speccone scan . --backend auto --format sarif > speccone.sarif
 ```
 
-The Lean reader can follow proof dependencies through a supplied `lean4export` file. Automatic mode selects the software bridge when it finds Dafny or recognized Verus source. Run the relevant verifier separately.
+For a binder like `[C n]`, the Lean reader looks across imports for a matching local `instance`. A candidate tells you what a caller could supply. To inspect the proof term, pass a `lean4export` file or use [`--export auto`](https://github.com/formalaudit/speccone/blob/main/docs/README.md#export-a-trusted-lake-project) on a trusted Lake project. Lake can run project code.
+
+`--backend auto` selects the software bridge when it finds Dafny or recognized Verus source. Run the relevant verifier separately.
 
 ## Check a generated theorem
 

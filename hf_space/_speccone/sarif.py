@@ -52,12 +52,17 @@ def sarif(report, *, help_base_url: str | None = None):
             or evidence.get("operation")
             or finding["message"]
         )
+        instance = evidence.get("role") == "instance"
+        if instance:
+            clause = evidence["target"] + "/" + clause
         identity = "\n".join([finding["rule"], path, label, clause])
         results.append(
             {
                 "ruleId": "SpecCone/" + finding["rule"],
                 "level": finding["severity"],
-                "message": {"text": f"{label} — {RULES[finding['rule']]}"},
+                "message": {
+                    "text": f"{label} — {finding['message'] if instance else RULES[finding['rule']]}"
+                },
                 "locations": [{"physicalLocation": location}],
                 "partialFingerprints": {
                     "speccone/v1": hashlib.sha256(identity.encode()).hexdigest()
@@ -66,6 +71,7 @@ def sarif(report, *, help_base_url: str | None = None):
                     "roots": finding["roots"],
                     "origin": finding.get("origin", "source_guess"),
                     "declaration": label,
+                    **({"instance": evidence} if instance else {}),
                     "clauseFingerprint": hashlib.sha256(clause.encode()).hexdigest(),
                 },
             }
@@ -80,6 +86,15 @@ def sarif(report, *, help_base_url: str | None = None):
             "diagnostics": report["diagnostics"],
         },
     }
+    if "auto_export" in report:
+        run["properties"]["auto_export"] = report["auto_export"]
+    local = {
+        root: info["local_instances"]
+        for root, info in report["headlines"].items()
+        if "local_instances" in info
+    }
+    if local:
+        run["properties"]["local_instances"] = local
     return {
         "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
         "version": "2.1.0",

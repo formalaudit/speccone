@@ -12,9 +12,9 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-WHEEL = "speccone-1.0.0-py3-none-any.whl"
-SDIST = "speccone-1.0.0.tar.gz"
-INFO = "speccone-1.0.0.dist-info/"
+WHEEL = "speccone-1.1.0-py3-none-any.whl"
+SDIST = "speccone-1.1.0.tar.gz"
+INFO = "speccone-1.1.0.dist-info/"
 RAW = "https://raw.githubusercontent.com/formalaudit/speccone/main/docs/assets/"
 
 
@@ -43,7 +43,7 @@ def safe(name):
 
 def metadata(raw):
     headers = BytesParser().parsebytes(raw)
-    require(headers["Name"] == "speccone" and headers["Version"] == "1.0.0", "identity")
+    require(headers["Name"] == "speccone" and headers["Version"] == "1.1.0", "identity")
     require(headers["Description-Content-Type"] == "text/markdown", "description type")
     require(headers["License-Expression"] == "MIT", "license")
     description = raw.decode().split("\n\n", 1)[1].rstrip()
@@ -82,7 +82,7 @@ def main():
     with tarfile.open(DIST / SDIST) as archive:
         for entry in archive:
             safe(entry.name)
-            require(entry.name.split("/", 1)[0] == "speccone-1.0.0", entry.name)
+            require(entry.name.split("/", 1)[0] == "speccone-1.1.0", entry.name)
             if entry.isdir():
                 continue
             name = entry.name.split("/", 1)[1]

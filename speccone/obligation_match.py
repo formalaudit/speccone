@@ -17,7 +17,7 @@ def tokens(text):
     return TOKEN.findall(text)
 
 
-def _groups(ts):
+def argument_groups(ts):
     """Group balanced arguments while retaining their original spelling."""
     out = []
     i = 0
@@ -45,7 +45,7 @@ def binders(p, d):
     )
     out = []
     props = set()
-    for group in _groups(tokens(header)):
+    for group in argument_groups(tokens(header)):
         if group[0] not in ("(", "{", "[", "⦃"):
             return None
         if ":" in group:
@@ -137,7 +137,7 @@ def projection_path(p, root):
         budget -= 1
         if budget < 0 or not ts:
             return None
-        groups = _groups(ts)
+        groups = argument_groups(ts)
         if not groups:
             return None
         if len(groups) == 1 and ts[0] == "(":

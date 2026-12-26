@@ -242,6 +242,12 @@ class Decl:
     doc: str = ""
     included: tuple[str, ...] = ()
     aliases: tuple[tuple[str, str], ...] = ()
+    omitted: tuple[str, ...] = ()
+    scope: tuple[int, ...] = ()
+    scoped_names: tuple[str, ...] = ()
+    modifiers: tuple[str, ...] = ()
+    attributes: str = ""
+    hidden_names: tuple[str, ...] = ()
 
     @property
     def deps(self):
@@ -271,6 +277,8 @@ class Module:
     declarations: list[Decl] = field(default_factory=list)
     exports: list[tuple[str, str]] = field(default_factory=list)
     clean: str = ""
+    attributes: list[Decl] = field(default_factory=list)
+    reexports: set[str] = field(default_factory=set)
 
 
 DECLS = [
@@ -416,7 +424,9 @@ def parse_source(source: str, path: str = "Main.lean") -> Module:
     commands = list(COMMAND.finditer(text))
     scoped_opens = []
     aliases, scoped_aliases = [], []
-    included = set()
+    included, omitted = set(), set()
+    scope, scope_names, once_names = [], [], []
+    hidden, once_hidden = [], []
     one_command = None
     public = re.match(r"\s*module(?:[^\S\n]*\n|$)", text) is None
     for i, m in enumerate(commands):
@@ -428,21 +438,46 @@ def parse_source(source: str, path: str = "Main.lean") -> Module:
         first = text[start:end].split("\n", 1)[0].strip()
         arg = IDENT.match(first)
         if cmd == "import":
-            mod.imports.extend(n for n in IDENT.findall(first) if n not in {"all", "meta"})
+            names = [n for n in IDENT.findall(first) if n not in {"all", "meta"}]
+            mod.imports.extend(names)
+            if exposed:
+                mod.reexports.update(names)
         elif cmd in ("namespace", "section", "mutual"):
-            stack.append((ns, len(opens), len(context), len(aliases), included.copy(), public))
+            stack.append(
+                (
+                    ns,
+                    len(opens),
+                    len(context),
+                    len(aliases),
+                    included.copy(),
+                    omitted.copy(),
+                    len(scope_names),
+                    len(hidden),
+                    public,
+                )
+            )
+            scope.append(m.start())
             public = exposed
             if cmd == "namespace" and arg:
                 ns = ".".join(filter(None, (ns, arg[0])))
         elif cmd == "end":
             if stack:
-                ns, op, vc, ac, included, public = stack.pop()
+                ns, op, vc, ac, included, omitted, sc, hc, public = stack.pop()
+                scope.pop()
+                del scope_names[sc:]
+                del hidden[hc:]
                 del aliases[ac:]
                 del opens[op:]
                 del context[vc:]
-        elif cmd == "open" and not first.startswith("scoped "):
+        elif cmd == "open":
             scoped = bool(re.search(r"\bin\s*$", first))
-            if rename := re.fullmatch(rf"({ID})\s+renaming\s+(.+?)(?:\s+in)?", first):
+            if first.startswith("scoped "):
+                active = once_names if scoped else scope_names
+                active.extend(n for n in IDENT.findall(first[7:]) if n != "in")
+            elif only := re.fullmatch(rf"({ID})\s*\(([^()]+)\)(?:\s+in)?", first):
+                active = scoped_aliases if scoped else aliases
+                active.extend((n, only[1] + "." + n) for n in IDENT.findall(only[2]))
+            elif rename := re.fullmatch(rf"({ID})\s+renaming\s+(.+?)(?:\s+in)?", first):
                 active = scoped_aliases if scoped else aliases
                 for pair in rename[2].split(","):
                     if item := re.fullmatch(rf"\s*({ID})\s*(?:→|->)\s*({ID})\s*", pair):
@@ -450,19 +485,54 @@ def parse_source(source: str, path: str = "Main.lean") -> Module:
             else:
                 active = scoped_opens if scoped else opens
                 active.extend(IDENT.findall(re.split(r"\(|\b(?:hiding|in)\b", first)[0]))
+                if hide := re.fullmatch(rf"({ID})\s+hiding\s+(.+?)(?:\s+in)?", first):
+                    (once_hidden if scoped else hidden).extend(
+                        hide[1] + "." + n for n in IDENT.findall(hide[2])
+                    )
         elif cmd in ("include", "omit"):
-            names = IDENT.findall(text[start:end].strip())
+            names = [
+                " ".join(TOKEN.findall(x)) for x in re.findall(rf"\[[^\]]*\]|{ID}", text[start:end])
+            ]
             if names and names[-1] == "in":
                 names.pop()
                 if one_command is None:
-                    one_command = included.copy()
-                current = one_command
+                    one_command = (included.copy(), omitted.copy())
+                current, excluded = one_command
             else:
-                current = included
+                current, excluded = included, omitted
             if cmd == "include":
                 current.update(names)
+                excluded.difference_update(names)
             else:
                 current.difference_update(names)
+                excluded.update(names)
+        elif cmd == "attribute":
+            # Retain the registration site: visibility can differ from the def's.
+            mod.attributes.append(
+                Decl(
+                    "",
+                    cmd,
+                    path,
+                    line(start),
+                    line(end),
+                    ns,
+                    tuple(opens + scoped_opens),
+                    text[start:end].strip(),
+                    "",
+                    "",
+                    line(start),
+                    not exposed,
+                    aliases=tuple(aliases + scoped_aliases),
+                    scope=tuple(scope),
+                    scoped_names=tuple(scope_names + once_names),
+                    modifiers=tuple(mods),
+                    hidden_names=tuple(hidden + once_hidden),
+                )
+            )
+            once_hidden.clear()
+            once_names.clear()
+            scoped_opens.clear()
+            scoped_aliases.clear()
         elif cmd == "export" and arg:
             mod.exports.extend((ns, arg[0] + "." + x) for x in IDENT.findall(first[arg.end() :]))
         elif cmd in ("variable", "variables"):
@@ -503,8 +573,14 @@ def parse_source(source: str, path: str = "Main.lean") -> Module:
                 line(off + right),
                 not exposed,
                 context=tuple(context),
-                included=tuple(sorted(included if one_command is None else one_command)),
+                included=tuple(sorted(included if one_command is None else one_command[0])),
+                omitted=tuple(sorted(omitted if one_command is None else one_command[1])),
                 aliases=tuple(aliases + scoped_aliases),
+                scope=tuple(scope),
+                scoped_names=tuple(scope_names + once_names),
+                modifiers=tuple(mods),
+                attributes=text[m.start() : m.start("mod")].strip(),
+                hidden_names=tuple(hidden + once_hidden),
             )
             # Retain only adjacent documentation for optional paper alignment.
             # It never contributes tokens, dependencies or a proof of coverage.
@@ -526,6 +602,8 @@ def parse_source(source: str, path: str = "Main.lean") -> Module:
             elif cmd == "inductive":
                 d.constructors = re.findall(rf"\|\s*({SEG})", body)
             mod.declarations.append(d)
+            once_hidden.clear()
+            once_names.clear()
             scoped_opens.clear()
             scoped_aliases.clear()
             one_command = None
@@ -586,9 +664,9 @@ class Project:
                     self.symbols[base + "." + sub].append(d.name)
         if not self.decls:
             self.diagnostics.append("No recognized declarations")
-        self.imports = {}
+        self.imports, reexports = {}, {}
         for p, mod in self.modules.items():
-            direct = set()
+            direct, reexports[p] = set(), set()
             for name in mod.imports:
                 targets = paths.get(name, [])
                 # Some distribution mirrors flatten Foo/Bar.lean next to Foo.lean.
@@ -596,10 +674,14 @@ class Project:
                     targets = paths.get(name.split(".")[-1], [])
                 if len(targets) == 1:
                     direct.add(targets[0])
+                    if name in mod.reexports:
+                        reexports[p].add(targets[0])
                 elif len(targets) > 1:
                     self.diagnostics.append(f"Ambiguous import {name} in {p}")
             self.imports[p] = direct
-        self.visible = {p: closure([p], self.imports.__getitem__) for p in self.modules}
+        self.visible = {
+            p: {p} | closure(self.imports[p], reexports.__getitem__) for p in self.modules
+        }
         self.exports = set()
         for p, mod in self.modules.items():
             for ns, sym in mod.exports:
@@ -614,6 +696,13 @@ class Project:
                         self.symbols[(ns + "." if ns else "") + sym.split(".")[-1]].extend(matches)
                         break
         self._tails = {s.rsplit(".", 1)[-1] for s in self.symbols}
+        self.instances = None
+        if any(d.kind == "class" or "class" in d.attributes for d in self.decls.values()) or any(
+            "class" in a.signature for m in self.modules.values() for a in m.attributes
+        ):
+            from .instance_index import InstanceIndex
+
+            self.instances = InstanceIndex(self)
         predicates = {
             n.rsplit(".", 1)[-1]
             for n, d in self.decls.items()
@@ -641,11 +730,15 @@ class Project:
             d.value_deps = self.refs(d, d.body, bound)
             if d.record or d.kind == "inductive":
                 d.type_deps.update(d.value_deps)
+        if self.instances:
+            self.instances.build()
         self.headlines = self._roots()
 
     def section_context(self, d):
         if not d.context:
             return ""
+        if self.instances and any("[" in v for v in d.context):
+            return self.instances.section_context(d)
         keys = set(IDENT.findall(d.signature + (" " + d.body if not d.theorem else "")))
         if d.theorem:
             keys.update(d.included)
@@ -661,7 +754,7 @@ class Project:
         aliases = [real for local, real in d.aliases if local == ident] if d.aliases else ()
         if not aliases and ident.rsplit(".", 1)[-1] not in self._tails:
             return None
-        key = (d.file, d.namespace, d.opens, d.aliases, ident)
+        key = (d.file, d.namespace, d.opens, d.aliases, d.hidden_names, ident)
         if key in self._resolution:
             return self._resolution[key]
         prefixes = _prefixes(d.namespace)
@@ -672,7 +765,14 @@ class Project:
         if aliases:
             candidates.extend(tuple(pre + sym for sym in aliases) for pre in prefixes)
         if d.opens and not key[-1].startswith("_root_."):
-            candidates.append(tuple(pre + ns + "." + ident for ns in d.opens for pre in prefixes))
+            candidates.append(
+                tuple(
+                    pre + ns + "." + ident
+                    for ns in d.opens
+                    for pre in prefixes
+                    if ns + "." + ident not in d.hidden_names
+                )
+            )
         found = None
         for group in candidates:
             matches = {
@@ -751,10 +851,13 @@ class Project:
             self.diagnostics.append("No public theorem roots found")
         return sorted(roots)
 
-    def cone(self, root: str, semantic=False) -> set[str]:
+    def cone(self, root: str, semantic=False, *, candidates=True) -> set[str]:
         def edges(n):
             d = self.decls[n]
-            return d.type_deps if semantic and d.theorem else d.deps
+            explicit = d.type_deps if semantic and d.theorem else d.deps
+            if candidates and self.instances and n in self.instances.edges:
+                return explicit | self.instances.edges[n]
+            return explicit
 
         return closure([root], edges)
 

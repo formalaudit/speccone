@@ -30,6 +30,9 @@ def dossier(engine, report, root, full=False):
         keep.update(reachable)
     items = []
     ir = engine.ir
+    edges = p.instances.edges if p.instances else {}
+    candidate_edges = {n: sorted(edges[n]) for n in sorted(reachable & edges.keys())}
+    candidates = edges.get(root, set())
     for n in sorted(keep, key=lambda k: (p.decls[k].file, p.decls[k].line)):
         d = p.decls[n]
         entry = {
@@ -45,6 +48,10 @@ def dossier(engine, report, root, full=False):
             "source": d.source,
             "role": "statement" if n in spec else "construction" if n in witnesses else "proof",
         }
+        if n in candidates:
+            entry["instance_candidate"] = True
+            if n not in engine.explicit_cones[root]:
+                entry["role"] = "instance_candidate"
         if d.fields:
             entry["fields"] = [asdict(f) for f in d.fields]
             entry["parents"] = list(d.parents)
@@ -59,15 +66,19 @@ def dossier(engine, report, root, full=False):
         "root": root,
         "snapshot_id": report.get("ledger", {}).get("snapshot_id"),
         "source_edges": {n: sorted(p.decls[n].deps) for n in sorted(reachable)},
+        **({"instance_candidate_edges": candidate_edges} if candidate_edges else {}),
         "export_edges": list(ir.provenance_edges(root)) if ir and root in ir.decls else None,
         "flow": engine.flows.get(root),
         "mode": report["mode"],
+        **({"auto_export": report["auto_export"]} if "auto_export" in report else {}),
         "full_bodies": full,
         "summary": report["headlines"][root],
         "findings": evidence,
         "semantic_closure": sorted(spec),
         "local_closure": sorted(reachable),
-        "local_edges": {n: sorted(p.decls[n].deps) for n in sorted(reachable)},
+        "local_edges": {
+            n: sorted(p.decls[n].deps | edges.get(n, set())) for n in sorted(reachable)
+        },
         "proof_bodies_omitted": sorted(reachable - keep),
         "declarations": items,
         "imports": {f: p.modules[f].imports for f in sorted({x["file"] for x in items})},

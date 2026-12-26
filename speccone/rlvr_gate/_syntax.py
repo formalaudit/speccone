@@ -181,14 +181,14 @@ def strip_parens(ts: Tokens) -> Tokens:
     return ts
 
 
-def binders(header: Tokens) -> tuple[tuple[str, Tokens], ...]:
+def binders(header: Tokens, *, skip_instances=False) -> tuple[tuple[str, Tokens], ...]:
     result = []
     i = 0
     while i < len(header) and header[i] in OPEN:
         j = close_at(header, i)
         block = header[i + 1 : j]
         k = outside(block, {":"})
-        if k < len(block):
+        if k < len(block) and not (skip_instances and header[i] == "["):
             typ = block[k + 1 :]
             result.extend((x, typ) for x in block[:k])
         i = j + 1

@@ -11,7 +11,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WHEEL = ROOT / "dist/speccone-1.0.0-py3-none-any.whl"
+WHEEL = ROOT / "dist/speccone-1.1.0-py3-none-any.whl"
 VERSIONS = [
     "v1_smuggled_fail",
     "v2_repaired_pass",
@@ -71,7 +71,7 @@ def smoke(runtime):
         )
         cli = venv / "bin/speccone"
         version = call(cli, "--version").strip()
-        assert version == "1.0.0"
+        assert version == "1.1.0"
         print(call(python, "--version").strip(), "speccone --version", version, flush=True)
         imports = call(
             python,
