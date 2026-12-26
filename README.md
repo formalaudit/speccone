@@ -1,3 +1,5 @@
+[English](README.md) · [简体中文](README.zh-CN.md) · [![CI](https://github.com/formalaudit/speccone/actions/workflows/ci.yml/badge.svg)](https://github.com/formalaudit/speccone/actions/workflows/ci.yml) · [![DOI](https://img.shields.io/badge/Paper-10.5281%2Fzenodo.25654682-006C70.svg)](https://doi.org/10.5281/zenodo.25654682)
+
 # SpecCone · Lean 4 proof audit
 
 **Lean 4 says zero axioms. Who actually proved the bound?**
@@ -114,7 +116,7 @@ The [12 authored pairs](SOFTWARE_BRIDGE_BENCHMARK.md) produced one finding per e
 
 ### Read-only GitHub Actions
 
-After the release tag is public, a caller can attach SARIF 2.1.0 to a pull request run with this job.
+A caller can attach SARIF 2.1.0 to a pull request run with this job.
 
 ```yaml
 name: SpecCone
@@ -168,5 +170,9 @@ On 128 held-out Split A P0 obligations, the theorem alone retained every cited L
 ![Evidence retained per obligation and compression per root on the held-out Split A panel.](docs/assets/cone_retention_and_compression.svg)
 
 [PaperSpecDrift-Bench](https://github.com/formalaudit/paperspecdrift-bench) includes Split C, a **controlled regression suite** of 160 Lean projects. We developed the scope rules on these examples. With the claim and coverage note, `scope` separated 40/40 disclosure pairs. With Lean alone it separated 0/40. [Protocol and limitations](docs/dataset.md)
+
+## Paper
+
+Qian Peng and Peiwei Wu (2026). *Proof Repair or a Narrower Claim? Auditing Lean 4 Revisions*. Zenodo preprint, [doi:10.5281/zenodo.25654682](https://doi.org/10.5281/zenodo.25654682) ([PDF and source archive](https://zenodo.org/records/25654682)).
 
 [Documentation](docs/README.md) · [Trust boundaries](docs/threat-model.md) · [Contributing](CONTRIBUTING.md) · [Cite SpecCone](CITATION.cff) · [MIT](LICENSE)
