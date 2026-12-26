@@ -38,7 +38,7 @@ jobs:
       - name: Prepare Lean export and native parity tests
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y elan libsimdjson-dev zlib1g-dev libssl-dev
+          sudo apt-get install -y elan libsimdjson-dev zlib1g-dev
           elan default leanprover/lean4:v4.36.0
           test -x "$(lean --print-prefix)/bin/leanexport"
           python -m speccone build-native

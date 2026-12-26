@@ -40,8 +40,6 @@ def build():
     if sys.platform == "darwin" and Path("/opt/homebrew/include/simdjson.h").is_file():
         flags.extend(["-I/opt/homebrew/include", "-L/opt/homebrew/lib"])
     flags.extend([str(SOURCE), "-lsimdjson", "-lz"])
-    if sys.platform != "darwin":
-        flags.append("-lcrypto")
     with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
         out = Path(tmp) / "ir-walk"
         run = subprocess.run([compiler, *flags, "-o", str(out)], capture_output=True, text=True)
@@ -143,7 +141,8 @@ def load(path):
             raise ValueError("native IR time limit") from exc
         elapsed = time.perf_counter() - start
         if run.returncode:
-            raise ValueError("Invalid native export: " + run.stderr.decode(errors="replace")[-500:])
+            err = run.stderr.decode(errors="replace")[-500:].strip()
+            raise ValueError(f"Invalid native export: {err or f'exit status {run.returncode}'}")
         stats = json.loads(run.stdout)
         ir.native_stats = dict(stats, wall_s=elapsed)
         n = stats["expressions"]
