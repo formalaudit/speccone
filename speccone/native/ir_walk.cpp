@@ -1,6 +1,5 @@
 // Single-thread scanner for lean4export 3.1.0. This is a term traversal, never
 // a checker.
-#include <simdjson.h>
 #include <zlib.h>
 #include <algorithm>
 #include <array>
@@ -108,10 +107,330 @@ static void hashfinal(unsigned char out[32], Hash *h) {
     out[4 * i + 3] = static_cast<unsigned char>(h->s[i]);
   }
 }
-using E = simdjson::dom::element;
 using U = uint32_t;
 using L = uint64_t;
 const U NA = UINT32_MAX;
+
+// Arena-backed strict RFC 8259 JSON DOM parser (zero external dependencies).
+struct JVal {
+  enum Kind : unsigned char { Null, Bool, Uint, Num, Str, Arr, Obj };
+  Kind kind = Null;
+  U off = 0, len = 0;
+  L u = 0;
+};
+struct JField {
+  U koff = 0, klen = 0, val = 0;
+};
+struct JParser {
+  vector<JVal> vals;
+  vector<U> elems;
+  vector<JField> fields;
+  string strbuf;
+  const char *s = nullptr;
+  size_t n = 0, i = 0;
+
+  void reset(const char *p, size_t len) {
+    vals.clear();
+    elems.clear();
+    fields.clear();
+    strbuf.clear();
+    s = p;
+    n = len;
+    i = 0;
+  }
+  void ws() {
+    while (i < n && (s[i] == ' ' || s[i] == '\t' || s[i] == '\r' || s[i] == '\n'))
+      ++i;
+  }
+  unsigned hex4() {
+    if (i + 4 > n)
+      throw runtime_error("json escape");
+    unsigned v = 0;
+    for (int k = 0; k < 4; ++k) {
+      char c = s[i++];
+      v <<= 4;
+      if (c >= '0' && c <= '9')
+        v |= unsigned(c - '0');
+      else if (c >= 'a' && c <= 'f')
+        v |= unsigned(c - 'a' + 10);
+      else if (c >= 'A' && c <= 'F')
+        v |= unsigned(c - 'A' + 10);
+      else
+        throw runtime_error("json hex");
+    }
+    return v;
+  }
+  void appendUtf8(unsigned cp) {
+    if (cp <= 0x7F)
+      strbuf.push_back(char(cp));
+    else if (cp <= 0x7FF) {
+      strbuf.push_back(char(0xC0 | (cp >> 6)));
+      strbuf.push_back(char(0x80 | (cp & 0x3F)));
+    } else if (cp <= 0xFFFF) {
+      strbuf.push_back(char(0xE0 | (cp >> 12)));
+      strbuf.push_back(char(0x80 | ((cp >> 6) & 0x3F)));
+      strbuf.push_back(char(0x80 | (cp & 0x3F)));
+    } else {
+      strbuf.push_back(char(0xF0 | (cp >> 18)));
+      strbuf.push_back(char(0x80 | ((cp >> 12) & 0x3F)));
+      strbuf.push_back(char(0x80 | ((cp >> 6) & 0x3F)));
+      strbuf.push_back(char(0x80 | (cp & 0x3F)));
+    }
+  }
+  pair<U, U> parseRawStr() {
+    if (i >= n || s[i] != '"')
+      throw runtime_error("json string");
+    ++i;
+    U start = U(strbuf.size());
+    while (i < n) {
+      unsigned char c = static_cast<unsigned char>(s[i++]);
+      if (c == '"')
+        return {start, U(strbuf.size()) - start};
+      if (c < 0x20)
+        throw runtime_error("json control");
+      if (c != '\\') {
+        strbuf.push_back(char(c));
+        continue;
+      }
+      if (i >= n)
+        throw runtime_error("json escape");
+      char e = s[i++];
+      switch (e) {
+      case '"': strbuf.push_back('"'); break;
+      case '\\': strbuf.push_back('\\'); break;
+      case '/': strbuf.push_back('/'); break;
+      case 'b': strbuf.push_back('\b'); break;
+      case 'f': strbuf.push_back('\f'); break;
+      case 'n': strbuf.push_back('\n'); break;
+      case 'r': strbuf.push_back('\r'); break;
+      case 't': strbuf.push_back('\t'); break;
+      case 'u': {
+        unsigned cp = hex4();
+        if (cp >= 0xD800 && cp <= 0xDBFF) {
+          if (i + 2 > n || s[i] != '\\' || s[i + 1] != 'u')
+            throw runtime_error("json surrogate");
+          i += 2;
+          unsigned lo = hex4();
+          if (lo < 0xDC00 || lo > 0xDFFF)
+            throw runtime_error("json surrogate");
+          cp = 0x10000u + ((cp - 0xD800u) << 10) + (lo - 0xDC00u);
+        } else if (cp >= 0xDC00 && cp <= 0xDFFF) {
+          throw runtime_error("json surrogate");
+        }
+        appendUtf8(cp);
+        break;
+      }
+      default:
+        throw runtime_error("json escape");
+      }
+    }
+    throw runtime_error("json unterminated string");
+  }
+  U parseVal(int depth) {
+    if (depth > 64)
+      throw runtime_error("json depth");
+    ws();
+    if (i >= n)
+      throw runtime_error("json eof");
+    char c = s[i];
+    if (c == '{') {
+      ++i;
+      ws();
+      vector<JField> local;
+      if (i < n && s[i] == '}') {
+        ++i;
+      } else {
+        while (true) {
+          ws();
+          auto [koff, klen] = parseRawStr();
+          ws();
+          if (i >= n || s[i] != ':')
+            throw runtime_error("json colon");
+          ++i;
+          U v = parseVal(depth + 1);
+          local.push_back({koff, klen, v});
+          ws();
+          if (i >= n)
+            throw runtime_error("json object");
+          if (s[i] == '}') {
+            ++i;
+            break;
+          }
+          if (s[i] != ',')
+            throw runtime_error("json comma");
+          ++i;
+        }
+      }
+      U off = U(fields.size());
+      for (const auto &f : local)
+        fields.push_back(f);
+      U id = U(vals.size());
+      vals.push_back({JVal::Obj, off, U(local.size()), 0});
+      return id;
+    }
+    if (c == '[') {
+      ++i;
+      ws();
+      vector<U> local;
+      if (i < n && s[i] == ']') {
+        ++i;
+      } else {
+        while (true) {
+          local.push_back(parseVal(depth + 1));
+          ws();
+          if (i >= n)
+            throw runtime_error("json array");
+          if (s[i] == ']') {
+            ++i;
+            break;
+          }
+          if (s[i] != ',')
+            throw runtime_error("json comma");
+          ++i;
+        }
+      }
+      U off = U(elems.size());
+      for (U v : local)
+        elems.push_back(v);
+      U id = U(vals.size());
+      vals.push_back({JVal::Arr, off, U(local.size()), 0});
+      return id;
+    }
+    if (c == '"') {
+      auto [off, len] = parseRawStr();
+      U id = U(vals.size());
+      vals.push_back({JVal::Str, off, len, 0});
+      return id;
+    }
+    if (c == 't' && i + 4 <= n && memcmp(s + i, "true", 4) == 0) {
+      i += 4;
+      U id = U(vals.size());
+      vals.push_back({JVal::Bool, 0, 0, 1});
+      return id;
+    }
+    if (c == 'f' && i + 5 <= n && memcmp(s + i, "false", 5) == 0) {
+      i += 5;
+      U id = U(vals.size());
+      vals.push_back({JVal::Bool, 0, 0, 0});
+      return id;
+    }
+    if (c == 'n' && i + 4 <= n && memcmp(s + i, "null", 4) == 0) {
+      i += 4;
+      U id = U(vals.size());
+      vals.push_back({JVal::Null, 0, 0, 0});
+      return id;
+    }
+    if (c == '-' || (c >= '0' && c <= '9')) {
+      bool neg = false, isFloat = false, overflow = false;
+      if (c == '-') {
+        neg = true;
+        ++i;
+        if (i >= n || s[i] < '0' || s[i] > '9')
+          throw runtime_error("json number");
+      }
+      L u = 0;
+      if (s[i] == '0') {
+        ++i;
+      } else {
+        while (i < n && s[i] >= '0' && s[i] <= '9') {
+          unsigned d = unsigned(s[i++] - '0');
+          if (!neg && !overflow) {
+            if (u > (UINT64_MAX - d) / 10)
+              overflow = true;
+            else
+              u = u * 10 + d;
+          }
+        }
+      }
+      if (i < n && s[i] == '.') {
+        isFloat = true;
+        ++i;
+        if (i >= n || s[i] < '0' || s[i] > '9')
+          throw runtime_error("json number");
+        while (i < n && s[i] >= '0' && s[i] <= '9')
+          ++i;
+      }
+      if (i < n && (s[i] == 'e' || s[i] == 'E')) {
+        isFloat = true;
+        ++i;
+        if (i < n && (s[i] == '+' || s[i] == '-'))
+          ++i;
+        if (i >= n || s[i] < '0' || s[i] > '9')
+          throw runtime_error("json number");
+        while (i < n && s[i] >= '0' && s[i] <= '9')
+          ++i;
+      }
+      U id = U(vals.size());
+      if (!neg && !isFloat && !overflow)
+        vals.push_back({JVal::Uint, 0, 0, u});
+      else
+        vals.push_back({JVal::Num, 0, 0, 0});
+      return id;
+    }
+    throw runtime_error("json token");
+  }
+  U parseLine(const char *p, size_t len) {
+    reset(p, len);
+    U root = parseVal(0);
+    ws();
+    if (i != n)
+      throw runtime_error("json trailing");
+    return root;
+  }
+  string_view view(U off, U len) const { return string_view(strbuf.data() + off, len); }
+};
+static JParser jp;
+struct E {
+  U id = NA;
+  const JVal &v() const { return jp.vals[id]; }
+  bool is_array() const { return v().kind == JVal::Arr; }
+  bool is_object() const { return v().kind == JVal::Obj; }
+  bool is_null() const { return v().kind == JVal::Null; }
+  L get_uint64() const {
+    if (v().kind != JVal::Uint)
+      throw runtime_error("json uint");
+    return v().u;
+  }
+  string_view get_string() const {
+    if (v().kind != JVal::Str)
+      throw runtime_error("json string");
+    return jp.view(v().off, v().len);
+  }
+  size_t obj_size() const {
+    if (v().kind != JVal::Obj)
+      throw runtime_error("json object");
+    return v().len;
+  }
+  bool find(string_view key, E &out) const {
+    if (v().kind != JVal::Obj)
+      throw runtime_error("json object");
+    for (U k = v().off, stop = v().off + v().len; k < stop; ++k) {
+      if (jp.view(jp.fields[k].koff, jp.fields[k].klen) == key) {
+        out = E{jp.fields[k].val};
+        return true;
+      }
+    }
+    return false;
+  }
+  E req(string_view key) const {
+    E out;
+    if (!find(key, out))
+      throw runtime_error("missing field");
+    return out;
+  }
+  const U *arr_begin() const {
+    if (v().kind != JVal::Arr)
+      throw runtime_error("json array");
+    return jp.elems.data() + v().off;
+  }
+  const U *arr_end() const { return arr_begin() + v().len; }
+  const JField *obj_begin() const {
+    if (v().kind != JVal::Obj)
+      throw runtime_error("json object");
+    return jp.fields.data() + v().off;
+  }
+  const JField *obj_end() const { return obj_begin() + v().len; }
+};
 enum Kind { Val, Var, Con, App, Lam, Pi, Let, Proj, Meta };
 struct Node {
   unsigned char tag = 0;
@@ -165,40 +484,42 @@ static void listOut(ostream &f, const vector<U> &v) {
 }
 static void rejectDuplicates(E e) {
   if (e.is_array()) {
-    for (auto v : e.get_array().value())
-      rejectDuplicates(v);
+    for (const U *p = e.arr_begin(); p != e.arr_end(); ++p)
+      rejectDuplicates(E{*p});
     return;
   }
   if (!e.is_object())
     return;
   array<string_view, 32> keys;
   size_t count = 0;
-  for (auto f : e.get_object().value()) {
+  for (const JField *f = e.obj_begin(); f != e.obj_end(); ++f) {
+    string_view k = jp.view(f->koff, f->klen);
     if (count >= keys.size())
       throw runtime_error("oversized expression object");
     for (size_t j = 0; j < count; ++j)
-      if (keys[j] == f.key)
+      if (keys[j] == k)
         throw runtime_error("duplicate JSON key");
-    keys[count++] = f.key;
-    if (f.value.is_object() || f.value.is_array())
-      rejectDuplicates(f.value);
+    keys[count++] = k;
+    E val{f->val};
+    if (val.is_object() || val.is_array())
+      rejectDuplicates(val);
   }
 }
 static L record = 0;
 U num(E e) {
-  uint64_t v = e.get_uint64().value();
+  uint64_t v = e.get_uint64();
   if (v >= NA)
     throw runtime_error("index");
   return U(v);
 }
-U at(E e, const char *s) { return num(e[s].value()); }
+U at(E e, const char *s) { return num(e.req(s)); }
 void adddecl(E x, string k) {
   U n = at(x, "name");
   Decl d{n, at(x, "type"), NA, k, {}};
   if (k == "thm" || k == "def" || k == "opaque") {
-    auto v = x["value"];
-    if (v.error() != simdjson::NO_SUCH_FIELD && !v.value().is_null())
-      d.v = num(v.value());
+    E v;
+    if (x.find("value", v) && !v.is_null())
+      d.v = num(v);
   }
   if (k == "inductive")
     inductive.insert(n);
@@ -209,8 +530,9 @@ void adddecl(E x, string k) {
   }
   if (k == "rec") {
     recursor.insert(n);
-    for (E y : x["rules"].get_array().value())
-      d.rules.push_back(at(y, "rhs"));
+    E rules = x.req("rules");
+    for (const U *p = rules.arr_begin(); p != rules.arr_end(); ++p)
+      d.rules.push_back(at(E{*p}, "rhs"));
   }
   if (n >= names.size() || d.t >= ns.size() || (d.v != NA && d.v >= ns.size()))
     throw runtime_error("declaration");
@@ -225,20 +547,22 @@ void row(E r) {
   E e;
   U ie = NA, in = NA, il = NA;
   rejectDuplicates(r);
-  if (r.get_object().value().size() > 2)
+  if (r.obj_size() > 2)
     throw runtime_error("ambiguous fields");
-  for (auto f : r.get_object().value()) {
-    if (f.key == "ie")
-      ie = num(f.value);
-    else if (f.key == "in")
-      in = num(f.value);
-    else if (f.key == "il")
-      il = num(f.value);
+  for (const JField *f = r.obj_begin(); f != r.obj_end(); ++f) {
+    string_view fk = jp.view(f->koff, f->klen);
+    E fv{f->val};
+    if (fk == "ie")
+      ie = num(fv);
+    else if (fk == "in")
+      in = num(fv);
+    else if (fk == "il")
+      il = num(fv);
     else {
       if (!k.empty())
         throw runtime_error("ambiguous record");
-      k = f.key;
-      e = f.value;
+      k = fk;
+      e = fv;
     }
   }
   if (k.empty() || (ie != NA) + (in != NA) + (il != NA) > 1 ||
@@ -273,8 +597,9 @@ void row(E r) {
       x.a = at(e, "name");
       if (!x.a || x.a >= names.size())
         throw runtime_error("name");
-      for (E u : e["us"].get_array().value()) {
-        if (num(u) >= levels)
+      E us = e.req("us");
+      for (const U *p = us.arr_begin(); p != us.arr_end(); ++p) {
+        if (num(E{*p}) >= levels)
           throw runtime_error("constant level");
         extra = true;
       }
@@ -299,7 +624,7 @@ void row(E r) {
       if (x.k == Let)
         x.d = at(e, "value");
       else {
-        auto info = e["binderInfo"].get_string().value();
+        auto info = e.req("binderInfo").get_string();
         if (info != "default" && info != "implicit" &&
             info != "strictImplicit" && info != "instImplicit")
           throw runtime_error("binderInfo");
@@ -309,7 +634,7 @@ void row(E r) {
       x.tag = 10;
       x.k = Meta;
       x.a = at(e, "expr");
-      e["data"].value();
+      (void)e.req("data");
       extra = true;
     } else if (k == "sort") {
       x.tag = 1;
@@ -318,7 +643,7 @@ void row(E r) {
         throw runtime_error("sort level");
     } else if (k == "natVal" || k == "strVal") {
       x.tag = k == "natVal" ? 8 : 9;
-      auto val = e.get_string().value();
+      auto val = e.get_string();
       if (x.tag == 8 && (val.empty() || val.find_first_not_of("0123456789") !=
                                             string_view::npos))
         throw runtime_error("literal");
@@ -360,25 +685,26 @@ void row(E r) {
     if (!n.empty())
       n += '.';
     if (k == "str") {
-      string_view leaf = e["str"].get_string().value();
+      string_view leaf = e.req("str").get_string();
       if (leaf.find('.') != string_view::npos)
         n += "«" + string(leaf) + "»";
       else
         n += leaf;
     } else if (k == "num")
-      n += to_string(e["i"].get_uint64().value());
+      n += to_string(e.req("i").get_uint64());
     else
       throw runtime_error("name kind");
     names.push_back(std::move(n));
   } else if (k == "inductive") {
-    for (E y : e["types"].get_array().value())
-      adddecl(y, "inductive");
-    for (E y : e["ctors"].get_array().value())
-      adddecl(y, "ctor");
-    for (E y : e["recs"].get_array().value())
-      adddecl(y, "rec");
+    E ts = e.req("types"), cs = e.req("ctors"), rs = e.req("recs");
+    for (const U *p = ts.arr_begin(); p != ts.arr_end(); ++p)
+      adddecl(E{*p}, "inductive");
+    for (const U *p = cs.arr_begin(); p != cs.arr_end(); ++p)
+      adddecl(E{*p}, "ctor");
+    for (const U *p = rs.arr_begin(); p != rs.arr_end(); ++p)
+      adddecl(E{*p}, "rec");
   } else if (k == "meta") {
-    if (e["format"]["version"].get_string().value() != "3.1.0")
+    if (e.req("format").req("version").get_string() != "3.1.0")
       throw runtime_error("format");
   } else if (k == "def" || k == "thm" || k == "opaque" || k == "axiom" ||
              k == "quot")
@@ -697,9 +1023,8 @@ int main(int argc, char **argv) {
     using clk = chrono::steady_clock;
     auto t0 = clk::now();
     const size_t cap = 1 << 21;
-    vector<char> buf(cap + simdjson::SIMDJSON_PADDING);
+    vector<char> buf(cap);
     size_t keep = 0;
-    simdjson::dom::parser parser;
     ns.reserve(65536);
     L size = 0;
     while (true) {
@@ -721,7 +1046,7 @@ int main(int argc, char **argv) {
           throw runtime_error("blank line");
         ++record;
         raw = string_view(p, stop - p);
-        row(parser.parse(p, size_t(stop - p), true).value());
+        row(E{jp.parseLine(p, size_t(stop - p))});
         p = stop == end ? end : stop + 1;
       }
       keep = end - p;
@@ -761,10 +1086,15 @@ int main(int argc, char **argv) {
     if (stats.unbound)
       throw runtime_error("unbound bvar");
     auto t2 = clk::now();
-    cout << "{\"raw_sha256\":\"";
-    for (auto b : bytes)
-      printf("%02x", b);
-    cout << "\",\"raw_bytes\":" << size << ",\"records\":" << record
+    static const char HEX[] = "0123456789abcdef";
+    string hex;
+    hex.reserve(64);
+    for (auto b : bytes) {
+      hex.push_back(HEX[b >> 4]);
+      hex.push_back(HEX[b & 15]);
+    }
+    cout << "{\"raw_sha256\":\"" << hex
+         << "\",\"raw_bytes\":" << size << ",\"records\":" << record
          << ",\"expressions\":" << ns.size()
          << ",\"declarations\":" << ds.size()
          << ",\"parse_s\":" << chrono::duration<double>(t1 - t0).count()

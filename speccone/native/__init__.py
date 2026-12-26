@@ -6,11 +6,9 @@ import hashlib
 import json
 import os
 import platform
-import shlex
 import shutil
 import struct
 import subprocess
-import sys
 import tempfile
 import time
 from array import array
@@ -31,40 +29,13 @@ def binary():
     )
 
 
-def _simdjson_flags():
-    pkg = shutil.which("pkg-config")
-    if pkg:
-        env = dict(os.environ)
-        if sys.platform == "darwin" and Path("/opt/homebrew/lib/pkgconfig").is_dir():
-            cur = env.get("PKG_CONFIG_PATH", "")
-            env["PKG_CONFIG_PATH"] = (
-                f"/opt/homebrew/lib/pkgconfig:{cur}" if cur else "/opt/homebrew/lib/pkgconfig"
-            )
-        probe = subprocess.run(
-            [pkg, "--cflags", "--libs", "simdjson"], capture_output=True, text=True, env=env
-        )
-        if probe.returncode == 0 and probe.stdout.strip():
-            return shlex.split(probe.stdout)
-    out = []
-    if sys.platform == "darwin" and Path("/opt/homebrew/include/simdjson.h").is_file():
-        out.extend(["-I/opt/homebrew/include", "-L/opt/homebrew/lib"])
-    out.append("-lsimdjson")
-    return out
-
-
 def build():
     target = binary()
     target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     compiler = shutil.which(os.environ.get("CXX", "c++"))
     if not compiler:
         raise ValueError("C++17 compiler unavailable")
-    flags = ["-std=c++17", "-O3", "-DNDEBUG"]
-    if sys.platform != "darwin":
-        flags.append("-pthread")
-    simd = _simdjson_flags()
-    cflags = [f for f in simd if not f.startswith(("-l", "-L", "-Wl"))]
-    ldflags = [f for f in simd if f.startswith(("-l", "-L", "-Wl"))]
-    cmd = [compiler, *flags, *cflags, str(SOURCE), *ldflags, "-lz"]
+    cmd = [compiler, "-std=c++17", "-O3", "-DNDEBUG", str(SOURCE), "-lz"]
     with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
         out = Path(tmp) / "ir-walk"
         run = subprocess.run([*cmd, "-o", str(out)], capture_output=True, text=True)
