@@ -3,7 +3,7 @@
 [![CI](https://github.com/formalaudit/speccone/actions/workflows/ci.yml/badge.svg)](https://github.com/formalaudit/speccone/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/speccone.svg)](https://pypi.org/project/speccone/)
 [![DOI](https://img.shields.io/badge/Paper-10.5281%2Fzenodo.25654681-006C70.svg)](https://doi.org/10.5281/zenodo.25654681)
-[![HF Space](https://img.shields.io/badge/Demo-Hugging%20Face%20Space-FFD21E.svg)](https://huggingface.co/spaces/QianPeng01/speccone)
+[![HF Space](https://img.shields.io/badge/Demo-Hugging%20Face%20Space-FFD21E.svg)](https://huggingface.co/spaces/QianPeng01/speccone-lean4-proof-audit)
 [简体中文](README.zh-CN.md)
 
 **Lean reports zero axioms. Did the caller supply the proof?** SpecCone traces a theorem back to its assumptions and shows what changed between revisions.
@@ -12,7 +12,7 @@
 pip install speccone && speccone demo
 ```
 
-[**Try the live demo**](https://huggingface.co/spaces/QianPeng01/speccone) · Run once with `uvx speccone demo` · Python 3.10+
+[**Try the live demo**](https://huggingface.co/spaces/QianPeng01/speccone-lean4-proof-audit) · Run once with `uvx speccone demo` · Python 3.10+
 
 ![Four proofs of n ≤ n + 1. Only the second builds the bound at n.](docs/assets/hero_4way_revision.svg)
 

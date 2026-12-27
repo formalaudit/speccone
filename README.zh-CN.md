@@ -3,7 +3,7 @@
 [![CI](https://github.com/formalaudit/speccone/actions/workflows/ci.yml/badge.svg)](https://github.com/formalaudit/speccone/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/speccone.svg)](https://pypi.org/project/speccone/)
 [![DOI](https://img.shields.io/badge/Paper-10.5281%2Fzenodo.25654681-006C70.svg)](https://doi.org/10.5281/zenodo.25654681)
-[![HF Space](https://img.shields.io/badge/Demo-Hugging%20Face%20Space-FFD21E.svg)](https://huggingface.co/spaces/QianPeng01/speccone)
+[![HF Space](https://img.shields.io/badge/Demo-Hugging%20Face%20Space-FFD21E.svg)](https://huggingface.co/spaces/QianPeng01/speccone-lean4-proof-audit)
 [English](README.md)
 
 **Lean 显示“不依赖任何公理”。证明会不会是调用者传进来的？** SpecCone 追溯定理用到的前提，帮你看清两版证明之间的差别。
@@ -12,7 +12,7 @@
 pip install speccone && speccone demo
 ```
 
-[**在线试用**](https://huggingface.co/spaces/QianPeng01/speccone) · 也可以用 `uvx speccone demo` 直接运行 · Python 3.10+
+[**在线试用**](https://huggingface.co/spaces/QianPeng01/speccone-lean4-proof-audit) · 也可以用 `uvx speccone demo` 直接运行 · Python 3.10+
 
 ![同一个不等式 n ≤ n + 1 的四版证明。只有第二版为当前的 n 构造了证明。](docs/assets/hero_4way_revision.svg)
 

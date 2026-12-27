@@ -1,5 +1,5 @@
 ---
-title: SpecCone
+title: SpecCone — Lean 4 Proof Audit
 emoji: 🔎
 colorFrom: green
 colorTo: blue
@@ -18,7 +18,7 @@ tags:
 
 # SpecCone
 
-[Open the live demo](https://huggingface.co/spaces/QianPeng01/speccone) · [GitHub](https://github.com/formalaudit/speccone) · [PyPI](https://pypi.org/project/speccone/) · [Paper](https://doi.org/10.5281/zenodo.25654681)
+[Open the live demo](https://huggingface.co/spaces/QianPeng01/speccone-lean4-proof-audit) · [GitHub](https://github.com/formalaudit/speccone) · [PyPI](https://pypi.org/project/speccone/) · [Paper](https://doi.org/10.5281/zenodo.25654681)
 
 In **Instant 4-Way Demo**, compare the second and fourth proofs of `n ≤ n + 1`. Both call `stepBound`. The second uses `stepBound n`, while the fourth discards `stepBound 0` and returns the caller’s premise. Expand the diff to see why SpecCone reports `dead_constructor_unlinked`.
 
